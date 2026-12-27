@@ -156,13 +156,24 @@ function buildPureLocalApp(project, repoPath) {
 
 function syncSharedPublicAssets() {
   fs.mkdirSync(publicDir, { recursive: true });
+  const ffPublic = path.join(rootDir, "repos", "FieldForceHub", "public");
   const invPublic = path.join(rootDir, "repos", "inventory_plat", "public");
-  for (const filename of ["daysheet-logo.png", "gbw-stamp.png"]) {
-    const src = path.join(invPublic, filename);
-    const dst = path.join(publicDir, filename);
+
+  // Prefer higher-resolution daysheet-logo.png from FieldForceHub if available
+  const logoCandidates = [
+    path.join(ffPublic, "daysheet-logo.png"),
+    path.join(invPublic, "daysheet-logo.png"),
+  ];
+  for (const src of logoCandidates) {
     if (fs.existsSync(src)) {
-      fs.copyFileSync(src, dst);
+      fs.copyFileSync(src, path.join(publicDir, "daysheet-logo.png"));
+      break;
     }
+  }
+
+  const stampSrc = path.join(invPublic, "gbw-stamp.png");
+  if (fs.existsSync(stampSrc)) {
+    fs.copyFileSync(stampSrc, path.join(publicDir, "gbw-stamp.png"));
   }
 }
 
