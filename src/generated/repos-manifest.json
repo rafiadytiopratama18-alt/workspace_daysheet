@@ -1,0 +1,168 @@
+{
+  "syncedAt": "2026-12-27T14:14:04.945Z",
+  "durationMs": 8904,
+  "projects": {
+    "fieldforce-hub": {
+      "id": "fieldforce-hub",
+      "repoOwner": "gabisaexcel-ui",
+      "repoName": "FieldForceHub",
+      "branch": "main",
+      "builtAt": "2026-12-27T14:01:03.512Z",
+      "latestCommit": {
+        "sha": "1d6d5f7bb9c9b68ab73accd8aa6cd1a446b11270",
+        "shortSha": "1d6d5f7",
+        "message": "update all 2",
+        "author": "Dandimaulana12",
+        "date": "2026-12-27T02:51:15+07:00",
+        "url": "https://github.com/gabisaexcel-ui/FieldForceHub/commit/1d6d5f7bb9c9b68ab73accd8aa6cd1a446b11270"
+      },
+      "recentCommits": [
+        {
+          "sha": "1d6d5f7bb9c9b68ab73accd8aa6cd1a446b11270",
+          "shortSha": "1d6d5f7",
+          "message": "update all 2",
+          "author": "Dandimaulana12",
+          "date": "2026-12-27T02:51:15+07:00",
+          "url": "https://github.com/gabisaexcel-ui/FieldForceHub/commit/1d6d5f7bb9c9b68ab73accd8aa6cd1a446b11270"
+        },
+        {
+          "sha": "8716938ce3d4c3403934f863ff5d575f6f915b00",
+          "shortSha": "8716938",
+          "message": "change font",
+          "author": "Dandimaulana12",
+          "date": "2026-12-27T02:41:45+07:00",
+          "url": "https://github.com/gabisaexcel-ui/FieldForceHub/commit/8716938ce3d4c3403934f863ff5d575f6f915b00"
+        },
+        {
+          "sha": "5abea7f38e02831082a28702d1e64ae6968387a6",
+          "shortSha": "5abea7f",
+          "message": "update all",
+          "author": "Dandimaulana12",
+          "date": "2026-12-27T02:35:27+07:00",
+          "url": "https://github.com/gabisaexcel-ui/FieldForceHub/commit/5abea7f38e02831082a28702d1e64ae6968387a6"
+        },
+        {
+          "sha": "e16e67dfbdcd463323cfd27d895f185eb2bf521f",
+          "shortSha": "e16e67d",
+          "message": "fix: switch R2 media API to Cloudflare Pages Functions for fieldforcehub.daysheet.id",
+          "author": "Dandimaulana12",
+          "date": "2026-12-25T21:14:57+07:00",
+          "url": "https://github.com/gabisaexcel-ui/FieldForceHub/commit/e16e67dfbdcd463323cfd27d895f185eb2bf521f"
+        },
+        {
+          "sha": "91394b3d05e739ebb9c4608c989bf6325d00ade5",
+          "shortSha": "91394b3",
+          "message": "feat: integrate Cloudflare Workers R2 bucket (fieldforce-hub-media) for media storage",
+          "author": "Dandimaulana12",
+          "date": "2026-12-25T21:10:19+07:00",
+          "url": "https://github.com/gabisaexcel-ui/FieldForceHub/commit/91394b3d05e739ebb9c4608c989bf6325d00ade5"
+        },
+        {
+          "sha": "fd87d928a2ff8cea4b8de7335ee6ccda0ed0199b",
+          "shortSha": "fd87d92",
+          "message": "update all sampai input foto program",
+          "author": "Dandimaulana12",
+          "date": "2026-12-25T20:57:33+07:00",
+          "url": "https://github.com/gabisaexcel-ui/FieldForceHub/commit/fd87d928a2ff8cea4b8de7335ee6ccda0ed0199b"
+        },
+        {
+          "sha": "c22cb7a9bd4ca446f71a31260ff721411fcb3f2e",
+          "shortSha": "c22cb7a",
+          "message": "absensi",
+          "author": "Dandimaulana12",
+          "date": "2026-12-25T14:23:32+07:00",
+          "url": "https://github.com/gabisaexcel-ui/FieldForceHub/commit/c22cb7a9bd4ca446f71a31260ff721411fcb3f2e"
+        },
+        {
+          "sha": "0653f1f1fed7554d69af40ab44120063f93634c8",
+          "shortSha": "0653f1f",
+          "message": "update",
+          "author": "Dandimaulana12",
+          "date": "2026-12-19T17:22:44+07:00",
+          "url": "https://github.com/gabisaexcel-ui/FieldForceHub/commit/0653f1f1fed7554d69af40ab44120063f93634c8"
+        }
+      ]
+    },
+    "inventory-plat": {
+      "id": "inventory-plat",
+      "repoOwner": "pratamarafiadytio-star",
+      "repoName": "inventory_plat",
+      "branch": "main",
+      "builtAt": "2026-12-27T14:14:04.942Z",
+      "latestCommit": {
+        "sha": "6e14d658a711ce48055887cb435240b2337339b1",
+        "shortSha": "6e14d65",
+        "message": "fix: prevent premature PO shipped status, fix stock deduction, and eliminate stale cross-isolate data loss",
+        "author": "Dandimaulana12",
+        "date": "2026-12-25T14:52:09+07:00",
+        "url": "https://github.com/pratamarafiadytio-star/inventory_plat/commit/6e14d658a711ce48055887cb435240b2337339b1"
+      },
+      "recentCommits": [
+        {
+          "sha": "6e14d658a711ce48055887cb435240b2337339b1",
+          "shortSha": "6e14d65",
+          "message": "fix: prevent premature PO shipped status, fix stock deduction, and eliminate stale cross-isolate data loss",
+          "author": "Dandimaulana12",
+          "date": "2026-12-25T14:52:09+07:00",
+          "url": "https://github.com/pratamarafiadytio-star/inventory_plat/commit/6e14d658a711ce48055887cb435240b2337339b1"
+        },
+        {
+          "sha": "5b1ec86695be3123f9a250abf513eb88a7fa7459",
+          "shortSha": "5b1ec86",
+          "message": "yang bener",
+          "author": "tio",
+          "date": "2026-12-25T03:35:23+07:00",
+          "url": "https://github.com/pratamarafiadytio-star/inventory_plat/commit/5b1ec86695be3123f9a250abf513eb88a7fa7459"
+        },
+        {
+          "sha": "36d331ffbb5a90888a3efa1eaf85cef39a4301e1",
+          "shortSha": "36d331f",
+          "message": "rapihin form dan isi",
+          "author": "tio",
+          "date": "2026-12-04T15:49:27+07:00",
+          "url": "https://github.com/pratamarafiadytio-star/inventory_plat/commit/36d331ffbb5a90888a3efa1eaf85cef39a4301e1"
+        },
+        {
+          "sha": "0dbccd92f57b2a3d3dcb6b202c0d2f2b52b483ef",
+          "shortSha": "0dbccd9",
+          "message": "low request cloudfare",
+          "author": "Dandimaulana12",
+          "date": "2026-12-04T15:34:26+07:00",
+          "url": "https://github.com/pratamarafiadytio-star/inventory_plat/commit/0dbccd92f57b2a3d3dcb6b202c0d2f2b52b483ef"
+        },
+        {
+          "sha": "990f55682c8419e34d933af07d0229f7677a9bdd",
+          "shortSha": "990f556",
+          "message": "rapihin ada dah",
+          "author": "tio",
+          "date": "2026-12-04T15:28:36+07:00",
+          "url": "https://github.com/pratamarafiadytio-star/inventory_plat/commit/990f55682c8419e34d933af07d0229f7677a9bdd"
+        },
+        {
+          "sha": "91829324466b59962ad2ea59ea93b9d6c0484864",
+          "shortSha": "9182932",
+          "message": "rapihin",
+          "author": "tio",
+          "date": "2026-12-04T14:20:37+07:00",
+          "url": "https://github.com/pratamarafiadytio-star/inventory_plat/commit/91829324466b59962ad2ea59ea93b9d6c0484864"
+        },
+        {
+          "sha": "239be3d1970e144e2f62a3c1365aed3cc9e5527c",
+          "shortSha": "239be3d",
+          "message": "rapihin",
+          "author": "tio",
+          "date": "2026-12-04T02:21:13+07:00",
+          "url": "https://github.com/pratamarafiadytio-star/inventory_plat/commit/239be3d1970e144e2f62a3c1365aed3cc9e5527c"
+        },
+        {
+          "sha": "c60074810099437b9b8469edddcc556477acee6d",
+          "shortSha": "c600748",
+          "message": "rapihin",
+          "author": "tio",
+          "date": "2026-12-03T20:23:36+07:00",
+          "url": "https://github.com/pratamarafiadytio-star/inventory_plat/commit/c60074810099437b9b8469edddcc556477acee6d"
+        }
+      ]
+    }
+  }
+}

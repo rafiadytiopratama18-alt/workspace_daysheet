@@ -1,0 +1,152 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" fill="none">
+  <defs>
+    <linearGradient id="ff-bg" x1="0" y1="0" x2="960" y2="540" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#EFF6FF"/>
+      <stop offset="55%" stop-color="#F8FAFC"/>
+      <stop offset="100%" stop-color="#E0E7FF"/>
+    </linearGradient>
+    <filter id="ff-shadow" x="-10%" y="-10%" width="120%" height="128%">
+      <feDropShadow dx="0" dy="14" stdDeviation="18" flood-color="#0F172A" flood-opacity="0.09"/>
+    </filter>
+    <clipPath id="ff-win">
+      <rect x="72" y="48" width="816" height="444" rx="18"/>
+    </clipPath>
+  </defs>
+
+  <rect width="960" height="540" fill="url(#ff-bg)"/>
+
+  <!-- Subtle architectural grid -->
+  <g stroke="#CBD5E1" stroke-opacity="0.35" stroke-width="1">
+    <path d="M0 108 H960 M0 216 H960 M0 324 H960 M0 432 H960"/>
+    <path d="M160 0 V540 M320 0 V540 M480 0 V540 M640 0 V540 M800 0 V540"/>
+  </g>
+
+  <!-- Main App Window -->
+  <g filter="url(#ff-shadow)">
+    <rect x="72" y="48" width="816" height="444" rx="18" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5"/>
+  </g>
+
+  <g clip-path="url(#ff-win)">
+    <!-- Sidebar -->
+    <rect x="72" y="48" width="184" height="444" fill="#0F172A"/>
+    <rect x="94" y="74" width="32" height="32" rx="8" fill="#2563EB"/>
+    <rect x="103" y="84" width="14" height="12" rx="3" fill="#FFFFFF"/>
+    <rect x="136" y="80" width="82" height="8" rx="4" fill="#F8FAFC"/>
+    <rect x="136" y="94" width="54" height="6" rx="3" fill="#64748B"/>
+
+    <!-- Sidebar Menu Items -->
+    <rect x="90" y="132" width="148" height="34" rx="8" fill="#1E3A8A"/>
+    <circle cx="108" cy="149" r="5" fill="#60A5FA"/>
+    <rect x="122" y="145" width="76" height="8" rx="4" fill="#FFFFFF"/>
+
+    <circle cx="108" cy="186" r="5" fill="#475569"/>
+    <rect x="122" y="182" width="88" height="7" rx="3.5" fill="#94A3B8"/>
+
+    <circle cx="108" cy="220" r="5" fill="#475569"/>
+    <rect x="122" y="216" width="68" height="7" rx="3.5" fill="#94A3B8"/>
+
+    <circle cx="108" cy="254" r="5" fill="#475569"/>
+    <rect x="122" y="250" width="94" height="7" rx="3.5" fill="#94A3B8"/>
+
+    <circle cx="108" cy="288" r="5" fill="#475569"/>
+    <rect x="122" y="284" width="74" height="7" rx="3.5" fill="#94A3B8"/>
+
+    <circle cx="108" cy="322" r="5" fill="#475569"/>
+    <rect x="122" y="318" width="82" height="7" rx="3.5" fill="#94A3B8"/>
+
+    <!-- Sidebar User Card -->
+    <rect x="90" y="424" width="148" height="46" rx="10" fill="#1E293B"/>
+    <circle cx="112" cy="447" r="12" fill="#2563EB"/>
+    <rect x="132" y="439" width="72" height="7" rx="3.5" fill="#E2E8F0"/>
+    <rect x="132" y="451" width="48" height="5" rx="2.5" fill="#64748B"/>
+
+    <!-- Topbar -->
+    <rect x="256" y="48" width="632" height="56" fill="#FFFFFF"/>
+    <line x1="256" y1="104" x2="888" y2="104" stroke="#E2E8F0" stroke-width="1"/>
+    <rect x="280" y="68" width="146" height="14" rx="5" fill="#0F172A"/>
+    <rect x="742" y="64" width="122" height="24" rx="12" fill="#EFF6FF" stroke="#BFDBFE"/>
+    <circle cx="758" cy="76" r="4" fill="#2563EB"/>
+    <rect x="770" y="72" width="78" height="8" rx="4" fill="#1D4ED8"/>
+
+    <!-- Main Area Background -->
+    <rect x="256" y="104" width="632" height="388" fill="#F8FAFC"/>
+
+    <!-- 3 KPI Cards -->
+    <g>
+      <rect x="280" y="124" width="184" height="76" rx="12" fill="#FFFFFF" stroke="#E2E8F0"/>
+      <rect x="296" y="140" width="66" height="7" rx="3.5" fill="#94A3B8"/>
+      <rect x="296" y="158" width="54" height="18" rx="5" fill="#0F172A"/>
+      <rect x="406" y="140" width="42" height="20" rx="10" fill="#DCFCE7"/>
+      <rect x="415" y="147" width="24" height="6" rx="3" fill="#15803D"/>
+
+      <rect x="480" y="124" width="184" height="76" rx="12" fill="#FFFFFF" stroke="#E2E8F0"/>
+      <rect x="496" y="140" width="78" height="7" rx="3.5" fill="#94A3B8"/>
+      <rect x="496" y="158" width="68" height="18" rx="5" fill="#2563EB"/>
+      <rect x="610" y="140" width="38" height="20" rx="10" fill="#DBEAFE"/>
+      <rect x="618" y="147" width="22" height="6" rx="3" fill="#1D4ED8"/>
+
+      <rect x="680" y="124" width="184" height="76" rx="12" fill="#FFFFFF" stroke="#E2E8F0"/>
+      <rect x="696" y="140" width="70" height="7" rx="3.5" fill="#94A3B8"/>
+      <rect x="696" y="158" width="46" height="18" rx="5" fill="#0F172A"/>
+      <rect x="806" y="140" width="42" height="20" rx="10" fill="#FEF3C7"/>
+      <rect x="815" y="147" width="24" height="6" rx="3" fill="#B45309"/>
+    </g>
+
+    <!-- Map Panel (Left) -->
+    <rect x="280" y="216" width="356" height="252" rx="12" fill="#FFFFFF" stroke="#E2E8F0"/>
+    <rect x="296" y="232" width="116" height="10" rx="4" fill="#0F172A"/>
+    <!-- Map Canvas -->
+    <rect x="296" y="254" width="324" height="198" rx="10" fill="#EFF6FF"/>
+    <!-- Stylized map roads -->
+    <path d="M296 310 Q380 290 450 330 T620 304" stroke="#BFDBFE" stroke-width="6" fill="none"/>
+    <path d="M350 254 Q390 340 370 452" stroke="#DBEAFE" stroke-width="5" fill="none"/>
+    <path d="M490 254 Q520 350 560 452" stroke="#DBEAFE" stroke-width="4" fill="none"/>
+    <path d="M296 392 Q430 370 620 412" stroke="#BFDBFE" stroke-width="4" fill="none"/>
+    <!-- Map Pins -->
+    <g>
+      <circle cx="378" cy="316" r="16" fill="#2563EB" fill-opacity="0.16"/>
+      <circle cx="378" cy="316" r="7" fill="#2563EB" stroke="#FFFFFF" stroke-width="2.5"/>
+
+      <circle cx="468" cy="348" r="18" fill="#10B981" fill-opacity="0.18"/>
+      <circle cx="468" cy="348" r="7" fill="#10B981" stroke="#FFFFFF" stroke-width="2.5"/>
+
+      <circle cx="548" cy="306" r="15" fill="#2563EB" fill-opacity="0.16"/>
+      <circle cx="548" cy="306" r="7" fill="#2563EB" stroke="#FFFFFF" stroke-width="2.5"/>
+
+      <circle cx="424" cy="404" r="14" fill="#6366F1" fill-opacity="0.18"/>
+      <circle cx="424" cy="404" r="6.5" fill="#4F46E5" stroke="#FFFFFF" stroke-width="2.5"/>
+    </g>
+
+    <!-- Attendance & Activity Panel (Right) -->
+    <rect x="652" y="216" width="212" height="252" rx="12" fill="#FFFFFF" stroke="#E2E8F0"/>
+    <rect x="668" y="232" width="96" height="10" rx="4" fill="#0F172A"/>
+
+    <!-- Bar Chart -->
+    <g>
+      <rect x="670" y="316" width="18" height="44" rx="5" fill="#DBEAFE"/>
+      <rect x="698" y="294" width="18" height="66" rx="5" fill="#93C5FD"/>
+      <rect x="726" y="274" width="18" height="86" rx="5" fill="#2563EB"/>
+      <rect x="754" y="286" width="18" height="74" rx="5" fill="#3B82F6"/>
+      <rect x="782" y="264" width="18" height="96" rx="5" fill="#1D4ED8"/>
+      <rect x="810" y="298" width="18" height="62" rx="5" fill="#60A5FA"/>
+      <line x1="668" y1="364" x2="848" y2="364" stroke="#E2E8F0" stroke-width="1"/>
+    </g>
+
+    <!-- List rows -->
+    <g>
+      <circle cx="678" cy="388" r="7" fill="#DCFCE7"/>
+      <circle cx="678" cy="388" r="3" fill="#16A34A"/>
+      <rect x="694" y="382" width="94" height="7" rx="3.5" fill="#334155"/>
+      <rect x="694" y="393" width="60" height="5" rx="2.5" fill="#94A3B8"/>
+
+      <circle cx="678" cy="420" r="7" fill="#DBEAFE"/>
+      <circle cx="678" cy="420" r="3" fill="#2563EB"/>
+      <rect x="694" y="414" width="108" height="7" rx="3.5" fill="#334155"/>
+      <rect x="694" y="425" width="72" height="5" rx="2.5" fill="#94A3B8"/>
+
+      <circle cx="678" cy="450" r="7" fill="#E0E7FF"/>
+      <circle cx="678" cy="450" r="3" fill="#4F46E5"/>
+      <rect x="694" y="446" width="84" height="7" rx="3.5" fill="#334155"/>
+    </g>
+  </g>
+</svg>

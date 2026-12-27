@@ -1,0 +1,72 @@
+{
+  "brand": {
+    "name": "Daysheet Portofolio",
+    "tagline": "Pure-Local Showcase & Live GitHub Sync Hub",
+    "owner": "Daysheet"
+  },
+  "projects": [
+    {
+      "id": "fieldforce-hub",
+      "name": "FieldForce Hub",
+      "subtitle": "Field Operations, Manpower & Presensi Terpadu",
+      "repoOwner": "gabisaexcel-ui",
+      "repoName": "FieldForceHub",
+      "repoUrl": "https://github.com/gabisaexcel-ui/FieldForceHub",
+      "gitUrl": "https://github.com/gabisaexcel-ui/FieldForceHub.git",
+      "branch": "main",
+      "repoDir": "repos/FieldForceHub",
+      "appPath": "/apps/fieldforce-hub/index.html",
+      "storagePrefix": "daysheet_localdb__fieldforce_hub__",
+      "extraStoragePrefixes": ["fieldforce:", "ff_media:"],
+      "indexedDbNames": ["fieldforce_hub_media", "daysheet_local_media_fieldforce"],
+      "accent": "#2563eb",
+      "category": "Field Force & HR Operations",
+      "stack": ["React 19", "TypeScript", "Vite 7", "MapLibre GL", "TanStack Query", "jsPDF & XLSX"],
+      "highlights": [
+        "7 peran operasional (Administrator, FC, MD, MDPS, Salesman, TS, KAM)",
+        "Presensi check-in GPS + rekap bulanan, cuti/SKD, & jadwal libur",
+        "SKP otomatis, Program Tracker foto, klaim biaya (expenses), & pelanggaran",
+        "Peta sebaran manpower MapLibre GL + ekspor laporan PDF & Excel",
+        "Berjalan 100% lokal di browser tanpa server Supabase"
+      ],
+      "demoAccounts": [
+        { "role": "Administrator", "username": "administrator", "password": "123", "badge": "Full Access" },
+        { "role": "Field Coordinator", "username": "fc", "password": "123", "badge": "Approval & Review" },
+        { "role": "Merchandiser", "username": "md", "password": "123", "badge": "Lapangan" },
+        { "role": "MD Product Specialist", "username": "mdps", "password": "123", "badge": "Display" },
+        { "role": "Sales Representative", "username": "salesman", "password": "123", "badge": "Sales & SKP" },
+        { "role": "Territory Sales", "username": "ts", "password": "123", "badge": "Negosiasi" },
+        { "role": "Key Account Manager", "username": "kam", "password": "123", "badge": "Nasional" }
+      ]
+    },
+    {
+      "id": "inventory-plat",
+      "name": "StokRuang — Inventory Plat",
+      "subtitle": "Sistem Inventori Gudang, PO, Surat Jalan & Faktur Penjualan",
+      "repoOwner": "pratamarafiadytio-star",
+      "repoName": "inventory_plat",
+      "repoUrl": "https://github.com/pratamarafiadytio-star/inventory_plat",
+      "gitUrl": "https://github.com/pratamarafiadytio-star/inventory_plat.git",
+      "branch": "main",
+      "repoDir": "repos/inventory_plat",
+      "appPath": "/apps/inventory-plat/index.html",
+      "storagePrefix": "daysheet_localdb__inventory_plat__",
+      "extraStoragePrefixes": ["stokruang_", "daysheet_inv_"],
+      "indexedDbNames": ["daysheet_local_media_inventory"],
+      "accent": "#0d9488",
+      "category": "Warehouse & Supply Chain ERP",
+      "stack": ["Vue 3", "TypeScript", "Vite 6", "Hono (In-Browser)", "Leaflet Maps", "jsPDF"],
+      "highlights": [
+        "Manajemen data barang multi-ukuran, pencarian cepat, & resep barang",
+        "Alur lengkap: Barang Masuk/Keluar, PO multi-invoice, Surat Jalan, & Retur",
+        "Faktur penjualan, pencatatan pembayaran pelanggan bertahap, & kwitansi PDF",
+        "Stok Opname fisik otomatis hitung selisih + riwayat aktivitas lengkap",
+        "Backend Hono + database berjalan 100% lokal di browser tanpa Supabase"
+      ],
+      "demoAccounts": [
+        { "role": "Master Atasan", "username": "master@stokruang.id", "password": "master123", "badge": "Full Access" },
+        { "role": "Administrator Gudang", "username": "admin@stokruang.id", "password": "admin123", "badge": "Operasional" }
+      ]
+    }
+  ]
+}
