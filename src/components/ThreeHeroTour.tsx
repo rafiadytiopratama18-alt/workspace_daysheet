@@ -640,7 +640,7 @@ export function ThreeHeroTour({ projects, isDark }: ThreeHeroTourProps) {
             >
               <div className="tour-card-kicker">
                 <span className="tour-card-num">{step.number}</span>
-                <span className="tour-card-sep" />
+                <span className="tour-card-sep">-</span>
                 <span className="tour-card-tag">{step.tag}</span>
               </div>
               <h2>{step.title}</h2>
