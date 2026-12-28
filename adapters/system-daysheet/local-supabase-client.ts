@@ -7,7 +7,7 @@ type Row = Record<string, any>;
 
 const PREFIX = "daysheet_localdb__system_daysheet__";
 const FILE_PREFIX = "daysheet_localdb__system_daysheet__file__";
-const SEED_FLAG = "daysheet_localdb__system_daysheet____seeded_v1";
+const SEED_FLAG = "daysheet_localdb__system_daysheet____seeded_v2";
 
 const memTables = new Map<string, Row[]>();
 const memFiles = new Map<string, { dataUrl: string; mime: string }>();
@@ -78,190 +78,385 @@ function todayWib(): string {
   return new Date(Date.now() + 7 * 3600 * 1000).toISOString().slice(0, 10);
 }
 
+function dateOffsetWib(offsetDays: number): string {
+  return new Date(Date.now() + 7 * 3600 * 1000 + offsetDays * 86_400_000).toISOString().slice(0, 10);
+}
+
 function seedSystemDaysheetIfEmpty() {
   if (typeof window === "undefined" || !window.localStorage) return;
   if (window.localStorage.getItem(SEED_FLAG)) return;
 
   const now = new Date().toISOString();
-  const today = todayWib();
+  const today = dateOffsetWib(0);
+  const dPast20 = dateOffsetWib(-20);
+  const dPast14 = dateOffsetWib(-14);
+  const dPast10 = dateOffsetWib(-10);
+  const dPast6 = dateOffsetWib(-6);
+  const dPast3 = dateOffsetWib(-3);
+  const dPast1 = dateOffsetWib(-1);
+  const dNext2 = dateOffsetWib(2);
+  const dNext5 = dateOffsetWib(5);
+  const dNext10 = dateOffsetWib(10);
+  const dNext18 = dateOffsetWib(18);
+  const dNext25 = dateOffsetWib(25);
+  const ym = today.slice(0, 7).replace("-", "");
+
   const masterId = "99999999-9999-4999-8999-999999999901";
   const devId = "99999999-9999-4999-8999-999999999902";
   const creatorId = "99999999-9999-4999-8999-999999999903";
 
-  if (readTable("app_users").length === 0) {
-    writeTable("app_users", [
-      {
-        id: masterId,
-        username: "master",
-        email: "master@daysheet.id",
-        display_name: "Master Daysheet",
-        role: "master",
-        password_plain: "master123",
-        created_at: now,
-        updated_at: now,
-      },
-      {
-        id: devId,
-        username: "developer",
-        email: "dev@daysheet.id",
-        display_name: "Tim Developer",
-        role: "developer",
-        password_plain: "dev123",
-        created_at: now,
-        updated_at: now,
-      },
-      {
-        id: creatorId,
-        username: "creator",
-        email: "creator@daysheet.id",
-        display_name: "Tim Content Creator",
-        role: "content_creator",
-        password_plain: "creator123",
-        created_at: now,
-        updated_at: now,
-      },
-    ]);
-  }
+  writeTable("app_users", [
+    { id: masterId, username: "master", email: "master@daysheet.id", display_name: "Master Daysheet", role: "master", password_plain: "master123", created_at: now, updated_at: now },
+    { id: devId, username: "developer", email: "dev@daysheet.id", display_name: "Tim Developer", role: "developer", password_plain: "dev123", created_at: now, updated_at: now },
+    { id: creatorId, username: "creator", email: "creator@daysheet.id", display_name: "Tim Content Creator", role: "content_creator", password_plain: "creator123", created_at: now, updated_at: now },
+  ]);
 
-  if (readTable("profiles").length === 0) {
-    writeTable("profiles", [
-      {
-        id: masterId,
-        username: "master",
-        email: "master@daysheet.id",
-        display_name: "Master Daysheet",
-        role: "master",
-        created_at: now,
-        updated_at: now,
-      },
-      {
-        id: devId,
-        username: "developer",
-        email: "dev@daysheet.id",
-        display_name: "Tim Developer",
-        role: "developer",
-        created_at: now,
-        updated_at: now,
-      },
-      {
-        id: creatorId,
-        username: "creator",
-        email: "creator@daysheet.id",
-        display_name: "Tim Content Creator",
-        role: "content_creator",
-        created_at: now,
-        updated_at: now,
-      },
-    ]);
-  }
+  writeTable("profiles", [
+    { id: masterId, user_id: masterId, username: "master", email: "master@daysheet.id", display_name: "Master Daysheet", role: "master", timezone: "Asia/Jakarta", created_at: now, updated_at: now },
+    { id: devId, user_id: devId, username: "developer", email: "dev@daysheet.id", display_name: "Tim Developer", role: "developer", timezone: "Asia/Jakarta", created_at: now, updated_at: now },
+    { id: creatorId, user_id: creatorId, username: "creator", email: "creator@daysheet.id", display_name: "Tim Content Creator", role: "content_creator", timezone: "Asia/Jakarta", created_at: now, updated_at: now },
+  ]);
 
-  const catDevId = "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaa01";
-  const catContentId = "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaa02";
-  if (readTable("categories").length === 0) {
-    writeTable("categories", [
-      {
-        id: catDevId,
-        owner_id: masterId,
-        name: "Development",
-        color: "#2563eb",
-        type: "both",
-        workspace: "daysheet",
-        created_at: now,
-        updated_at: now,
-      },
-      {
-        id: catContentId,
-        owner_id: masterId,
-        name: "Konten & Desain",
-        color: "#0d9488",
-        type: "both",
-        workspace: "daysheet",
-        created_at: now,
-        updated_at: now,
-      },
-    ]);
-  }
+  const bizSetting = {
+    id: "90000000-0000-4000-8000-000000000001",
+    owner_id: masterId,
+    business_name: "daysheet.id",
+    tagline: "Digital System & Workspace Solutions",
+    logo_path: "/logo-daysheet.png",
+    address: "Jl. Raya Merr No. 28, Surabaya, Jawa Timur",
+    phone: "+62 812-3400-8800",
+    email: "halo@daysheet.id",
+    website: "https://daysheet.id",
+    bank_details: [
+      { bank_name: "BCA", account_number: "0882345611", account_holder: "PT Daysheet Digital Nusantara" },
+      { bank_name: "Mandiri", account_number: "1420012349876", account_holder: "PT Daysheet Digital Nusantara" },
+    ],
+    signature_path: null,
+    signer_name: "Rafi Adytio",
+    signer_title: "Founder & Lead Engineer",
+    invoice_prefix: "INV",
+    receipt_prefix: "KWT",
+    order_prefix: "ORD",
+    default_payment_terms_days: 14,
+    created_at: now,
+    updated_at: now,
+  };
+  writeTable("business_settings", [bizSetting]);
 
-  const custId = "bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbb01";
-  if (readTable("customers").length === 0) {
-    writeTable("customers", [
-      {
-        id: custId,
-        owner_id: masterId,
-        name: "PT Nusantara Digital",
-        company: "Nusantara Digital",
-        phone: "0812-3000-4500",
-        email: "finance@nusantaradigital.id",
-        address: "Jl. Sudirman Kav. 21, Jakarta",
-        workspace: "daysheet",
-        created_at: now,
-        updated_at: now,
-      },
-    ]);
-  }
+  // Categories (strictly type in 'task' | 'project')
+  const catProjWeb = "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaa01";
+  const catProjSheet = "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaa02";
+  const catProjErp = "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaa03";
+  const catTaskDev = "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaa04";
+  const catTaskDesign = "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaa05";
 
-  const projId = "cccccccc-cccc-4ccc-8ccc-cccccccccc01";
-  if (readTable("projects").length === 0) {
-    writeTable("projects", [
-      {
-        id: projId,
-        owner_id: masterId,
-        customer_id: custId,
-        category_id: catDevId,
-        order_number: `ORD-${today.slice(0, 7).replace("-", "")}-0001`,
-        name: "Pembuatan Dashboard Operasional & Template",
-        status: "In Progress",
-        contract_value: 12500000,
-        start_date: today,
-        deadline: today,
-        is_archived: false,
-        workspace: "daysheet",
-        created_at: now,
-        updated_at: now,
-      },
-    ]);
-  }
+  writeTable("categories", [
+    { id: catProjWeb, owner_id: masterId, name: "Web Application", color: "#2563eb", type: "project", created_at: now },
+    { id: catProjSheet, owner_id: masterId, name: "Custom Spreadsheet", color: "#10b981", type: "project", created_at: now },
+    { id: catProjErp, owner_id: masterId, name: "ERP & Inventory", color: "#7c3aed", type: "project", created_at: now },
+    { id: catTaskDev, owner_id: masterId, name: "Engineering", color: "#0ea5e9", type: "task", created_at: now },
+    { id: catTaskDesign, owner_id: masterId, name: "Konten & UI", color: "#f59e0b", type: "task", created_at: now },
+  ]);
 
-  if (readTable("tasks").length === 0) {
-    writeTable("tasks", [
-      {
-        id: "dddddddd-dddd-4ddd-8ddd-dddddddddd01",
-        owner_id: masterId,
-        project_id: projId,
-        category_id: catDevId,
-        title: "Finalisasi modul laporan keuangan & ekspor PDF",
-        description: "Review tampilan ringkasan bulanan dan uji cetak kwitansi.",
-        scheduled_date: today,
-        due_date: today,
-        priority: "High",
-        status: "In Progress",
-        assigned_division: "developer",
-        rollover_count: 0,
-        is_archived: false,
-        workspace: "daysheet",
-        created_at: now,
-        updated_at: now,
-      },
-      {
-        id: "dddddddd-dddd-4ddd-8ddd-dddddddddd02",
-        owner_id: masterId,
-        project_id: projId,
-        category_id: catContentId,
-        title: "Siapkan aset visual & panduan penggunaan klien",
-        description: "Buat dokumentasi ringkas dan materi presentasi.",
-        scheduled_date: today,
-        due_date: today,
-        priority: "Medium",
-        status: "Pending",
-        assigned_division: "content_creator",
-        rollover_count: 0,
-        is_archived: false,
-        workspace: "daysheet",
-        created_at: now,
-        updated_at: now,
-      },
-    ]);
-  }
+  // 6 Realistic Customers
+  const customers = [
+    { id: "bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbb01", owner_id: masterId, name: "Budi Santoso", company: "PT Nusantara Logistik Prima", phone: "0812-3000-4501", email: "budi@nusantaralogistik.id", address: "Jl. Sudirman Kav. 21, Jakarta Selatan", notes: "Klien langganan modul gudang", is_archived: false, created_at: now, updated_at: now },
+    { id: "bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbb02", owner_id: masterId, name: "Rina Kusuma", company: "CV Harmoni Katering Boga", phone: "0813-5520-8812", email: "rina@harmonikatering.id", address: "Jl. Darmo Permai No. 14, Surabaya", notes: "Order sistem POS & laporan stok dapur", is_archived: false, created_at: now, updated_at: now },
+    { id: "bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbb03", owner_id: masterId, name: "Hendra Wijaya", company: "Klinik Medika Sentosa", phone: "0811-3409-2213", email: "hendra@medikasentosa.co.id", address: "Jl. Diponegoro No. 88, Bandung", notes: "Sistem rekap pasien & farmasi", is_archived: false, created_at: now, updated_at: now },
+    { id: "bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbb04", owner_id: masterId, name: "Nadia Putri", company: "Atelier Dekorasi Kreasi", phone: "0857-8812-3314", email: "nadia@atelierkreasi.id", address: "Jl. Kemang Raya No. 45, Jakarta Selatan", notes: "Custom dashboard proyek event", is_archived: false, created_at: now, updated_at: now },
+    { id: "bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbb05", owner_id: masterId, name: "Faisal Rahman", company: "PT Karya Teknik Mandiri", phone: "0822-4500-9915", email: "faisal@karyateknik.id", address: "Kawasan Industri Rungkut, Surabaya", notes: "Audit aset & spreadsheet payroll", is_archived: false, created_at: now, updated_at: now },
+    { id: "bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbb06", owner_id: masterId, name: "Clarissa Tan", company: "Lumina Coffee Roastery", phone: "0819-3300-7716", email: "clarissa@luminaroastery.id", address: "Jl. Cendana No. 9, Malang", notes: "Template HPP kopi & arus kas multi-outlet", is_archived: false, created_at: now, updated_at: now },
+  ];
+  writeTable("customers", customers);
+
+  // 6 Realistic Projects
+  const projects = [
+    {
+      id: "cccccccc-cccc-4ccc-8ccc-cccccccccc01",
+      owner_id: masterId,
+      customer_id: customers[0].id,
+      category_id: catProjErp,
+      order_number: `ORD-${ym}-0001`,
+      name: "Sistem Manajemen Gudang & Surat Jalan",
+      order_date: dPast20,
+      start_date: dPast20,
+      due_date: dNext5,
+      completed_date: null,
+      contract_value: 14500000,
+      status: "In Progress",
+      priority: "High",
+      progress: 75,
+      requirements: "Modul stok masuk/keluar, cetak surat jalan PDF, dashboard stok menipis, dan multi-role admin.",
+      notes: "Revisi minor format cetak invoice & integrasi export Excel.",
+      is_archived: false,
+      created_at: now,
+      updated_at: now,
+    },
+    {
+      id: "cccccccc-cccc-4ccc-8ccc-cccccccccc02",
+      owner_id: masterId,
+      customer_id: customers[1].id,
+      category_id: catProjWeb,
+      order_number: `ORD-${ym}-0002`,
+      name: "Web Order Katering & Invoice Otomatis",
+      order_date: dPast14,
+      start_date: dPast14,
+      due_date: dNext10,
+      completed_date: null,
+      contract_value: 9800000,
+      status: "Review",
+      priority: "High",
+      progress: 90,
+      requirements: "Katalog menu paket katering, kalkulator porsi, dan pengiriman kwitansi otomatis.",
+      notes: "Menunggu approval tampilan final dari owner.",
+      is_archived: false,
+      created_at: now,
+      updated_at: now,
+    },
+    {
+      id: "cccccccc-cccc-4ccc-8ccc-cccccccccc03",
+      owner_id: masterId,
+      customer_id: customers[2].id,
+      category_id: catProjErp,
+      order_number: `ORD-${ym}-0003`,
+      name: "Dashboard Inventaris Farmasi & Alkes",
+      order_date: dPast20,
+      start_date: dPast20,
+      due_date: dPast3,
+      completed_date: dPast3,
+      contract_value: 12000000,
+      status: "Completed",
+      priority: "Medium",
+      progress: 100,
+      requirements: "Tracking expired date obat, stok opname bulanan, dan kartu stok FIFO.",
+      notes: "Sudah serah terima & training tim klinik.",
+      is_archived: false,
+      created_at: now,
+      updated_at: now,
+    },
+    {
+      id: "cccccccc-cccc-4ccc-8ccc-cccccccccc04",
+      owner_id: masterId,
+      customer_id: customers[3].id,
+      category_id: catProjWeb,
+      order_number: `ORD-${ym}-0004`,
+      name: "Portal Tracking Proyek Event & Vendor",
+      order_date: dPast10,
+      start_date: dPast10,
+      due_date: dNext18,
+      completed_date: null,
+      contract_value: 11500000,
+      status: "In Progress",
+      priority: "Medium",
+      progress: 55,
+      requirements: "Jadwal loading venue, manajemen vendor, pembayaran termin klien, dan laporan laba proyek.",
+      notes: "Modul jadwal dan pembayaran sudah berjalan.",
+      is_archived: false,
+      created_at: now,
+      updated_at: now,
+    },
+    {
+      id: "cccccccc-cccc-4ccc-8ccc-cccccccccc05",
+      owner_id: masterId,
+      customer_id: customers[4].id,
+      category_id: catProjSheet,
+      order_number: `ORD-${ym}-0005`,
+      name: "Custom Spreadsheet Payroll & Lembur Pabrik",
+      order_date: dPast6,
+      start_date: dPast6,
+      due_date: dNext2,
+      completed_date: null,
+      contract_value: 4500000,
+      status: "Revision",
+      priority: "Urgent",
+      progress: 80,
+      requirements: "Perhitungan shift malam, potongan BPJS otomatis, dan generator slip gaji PDF.",
+      notes: "Penyesuaian rumus lembur hari libur nasional.",
+      is_archived: false,
+      created_at: now,
+      updated_at: now,
+    },
+    {
+      id: "cccccccc-cccc-4ccc-8ccc-cccccccccc06",
+      owner_id: masterId,
+      customer_id: customers[5].id,
+      category_id: catProjSheet,
+      order_number: `ORD-${ym}-0006`,
+      name: "Template HPP Roastery & Arus Kas 4 Cabang",
+      order_date: dPast1,
+      start_date: today,
+      due_date: dNext25,
+      completed_date: null,
+      contract_value: 3800000,
+      status: "Pending",
+      priority: "Low",
+      progress: 15,
+      requirements: "Kalkulasi susut roasting biji kopi, konsolidasi omzet harian, dan grafik margin.",
+      notes: "Kick-off meeting pengumpulan data bahan baku besok.",
+      is_archived: false,
+      created_at: now,
+      updated_at: now,
+    },
+  ];
+  writeTable("projects", projects);
+
+  // 12 Realistic Tasks across yesterday, today, and upcoming days
+  writeTable("tasks", [
+    { id: "dddddddd-dddd-4ddd-8ddd-dddddddddd01", owner_id: masterId, project_id: projects[0].id, category_id: catTaskDev, title: "Finalisasi cetak PDF Surat Jalan & Invoice Gudang", description: "Pastikan margin halaman A4 dan tabel item panjang tidak terpotong.", original_date: today, scheduled_date: today, start_time: "09:00", end_time: "11:30", priority: "High", status: "In Progress", notes: "Prioritas kirim preview siang ini", completed_at: null, rollover_count: 0, is_archived: false, created_at: now, updated_at: now },
+    { id: "dddddddd-dddd-4ddd-8ddd-dddddddddd02", owner_id: masterId, project_id: projects[4].id, category_id: catTaskDev, title: "Revisi rumus lembur shift 3 & hari libur nasional", description: "Sesuaikan multiplier 2x dan 3x sesuai regulasi Disnaker.", original_date: dPast1, scheduled_date: today, start_time: "13:00", end_time: "15:00", priority: "Urgent", status: "Pending", notes: "Auto-rollover dari kemarin", completed_at: null, rollover_count: 1, is_archived: false, created_at: now, updated_at: now },
+    { id: "dddddddd-dddd-4ddd-8ddd-dddddddddd03", owner_id: masterId, project_id: projects[1].id, category_id: catTaskDesign, title: "Demo review tampilan halaman order bersama CV Harmoni", description: "Sesi Zoom 30 menit dengan Bu Rina untuk konfirmasi final.", original_date: today, scheduled_date: today, start_time: "15:30", end_time: "16:30", priority: "High", status: "Pending", notes: "Siapkan link staging terbaru", completed_at: null, rollover_count: 0, is_archived: false, created_at: now, updated_at: now },
+    { id: "dddddddd-dddd-4ddd-8ddd-dddddddddd04", owner_id: masterId, project_id: projects[2].id, category_id: catTaskDesign, title: "Kirim video panduan penggunaan modul stok opname", description: "Rekam tutorial 5 menit untuk staf farmasi Klinik Medika.", original_date: dPast3, scheduled_date: dPast3, start_time: "10:00", end_time: "11:00", priority: "Medium", status: "Completed", notes: "Sudah dikirim via WhatsApp & Email", completed_at: `${dPast3}T11:15:00+07:00`, rollover_count: 0, is_archived: false, created_at: now, updated_at: now },
+    { id: "dddddddd-dddd-4ddd-8ddd-dddddddddd05", owner_id: masterId, project_id: projects[3].id, category_id: catTaskDev, title: "Bangun kalender jadwal loading venue & filter status", description: "Tambahkan indikator warna per kategori jadwal.", original_date: dNext2, scheduled_date: dNext2, start_time: "09:30", end_time: "12:00", priority: "Medium", status: "Pending", notes: "", completed_at: null, rollover_count: 0, is_archived: false, created_at: now, updated_at: now },
+    { id: "dddddddd-dddd-4ddd-8ddd-dddddddddd06", owner_id: masterId, project_id: projects[5].id, category_id: catTaskDesign, title: "Kick-off meeting pengumpulan resep & HPP Lumina Roastery", description: "Diskusi struktur SKU biji kopi dan 4 cabang outlet.", original_date: dNext2, scheduled_date: dNext2, start_time: "14:00", end_time: "15:00", priority: "Medium", status: "Pending", notes: "", completed_at: null, rollover_count: 0, is_archived: false, created_at: now, updated_at: now },
+    { id: "dddddddd-dddd-4ddd-8ddd-dddddddddd07", owner_id: masterId, project_id: projects[0].id, category_id: catTaskDev, title: "Uji ekspor Excel laporan mutasi stok bulanan", description: "Verifikasi kesesuaian total saldo akhir di semua gudang.", original_date: dNext5, scheduled_date: dNext5, start_time: "10:00", end_time: "12:00", priority: "High", status: "Pending", notes: "", completed_at: null, rollover_count: 0, is_archived: false, created_at: now, updated_at: now },
+    { id: "dddddddd-dddd-4ddd-8ddd-dddddddddd08", owner_id: masterId, project_id: null, category_id: catTaskDesign, title: "Update konten etalase portofolio & thumbnail produk baru", description: "Rapikan screenshot dashboard untuk presentasi klien korporat.", original_date: today, scheduled_date: today, start_time: "16:30", end_time: "17:30", priority: "Low", status: "Completed", notes: "Selesai diunggah", completed_at: now, rollover_count: 0, is_archived: false, created_at: now, updated_at: now },
+    { id: "dddddddd-dddd-4ddd-8ddd-dddddddddd09", owner_id: masterId, project_id: projects[3].id, category_id: catTaskDev, title: "Integrasi ringkasan pembayaran vendor per proyek", description: "Hitung otomatis margin bersih setelah biaya vendor.", original_date: dPast1, scheduled_date: dPast1, start_time: "10:00", end_time: "14:00", priority: "Medium", status: "Completed", notes: "Verified", completed_at: `${dPast1}T14:20:00+07:00`, rollover_count: 0, is_archived: false, created_at: now, updated_at: now },
+    { id: "dddddddd-dddd-4ddd-8ddd-dddddddddd10", owner_id: masterId, project_id: projects[1].id, category_id: catTaskDev, title: "Setup domain custom & sertifikat SSL produksi", description: "Konfigurasi DNS CNAME dan verifikasi HTTPS aktif.", original_date: dNext5, scheduled_date: dNext5, start_time: "14:00", end_time: "15:30", priority: "High", status: "Pending", notes: "", completed_at: null, rollover_count: 0, is_archived: false, created_at: now, updated_at: now },
+  ]);
+
+  // 5 Invoices + Items + 4 Payments + 4 Receipts
+  const invoices = [
+    {
+      id: "eeeeeeee-eeee-4eee-8eee-eeeeeeeeee01",
+      owner_id: masterId,
+      project_id: projects[2].id,
+      invoice_number: `INV-${ym}-0001`,
+      term: "Pelunasan",
+      issue_date: dPast20,
+      due_date: dPast6,
+      status: "Paid",
+      subtotal: 12000000,
+      discount: 0,
+      tax: 0,
+      total: 12000000,
+      customer_snapshot: customers[2],
+      business_snapshot: bizSetting,
+      project_snapshot: { order_number: projects[2].order_number, name: projects[2].name, contract_value: projects[2].contract_value },
+      payment_info: "BCA 0882345611 a.n. PT Daysheet Digital Nusantara",
+      notes: "Lunas penuh - terima kasih atas kerja samanya.",
+      issued_at: `${dPast20}T10:00:00+07:00`,
+      created_at: now,
+      updated_at: now,
+    },
+    {
+      id: "eeeeeeee-eeee-4eee-8eee-eeeeeeeeee02",
+      owner_id: masterId,
+      project_id: projects[0].id,
+      invoice_number: `INV-${ym}-0002`,
+      term: "Termin 1 (DP 50%)",
+      issue_date: dPast14,
+      due_date: dNext5,
+      status: "Partially Paid",
+      subtotal: 14500000,
+      discount: 0,
+      tax: 0,
+      total: 14500000,
+      customer_snapshot: customers[0],
+      business_snapshot: bizSetting,
+      project_snapshot: { order_number: projects[0].order_number, name: projects[0].name, contract_value: projects[0].contract_value },
+      payment_info: "BCA 0882345611 a.n. PT Daysheet Digital Nusantara",
+      notes: "DP 50% diterima, sisa pelunasan setelah UAT selesai.",
+      issued_at: `${dPast14}T09:30:00+07:00`,
+      created_at: now,
+      updated_at: now,
+    },
+    {
+      id: "eeeeeeee-eeee-4eee-8eee-eeeeeeeeee03",
+      owner_id: masterId,
+      project_id: projects[1].id,
+      invoice_number: `INV-${ym}-0003`,
+      term: "Termin 1",
+      issue_date: dPast10,
+      due_date: dNext10,
+      status: "Partially Paid",
+      subtotal: 9800000,
+      discount: 0,
+      tax: 0,
+      total: 9800000,
+      customer_snapshot: customers[1],
+      business_snapshot: bizSetting,
+      project_snapshot: { order_number: projects[1].order_number, name: projects[1].name, contract_value: projects[1].contract_value },
+      payment_info: "BCA 0882345611 a.n. PT Daysheet Digital Nusantara",
+      notes: "DP 50% lunas, sisa termin pelunasan pasca review.",
+      issued_at: `${dPast10}T11:00:00+07:00`,
+      created_at: now,
+      updated_at: now,
+    },
+    {
+      id: "eeeeeeee-eeee-4eee-8eee-eeeeeeeeee04",
+      owner_id: masterId,
+      project_id: projects[3].id,
+      invoice_number: `INV-${ym}-0004`,
+      term: "Termin 1 (DP)",
+      issue_date: dPast6,
+      due_date: dNext10,
+      status: "Issued",
+      subtotal: 5750000,
+      discount: 0,
+      tax: 0,
+      total: 5750000,
+      customer_snapshot: customers[3],
+      business_snapshot: bizSetting,
+      project_snapshot: { order_number: projects[3].order_number, name: projects[3].name, contract_value: projects[3].contract_value },
+      payment_info: "Mandiri 1420012349876 a.n. PT Daysheet Digital Nusantara",
+      notes: "Tagihan DP 50% pengembangan portal event.",
+      issued_at: `${dPast6}T14:00:00+07:00`,
+      created_at: now,
+      updated_at: now,
+    },
+    {
+      id: "eeeeeeee-eeee-4eee-8eee-eeeeeeeeee05",
+      owner_id: masterId,
+      project_id: projects[4].id,
+      invoice_number: `INV-${ym}-0005`,
+      term: "Pelunasan",
+      issue_date: dPast3,
+      due_date: dNext2,
+      status: "Paid",
+      subtotal: 4500000,
+      discount: 0,
+      tax: 0,
+      total: 4500000,
+      customer_snapshot: customers[4],
+      business_snapshot: bizSetting,
+      project_snapshot: { order_number: projects[4].order_number, name: projects[4].name, contract_value: projects[4].contract_value },
+      payment_info: "BCA 0882345611 a.n. PT Daysheet Digital Nusantara",
+      notes: "Sudah dibayar lunas di muka.",
+      issued_at: `${dPast3}T10:15:00+07:00`,
+      created_at: now,
+      updated_at: now,
+    },
+  ];
+  writeTable("invoices", invoices);
+
+  writeTable("invoice_items", [
+    { id: "ef000000-0000-4000-8000-000000000001", owner_id: masterId, invoice_id: invoices[0].id, sort_order: 0, description: "Pengembangan Dashboard Inventaris Farmasi & Alkes", quantity: 1, unit: "Paket", unit_price: 12000000, line_total: 12000000, created_at: now },
+    { id: "ef000000-0000-4000-8000-000000000002", owner_id: masterId, invoice_id: invoices[1].id, sort_order: 0, description: "Sistem Manajemen Gudang, PO & Surat Jalan Multi-Role", quantity: 1, unit: "Paket", unit_price: 14500000, line_total: 14500000, created_at: now },
+    { id: "ef000000-0000-4000-8000-000000000003", owner_id: masterId, invoice_id: invoices[2].id, sort_order: 0, description: "Web Order Katering & Generator Invoice Otomatis", quantity: 1, unit: "Paket", unit_price: 9800000, line_total: 9800000, created_at: now },
+    { id: "ef000000-0000-4000-8000-000000000004", owner_id: masterId, invoice_id: invoices[3].id, sort_order: 0, description: "DP 50% Portal Tracking Proyek Event & Vendor", quantity: 1, unit: "Termin", unit_price: 5750000, line_total: 5750000, created_at: now },
+    { id: "ef000000-0000-4000-8000-000000000005", owner_id: masterId, invoice_id: invoices[4].id, sort_order: 0, description: "Custom Spreadsheet Payroll & Otomasi Slip Gaji", quantity: 1, unit: "Paket", unit_price: 4500000, line_total: 4500000, created_at: now },
+  ]);
+
+  const payments = [
+    { id: "f1000000-0000-4000-8000-000000000001", owner_id: masterId, invoice_id: invoices[0].id, payment_date: dPast6, amount: 12000000, method: "Transfer Bank", reference: "BCA-990123", proof_path: null, notes: "Pelunasan Klinik Medika Sentosa", status: "Valid", idempotency_key: "seed-pay-1", created_at: now, updated_at: now },
+    { id: "f1000000-0000-4000-8000-000000000002", owner_id: masterId, invoice_id: invoices[1].id, payment_date: dPast14, amount: 7250000, method: "Transfer Bank", reference: "BCA-990455", proof_path: null, notes: "DP 50% PT Nusantara Logistik", status: "Valid", idempotency_key: "seed-pay-2", created_at: now, updated_at: now },
+    { id: "f1000000-0000-4000-8000-000000000003", owner_id: masterId, invoice_id: invoices[2].id, payment_date: dPast10, amount: 4900000, method: "Transfer Bank", reference: "BCA-990712", proof_path: null, notes: "DP 50% CV Harmoni Katering", status: "Valid", idempotency_key: "seed-pay-3", created_at: now, updated_at: now },
+    { id: "f1000000-0000-4000-8000-000000000004", owner_id: masterId, invoice_id: invoices[4].id, payment_date: dPast3, amount: 4500000, method: "Transfer Bank", reference: "MDR-881204", proof_path: null, notes: "Pelunasan penuh PT Karya Teknik Mandiri", status: "Valid", idempotency_key: "seed-pay-4", created_at: now, updated_at: now },
+  ];
+  writeTable("payments", payments);
+
+  writeTable("receipts", [
+    { id: "f2000000-0000-4000-8000-000000000001", owner_id: masterId, payment_id: payments[0].id, receipt_number: `KWT-${ym}-0001`, issued_at: `${dPast6}T11:00:00+07:00`, status: "Valid", document_snapshot: { receipt_number: `KWT-${ym}-0001`, payment_date: dPast6, amount: 12000000, method: "Transfer Bank", reference: "BCA-990123", invoice_number: invoices[0].invoice_number }, created_at: now, updated_at: now },
+    { id: "f2000000-0000-4000-8000-000000000002", owner_id: masterId, payment_id: payments[1].id, receipt_number: `KWT-${ym}-0002`, issued_at: `${dPast14}T13:00:00+07:00`, status: "Valid", document_snapshot: { receipt_number: `KWT-${ym}-0002`, payment_date: dPast14, amount: 7250000, method: "Transfer Bank", reference: "BCA-990455", invoice_number: invoices[1].invoice_number }, created_at: now, updated_at: now },
+    { id: "f2000000-0000-4000-8000-000000000003", owner_id: masterId, payment_id: payments[2].id, receipt_number: `KWT-${ym}-0003`, issued_at: `${dPast10}T15:00:00+07:00`, status: "Valid", document_snapshot: { receipt_number: `KWT-${ym}-0003`, payment_date: dPast10, amount: 4900000, method: "Transfer Bank", reference: "BCA-990712", invoice_number: invoices[2].invoice_number }, created_at: now, updated_at: now },
+    { id: "f2000000-0000-4000-8000-000000000004", owner_id: masterId, payment_id: payments[3].id, receipt_number: `KWT-${ym}-0004`, issued_at: `${dPast3}T16:00:00+07:00`, status: "Valid", document_snapshot: { receipt_number: `KWT-${ym}-0004`, payment_date: dPast3, amount: 4500000, method: "Transfer Bank", reference: "MDR-881204", invoice_number: invoices[4].invoice_number }, created_at: now, updated_at: now },
+  ]);
+
+  writeTable("document_sequences", [
+    { id: "f3000000-0000-4000-8000-000000000001", owner_id: masterId, document_type: "ORD", period: ym, last_number: 6 },
+    { id: "f3000000-0000-4000-8000-000000000002", owner_id: masterId, document_type: "INV", period: ym, last_number: 5 },
+    { id: "f3000000-0000-4000-8000-000000000003", owner_id: masterId, document_type: "KWT", period: ym, last_number: 4 },
+  ]);
 
   window.localStorage.setItem(SEED_FLAG, "done");
 }

@@ -1,13 +1,13 @@
 {
-  "syncedAt": "2026-12-28T04:01:36.683Z",
-  "durationMs": 6360,
+  "syncedAt": "2026-12-28T15:24:28.882Z",
+  "durationMs": 84760,
   "projects": {
     "fieldforce-hub": {
       "id": "fieldforce-hub",
       "repoOwner": "gabisaexcel-ui",
       "repoName": "FieldForceHub",
       "branch": "main",
-      "builtAt": "2026-12-27T15:16:06.351Z",
+      "builtAt": "2026-12-28T15:23:17.564Z",
       "latestCommit": {
         "sha": "f70133cc0a2ef446493df6f82fb2f69b0f622887",
         "shortSha": "f70133c",
@@ -88,7 +88,7 @@
       "repoOwner": "pratamarafiadytio-star",
       "repoName": "inventory_plat",
       "branch": "main",
-      "builtAt": "2026-12-27T14:14:04.942Z",
+      "builtAt": "2026-12-28T15:23:28.042Z",
       "latestCommit": {
         "sha": "6e14d658a711ce48055887cb435240b2337339b1",
         "shortSha": "6e14d65",
@@ -169,7 +169,7 @@
       "repoOwner": "ratnaayucantika3-creator",
       "repoName": "dakar-andi",
       "branch": "main",
-      "builtAt": "2026-12-28T02:56:22.227Z",
+      "builtAt": "2026-12-28T15:24:08.517Z",
       "latestCommit": {
         "sha": "d11580ebc0df5d8487b7aae8e9dc3ff49c9afacc",
         "shortSha": "d11580e",
@@ -226,7 +226,7 @@
       "repoOwner": "siapabangku576-sketch",
       "repoName": "Inv_nando",
       "branch": "main",
-      "builtAt": "2026-12-28T02:56:22.393Z",
+      "builtAt": "2026-12-28T15:24:08.626Z",
       "latestCommit": {
         "sha": "bd2d70ed602281d257fe525f9d85fd8d00d7d7e6",
         "shortSha": "bd2d70e",
@@ -283,7 +283,7 @@
       "repoOwner": "ratnaayucantika3-creator",
       "repoName": "Putri-sayur",
       "branch": "main",
-      "builtAt": "2026-12-28T03:14:17.738Z",
+      "builtAt": "2026-12-28T15:23:57.497Z",
       "latestCommit": {
         "sha": "afc8b53cd6df6aa242e681a3ce620ba30d666eab",
         "shortSha": "afc8b53",
@@ -364,7 +364,7 @@
       "repoOwner": "daysheet7-ui",
       "repoName": "System_Daysheet",
       "branch": "main",
-      "builtAt": "2026-12-28T04:00:54.047Z",
+      "builtAt": "2026-12-28T15:24:20.747Z",
       "latestCommit": {
         "sha": "4053dc639e1cc09e0e619d70e41946c7d52d9439",
         "shortSha": "4053dc6",
@@ -421,7 +421,7 @@
       "repoOwner": "daysheet7-ui",
       "repoName": "order_daysheet",
       "branch": "main",
-      "builtAt": "2026-12-28T04:01:36.674Z",
+      "builtAt": "2026-12-28T15:24:28.877Z",
       "latestCommit": {
         "sha": "7aa4699642503144ee8669a84a82b6498f98aaab",
         "shortSha": "7aa4699",
@@ -470,6 +470,249 @@
           "author": "Dandimaulana12",
           "date": "2026-12-05T23:03:59+07:00",
           "url": "https://github.com/daysheet7-ui/order_daysheet/commit/6eb9bc7b8b943e4ecf1ad82dcc5c3e005a83ec1b"
+        }
+      ]
+    },
+    "wedding": {
+      "id": "wedding",
+      "repoOwner": "gabisaexcel-ui",
+      "repoName": "wedding",
+      "branch": "main",
+      "builtAt": "2026-12-28T15:23:28.113Z",
+      "latestCommit": {
+        "sha": "ded760fdf841587a270326812fe9b1f1981c0743",
+        "shortSha": "ded760f",
+        "message": "fix bug and revisi",
+        "author": "Dandimaulana12",
+        "date": "2026-09-14T21:44:49+07:00",
+        "url": "https://github.com/gabisaexcel-ui/wedding/commit/ded760fdf841587a270326812fe9b1f1981c0743"
+      },
+      "recentCommits": [
+        {
+          "sha": "ded760fdf841587a270326812fe9b1f1981c0743",
+          "shortSha": "ded760f",
+          "message": "fix bug and revisi",
+          "author": "Dandimaulana12",
+          "date": "2026-09-14T21:44:49+07:00",
+          "url": "https://github.com/gabisaexcel-ui/wedding/commit/ded760fdf841587a270326812fe9b1f1981c0743"
+        },
+        {
+          "sha": "5d342c53a2079dc6e1a6af297a0e76562b88d609",
+          "shortSha": "5d342c5",
+          "message": "fix bug",
+          "author": "Dandimaulana12",
+          "date": "2026-09-14T08:54:38+07:00",
+          "url": "https://github.com/gabisaexcel-ui/wedding/commit/5d342c53a2079dc6e1a6af297a0e76562b88d609"
+        },
+        {
+          "sha": "dad8fba95adfb428fe067c9c947503c3f4084eb6",
+          "shortSha": "dad8fba",
+          "message": "add kirim",
+          "author": "Dandimaulana12",
+          "date": "2026-09-13T23:54:31+07:00",
+          "url": "https://github.com/gabisaexcel-ui/wedding/commit/dad8fba95adfb428fe067c9c947503c3f4084eb6"
+        },
+        {
+          "sha": "3416b41f6ac3de45180597fd98694a434bcc0208",
+          "shortSha": "3416b41",
+          "message": "fix any bug and adding update code",
+          "author": "Dandimaulana12",
+          "date": "2026-09-13T23:47:46+07:00",
+          "url": "https://github.com/gabisaexcel-ui/wedding/commit/3416b41f6ac3de45180597fd98694a434bcc0208"
+        },
+        {
+          "sha": "9d8dcb9c1430b15e83831ed560ad5c3456007041",
+          "shortSha": "9d8dcb9",
+          "message": "add satuan dropdown",
+          "author": "Dandimaulana12",
+          "date": "2026-09-13T13:06:57+07:00",
+          "url": "https://github.com/gabisaexcel-ui/wedding/commit/9d8dcb9c1430b15e83831ed560ad5c3456007041"
+        },
+        {
+          "sha": "fe8bba1fccbd8107339ed925043d6149327b10da",
+          "shortSha": "fe8bba1",
+          "message": "fix any bug",
+          "author": "Dandimaulana12",
+          "date": "2026-09-12T11:46:25+07:00",
+          "url": "https://github.com/gabisaexcel-ui/wedding/commit/fe8bba1fccbd8107339ed925043d6149327b10da"
+        },
+        {
+          "sha": "24d2e31e4fb8c85fe933cfcad0c252ca58a39565",
+          "shortSha": "24d2e31",
+          "message": "update",
+          "author": "Dandimaulana12",
+          "date": "2026-09-11T20:10:34+07:00",
+          "url": "https://github.com/gabisaexcel-ui/wedding/commit/24d2e31e4fb8c85fe933cfcad0c252ca58a39565"
+        },
+        {
+          "sha": "c9b0fac75455be3f38039ac2d187d80239abbb7b",
+          "shortSha": "c9b0fac",
+          "message": "update again",
+          "author": "Dandimaulana12",
+          "date": "2026-09-11T19:59:34+07:00",
+          "url": "https://github.com/gabisaexcel-ui/wedding/commit/c9b0fac75455be3f38039ac2d187d80239abbb7b"
+        }
+      ]
+    },
+    "azura-mua": {
+      "id": "azura-mua",
+      "repoOwner": "laptopasoy123-jpg",
+      "repoName": "azura_mua",
+      "branch": "main",
+      "builtAt": "2026-12-28T15:23:39.314Z",
+      "latestCommit": {
+        "sha": "f8ac7c251c7af189b0e4e00ed74ccae22de01252",
+        "shortSha": "f8ac7c2",
+        "message": "update revisi fitting form",
+        "author": "Dandimaulana12",
+        "date": "2026-12-25T10:51:34+07:00",
+        "url": "https://github.com/laptopasoy123-jpg/azura_mua/commit/f8ac7c251c7af189b0e4e00ed74ccae22de01252"
+      },
+      "recentCommits": [
+        {
+          "sha": "f8ac7c251c7af189b0e4e00ed74ccae22de01252",
+          "shortSha": "f8ac7c2",
+          "message": "update revisi fitting form",
+          "author": "Dandimaulana12",
+          "date": "2026-12-25T10:51:34+07:00",
+          "url": "https://github.com/laptopasoy123-jpg/azura_mua/commit/f8ac7c251c7af189b0e4e00ed74ccae22de01252"
+        },
+        {
+          "sha": "c912674bd41dab4955476749ba7a709dd771c126",
+          "shortSha": "c912674",
+          "message": "fix bug",
+          "author": "Dandimaulana12",
+          "date": "2026-11-24T00:27:42+07:00",
+          "url": "https://github.com/laptopasoy123-jpg/azura_mua/commit/c912674bd41dab4955476749ba7a709dd771c126"
+        },
+        {
+          "sha": "fb0ea28c99aed104998e213cf1b1e5bbbd42bd17",
+          "shortSha": "fb0ea28",
+          "message": "fix bug all",
+          "author": "Dandimaulana12",
+          "date": "2026-11-23T20:12:48+07:00",
+          "url": "https://github.com/laptopasoy123-jpg/azura_mua/commit/fb0ea28c99aed104998e213cf1b1e5bbbd42bd17"
+        },
+        {
+          "sha": "01a08c446ab6ac6c2c43290d4d083681e767c1b5",
+          "shortSha": "01a08c4",
+          "message": "fix update code",
+          "author": "Dandimaulana12",
+          "date": "2026-11-23T18:35:24+07:00",
+          "url": "https://github.com/laptopasoy123-jpg/azura_mua/commit/01a08c446ab6ac6c2c43290d4d083681e767c1b5"
+        },
+        {
+          "sha": "39e1c8d5f6e8debf3f9ac801574771990fd98b84",
+          "shortSha": "39e1c8d",
+          "message": "fix bug kwitansi",
+          "author": "Dandimaulana12",
+          "date": "2026-11-23T17:46:38+07:00",
+          "url": "https://github.com/laptopasoy123-jpg/azura_mua/commit/39e1c8d5f6e8debf3f9ac801574771990fd98b84"
+        },
+        {
+          "sha": "cd7ee3aedea2333ac07ff56bec794e682e5cef64",
+          "shortSha": "cd7ee3a",
+          "message": "Lock attire strictly by same-date customer conflicts & normalize desktop typography across all tabs",
+          "author": "tio",
+          "date": "2026-11-21T02:27:07+07:00",
+          "url": "https://github.com/laptopasoy123-jpg/azura_mua/commit/cd7ee3aedea2333ac07ff56bec794e682e5cef64"
+        },
+        {
+          "sha": "0fbbc16a551dbf9d61ac35f1317a8a262488b47a",
+          "shortSha": "0fbbc16",
+          "message": "Use minimalist sort arrow icons across headers & fix mobile AttireSelect dropdown card layout",
+          "author": "tio",
+          "date": "2026-11-21T01:56:03+07:00",
+          "url": "https://github.com/laptopasoy123-jpg/azura_mua/commit/0fbbc16a551dbf9d61ac35f1317a8a262488b47a"
+        },
+        {
+          "sha": "9e24791de55d5b131135fbfe88e5af377d75531f",
+          "shortSha": "9e24791",
+          "message": "Add A-Z name sorting across tabs, fix Record Stock & Opname mobile layout, tighten mobile pagination & Dropdown Settings lists",
+          "author": "tio",
+          "date": "2026-11-21T01:40:19+07:00",
+          "url": "https://github.com/laptopasoy123-jpg/azura_mua/commit/9e24791de55d5b131135fbfe88e5af377d75531f"
+        }
+      ]
+    },
+    "inventory-ria": {
+      "id": "inventory-ria",
+      "repoOwner": "laptopasoy123-jpg",
+      "repoName": "inventory_ria",
+      "branch": "main",
+      "builtAt": "2026-12-28T15:23:43.225Z",
+      "latestCommit": {
+        "sha": "ad6b0623d2555e496c88ae36852d79cf7b0d56be",
+        "shortSha": "ad6b062",
+        "message": "w",
+        "author": "tio",
+        "date": "2026-12-22T23:49:53+07:00",
+        "url": "https://github.com/laptopasoy123-jpg/inventory_ria/commit/ad6b0623d2555e496c88ae36852d79cf7b0d56be"
+      },
+      "recentCommits": [
+        {
+          "sha": "ad6b0623d2555e496c88ae36852d79cf7b0d56be",
+          "shortSha": "ad6b062",
+          "message": "w",
+          "author": "tio",
+          "date": "2026-12-22T23:49:53+07:00",
+          "url": "https://github.com/laptopasoy123-jpg/inventory_ria/commit/ad6b0623d2555e496c88ae36852d79cf7b0d56be"
+        },
+        {
+          "sha": "d352e262d59d47fd542c11fc747eedc109feb804",
+          "shortSha": "d352e26",
+          "message": "u",
+          "author": "tio",
+          "date": "2026-12-22T23:42:13+07:00",
+          "url": "https://github.com/laptopasoy123-jpg/inventory_ria/commit/d352e262d59d47fd542c11fc747eedc109feb804"
+        },
+        {
+          "sha": "68ea0bed9db38cfeff630cb9bb9e982f31178ca8",
+          "shortSha": "68ea0be",
+          "message": "update",
+          "author": "tio",
+          "date": "2026-12-22T23:08:51+07:00",
+          "url": "https://github.com/laptopasoy123-jpg/inventory_ria/commit/68ea0bed9db38cfeff630cb9bb9e982f31178ca8"
+        },
+        {
+          "sha": "8ca59154b11597ef32cac1d878f37195b8b9697a",
+          "shortSha": "8ca5915",
+          "message": "update full",
+          "author": "tio",
+          "date": "2026-12-14T03:26:06+07:00",
+          "url": "https://github.com/laptopasoy123-jpg/inventory_ria/commit/8ca59154b11597ef32cac1d878f37195b8b9697a"
+        },
+        {
+          "sha": "303e3d6b1c022d6cc940c7488ceb1925d3b36380",
+          "shortSha": "303e3d6",
+          "message": "Add auto-formatted currency inputs, clean sidebar & unified tab headers, and zero-preflight API optimization",
+          "author": "tio",
+          "date": "2026-12-07T19:44:57+07:00",
+          "url": "https://github.com/laptopasoy123-jpg/inventory_ria/commit/303e3d6b1c022d6cc940c7488ceb1925d3b36380"
+        },
+        {
+          "sha": "dcfa249138072bb99a36f90714a596119ab8ab46",
+          "shortSha": "dcfa249",
+          "message": "Pin desktop pagination above fixed DaySheet footer with table-only scroll and glossy DaySheet logo shimmer",
+          "author": "tio",
+          "date": "2026-12-07T19:33:10+07:00",
+          "url": "https://github.com/laptopasoy123-jpg/inventory_ria/commit/dcfa249138072bb99a36f90714a596119ab8ab46"
+        },
+        {
+          "sha": "5eb2dc2f38fe72a4513eb6c81d23525addf92fd2",
+          "shortSha": "5eb2dc2",
+          "message": "Polish sidebar company badge, move DaySheet brand to fixed bottom bar with clearance, and make desktop data panel headers sticky",
+          "author": "tio",
+          "date": "2026-12-07T19:25:38+07:00",
+          "url": "https://github.com/laptopasoy123-jpg/inventory_ria/commit/5eb2dc2f38fe72a4513eb6c81d23525addf92fd2"
+        },
+        {
+          "sha": "aba63dabe912b2f6b1028db9f436da7d36b91fe6",
+          "shortSha": "aba63da",
+          "message": "Add manual total price checkbox toggle on Procurement & Non-PO Receipt, and accumulate paid total cost on Dashboard",
+          "author": "tio",
+          "date": "2026-12-07T19:11:44+07:00",
+          "url": "https://github.com/laptopasoy123-jpg/inventory_ria/commit/aba63dabe912b2f6b1028db9f436da7d36b91fe6"
         }
       ]
     }

@@ -7,7 +7,7 @@
 import app from "@order-worker/index";
 
 const R2_PREFIX = "daysheet_localdb__order_daysheet__r2__";
-const SEED_FLAG = "daysheet_localdb__order_daysheet____seeded_v1";
+const SEED_FLAG = "daysheet_localdb__order_daysheet____seeded_v2";
 const COOKIE_KEY = "daysheet_order_session_token";
 
 interface StoredR2Entry {
@@ -228,6 +228,136 @@ function syncCookieFromResponse(res: Response) {
   }
 }
 
+function wibDateOffset(offsetDays: number): string {
+  const wibMs = Date.now() + 7 * 3600 * 1000 + offsetDays * 86_400_000;
+  return new Date(wibMs).toISOString().slice(0, 10);
+}
+
+function buildDemoOrders() {
+  const mkOrder = (
+    idx: number,
+    daysAgo: number,
+    buyerName: string,
+    buyerEmail: string,
+    buyerPhone: string,
+    productTitle: string,
+    blockId: string,
+    productId: string,
+    unitPrice: number,
+    paymentMethod: string,
+    status: "PAID" | "PENDING" | "EXPIRED",
+  ) => {
+    const dateStr = wibDateOffset(-daysAgo);
+    const createdAt = `${dateStr}T${String(9 + (idx % 10)).padStart(2, "0")}:${String((idx * 13) % 59).padStart(2, "0")}:00+07:00`;
+    const paidAt = status === "PAID" ? `${dateStr}T${String(9 + (idx % 10)).padStart(2, "0")}:${String(((idx * 13) + 4) % 59).padStart(2, "0")}:00+07:00` : null;
+    const fee = paymentMethod === "QRIS" ? 1500 : 4000;
+    return {
+      id: `00000000-0000-4000-8000-0000000090${String(idx).padStart(2, "0")}`,
+      order_code: `DS-${dateStr.replace(/-/g, "")}-${String(100 + idx)}`,
+      lynk_order_id: null,
+      lynk_checkout_id: null,
+      buyer_name: buyerName,
+      buyer_email: buyerEmail,
+      buyer_phone: buyerPhone,
+      items: [
+        {
+          product_id: productId,
+          block_id: blockId,
+          title: productTitle,
+          quantity: 1,
+          unit_price: unitPrice,
+          platform_type: "google_sheets",
+          platform_url: "https://docs.google.com/spreadsheets/d/demo-template",
+          platform_file_key: "",
+          custom_message: "Terima kasih atas pesanan Anda! Klik tautan untuk menyalin template ke Google Drive.",
+          addons: [],
+          payment_method_name: paymentMethod,
+          payment_flow: paymentMethod === "QRIS" ? "qr" : "va_number",
+        },
+      ],
+      custom_answers: [],
+      subtotal: unitPrice,
+      discount: 0,
+      fee,
+      grand_total: unitPrice + fee,
+      currency: "IDR",
+      payment_method: paymentMethod,
+      status,
+      va_number: paymentMethod.includes("VA") ? `880812340000${String(idx).padStart(2, "0")}` : null,
+      qr_string: null,
+      payment_url: null,
+      expires_at: null,
+      paid_at: paidAt,
+      delivered_at: paidAt,
+      created_at: createdAt,
+      updated_at: paidAt || createdAt,
+    };
+  };
+
+  const invBlock = "00000000-0000-4000-8000-000000000106";
+  const finBlock = "00000000-0000-4000-8000-000000000107";
+  const invProd = "00000000-0000-4000-8000-000000000206";
+  const finProd = "00000000-0000-4000-8000-000000000207";
+
+  return [
+    mkOrder(1, 0, "Raka Pradipta", "raka.pradipta@gmail.com", "081234118901", "Template Inventory & Stok Gudang PRO", invBlock, invProd, 129000, "QRIS", "PAID"),
+    mkOrder(2, 0, "Sinta Wulandari", "sinta.wulan@gmail.com", "085788234102", "Financial Tracker & Arus Kas UMKM", finBlock, finProd, 99000, "QRIS", "PAID"),
+    mkOrder(3, 1, "Budi Santoso", "budi.santoso.biz@gmail.com", "081344551203", "Template Inventory & Stok Gudang PRO", invBlock, invProd, 129000, "BCA VA", "PENDING"),
+    mkOrder(4, 1, "Nadya Azzahra", "nadya.azzahra@gmail.com", "082199012304", "Financial Tracker & Arus Kas UMKM", finBlock, finProd, 99000, "QRIS", "PAID"),
+    mkOrder(5, 2, "Dimas Mahendra", "dimas.mahendra@outlook.com", "081122334405", "Template Inventory & Stok Gudang PRO", invBlock, invProd, 129000, "Mandiri VA", "PAID"),
+    mkOrder(6, 3, "Putri Amelia", "putri.amelia98@gmail.com", "081987654306", "Financial Tracker & Arus Kas UMKM", finBlock, finProd, 99000, "QRIS", "PAID"),
+    mkOrder(7, 4, "Faisal Hakim", "faisal.hakim@gmail.com", "085211009907", "Template Inventory & Stok Gudang PRO", invBlock, invProd, 129000, "QRIS", "PAID"),
+    mkOrder(8, 5, "Clarissa Tan", "clarissa.tan@gmail.com", "081299887708", "Financial Tracker & Arus Kas UMKM", finBlock, finProd, 99000, "BCA VA", "EXPIRED"),
+    mkOrder(9, 6, "Hendrawan Putra", "hendrawan.putra@gmail.com", "081377665509", "Template Inventory & Stok Gudang PRO", invBlock, invProd, 129000, "QRIS", "PAID"),
+    mkOrder(10, 8, "Ayu Puspita", "ayu.puspita@gmail.com", "082233445510", "Financial Tracker & Arus Kas UMKM", finBlock, finProd, 99000, "QRIS", "PAID"),
+    mkOrder(11, 10, "Bagas Kurniawan", "bagas.kurnia@gmail.com", "081266554411", "Template Inventory & Stok Gudang PRO", invBlock, invProd, 129000, "Mandiri VA", "PAID"),
+    mkOrder(12, 12, "Dewi Sartika", "dewi.sartika.id@gmail.com", "085712349812", "Financial Tracker & Arus Kas UMKM", finBlock, finProd, 99000, "QRIS", "PAID"),
+  ];
+}
+
+function buildDemoAnalytics() {
+  const days: Record<string, any> = {};
+  let totalViews = 0;
+  let totalClicks = 0;
+  const viewPattern = [118, 142, 136, 165, 189, 214, 178, 152, 169, 198, 224, 241, 207, 184];
+  const clickPattern = [34, 42, 39, 51, 58, 67, 54, 46, 52, 63, 74, 81, 69, 61];
+
+  for (let i = 13; i >= 0; i--) {
+    const key = wibDateOffset(-i);
+    const idx = 13 - i;
+    const views = viewPattern[idx];
+    const clicks = clickPattern[idx];
+    totalViews += views;
+    totalClicks += clicks;
+    days[key] = {
+      date: key,
+      views,
+      clicks,
+      block_clicks: {
+        "00000000-0000-4000-8000-000000000101": Math.round(clicks * 0.25),
+        "00000000-0000-4000-8000-000000000106": Math.round(clicks * 0.42),
+        "00000000-0000-4000-8000-000000000107": Math.round(clicks * 0.33),
+      },
+      social_clicks: {
+        whatsapp: Math.round(clicks * 0.18),
+        instagram: Math.round(clicks * 0.14),
+        tiktok: Math.round(clicks * 0.11),
+      },
+      product_views: {
+        "00000000-0000-4000-8000-000000000106": Math.round(views * 0.46),
+        "00000000-0000-4000-8000-000000000107": Math.round(views * 0.38),
+      },
+    };
+  }
+
+  return {
+    days,
+    total_views: totalViews,
+    total_clicks: totalClicks,
+    updated_at: new Date().toISOString(),
+  };
+}
+
 let seedPromise: Promise<void> | null = null;
 
 async function ensureSeeded(): Promise<void> {
@@ -256,6 +386,15 @@ async function ensureSeeded(): Promise<void> {
       httpMetadata: { contentType: "application/json" },
     });
   }
+
+  // Seed realistic customer orders & 14-day analytics for Admin Dashboard
+  await localBucket.put("_local_db/orders.json", JSON.stringify(buildDemoOrders()), {
+    httpMetadata: { contentType: "application/json" },
+  });
+  await localBucket.put("_local_db/orderan_analytics.json", JSON.stringify(buildDemoAnalytics()), {
+    httpMetadata: { contentType: "application/json" },
+  });
+
   window.localStorage.setItem(SEED_FLAG, "done");
 }
 
