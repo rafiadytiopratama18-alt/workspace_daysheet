@@ -1,10 +1,11 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import * as THREE from "three";
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
-import type { PortfolioProject } from "../types";
+import type { ResolvedHeroMonitor } from "../types";
 
 interface ThreeHeroTourProps {
-  projects: PortfolioProject[];
+  projectCount: number;
+  monitors: [ResolvedHeroMonitor, ResolvedHeroMonitor, ResolvedHeroMonitor];
   isDark: boolean;
 }
 
@@ -57,11 +58,10 @@ function lerp(a: number, b: number, t: number): number {
 }
 
 function createMonitorScreenTexture(
-  title: string,
-  accent: string,
-  coverUrl: string | undefined,
+  monitor: ResolvedHeroMonitor,
   onLoaded?: () => void,
 ): { texture: THREE.CanvasTexture; dispose: () => void } {
+  const { name: title, accent, cover: coverUrl, coverPosX, coverPosY, coverZoom } = monitor;
   const canvas = document.createElement("canvas");
   canvas.width = 768;
   canvas.height = 432;
@@ -123,29 +123,36 @@ function createMonitorScreenTexture(
   let cancelled = false;
   if (coverUrl && ctx) {
     const img = new Image();
-    img.crossOrigin = "anonymous";
+    if (!coverUrl.startsWith("data:")) {
+      img.crossOrigin = "anonymous";
+    }
     img.onload = () => {
       if (cancelled) return;
       ctx.clearRect(0, 0, canvas.width, canvas.height);
 
       const contentTop = 29;
       const contentH = canvas.height - contentTop;
-      const imgRatio = img.width / Math.max(1, img.height);
-      const targetRatio = canvas.width / contentH;
-      let sx = 0;
-      let sy = 0;
-      let sw = img.width;
-      let sh = img.height;
+      const imgW = Math.max(1, img.width);
+      const imgH = Math.max(1, img.height);
+      const posX = clamp01((coverPosX ?? 50) / 100);
+      const posY = clamp01((coverPosY ?? 50) / 100);
+      const zoom = Math.max(1, (coverZoom ?? 100) / 100);
 
-      if (imgRatio > targetRatio) {
-        sw = img.height * targetRatio;
-        sx = (img.width - sw) / 2;
-      } else {
-        sh = img.width / targetRatio;
-        sy = (img.height - sh) / 2;
-      }
+      // Compute exact CSS object-fit: cover + object-position + zoom crop
+      const baseScale = Math.max(canvas.width / imgW, contentH / imgH);
+      const finalScale = baseScale * zoom;
+      const drawW = imgW * finalScale;
+      const drawH = imgH * finalScale;
+      const dx = (canvas.width - drawW) * posX;
+      const dy = contentTop + (contentH - drawH) * posY;
 
-      ctx.drawImage(img, sx, sy, sw, sh, 0, contentTop, canvas.width, contentH);
+      ctx.save();
+      ctx.beginPath();
+      ctx.rect(0, contentTop, canvas.width, contentH);
+      ctx.clip();
+      ctx.drawImage(img, dx, dy, drawW, drawH);
+      ctx.restore();
+
       drawWindowChrome();
 
       const bottomShade = ctx.createLinearGradient(0, canvas.height - 56, 0, canvas.height);
@@ -178,7 +185,7 @@ function createMonitorScreenTexture(
   };
 }
 
-export function ThreeHeroTour({ projects, isDark }: ThreeHeroTourProps) {
+export function ThreeHeroTour({ projectCount, monitors, isDark }: ThreeHeroTourProps) {
   const trackRef = useRef<HTMLElement | null>(null);
   const canvasHostRef = useRef<HTMLDivElement | null>(null);
   const heroIntroRef = useRef<HTMLDivElement | null>(null);
@@ -193,12 +200,9 @@ export function ThreeHeroTour({ projects, isDark }: ThreeHeroTourProps) {
   const [activeStage, setActiveStage] = useState<0 | 1 | 2 | 3>(0);
   const [modelLoaded, setModelLoaded] = useState(false);
 
-  const featuredScreens = useMemo(() => {
-    const center = projects[0];
-    const left = projects[1] || center;
-    const right = projects[2] || left || center;
-    return { left, center, right };
-  }, [projects]);
+  const monitorsKey = monitors
+    .map((m) => `${m.projectId}|${m.name}|${m.accent}|${m.cover}|${m.coverPosX}|${m.coverPosY}|${m.coverZoom}`)
+    .join("||");
 
   useEffect(() => {
     isDarkRef.current = isDark;
@@ -453,26 +457,11 @@ export function ThreeHeroTour({ projects, isDark }: ThreeHeroTourProps) {
     };
     wakeRenderRef.current = wakeRender;
 
-    // Build crisp 16:9 screen textures
+    // Build crisp 16:9 screen textures from Admin Top-3 monitor config
     const texDisposers: Array<() => void> = [];
-    const leftTex = createMonitorScreenTexture(
-      featuredScreens.left?.name || "StokRuang",
-      featuredScreens.left?.accent || "#0d9488",
-      featuredScreens.left?.cover,
-      wakeRender,
-    );
-    const centerTex = createMonitorScreenTexture(
-      featuredScreens.center?.name || "FieldForce Hub",
-      featuredScreens.center?.accent || "#2563eb",
-      featuredScreens.center?.cover,
-      wakeRender,
-    );
-    const rightTex = createMonitorScreenTexture(
-      featuredScreens.right?.name || "1.7 One Decoration",
-      featuredScreens.right?.accent || "#4f46e5",
-      featuredScreens.right?.cover,
-      wakeRender,
-    );
+    const leftTex = createMonitorScreenTexture(monitors[0], wakeRender);
+    const centerTex = createMonitorScreenTexture(monitors[1], wakeRender);
+    const rightTex = createMonitorScreenTexture(monitors[2], wakeRender);
     texDisposers.push(leftTex.dispose, centerTex.dispose, rightTex.dispose);
 
     const loader = new GLTFLoader();
@@ -558,7 +547,7 @@ export function ThreeHeroTour({ projects, isDark }: ThreeHeroTourProps) {
         host.removeChild(renderer.domElement);
       }
     };
-  }, [featuredScreens]);
+  }, [monitorsKey]);
 
   const handlePointerMove = (e: React.MouseEvent<HTMLElement>) => {
     const rect = e.currentTarget.getBoundingClientRect();
@@ -613,7 +602,7 @@ export function ThreeHeroTour({ projects, isDark }: ThreeHeroTourProps) {
           <div className="container hero-intro-inner">
             <div className="hero-pill">
               <span className="hero-pill-dot" />
-              <span>{projects.length} Workspace Interaktif Siap Dicoba</span>
+              <span>{projectCount} Workspace Interaktif Siap Dicoba</span>
             </div>
             <h1>
               Daysheet <span className="hero-title-accent">Portofolio</span>

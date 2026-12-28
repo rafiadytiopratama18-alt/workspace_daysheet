@@ -8,18 +8,27 @@ import {
   LayoutGrid,
   Lock,
   LogOut,
+  Monitor,
   Move,
   Palette,
   RotateCcw,
   Save,
   Upload,
 } from "lucide-react";
-import type { PortfolioProject, PortfolioSettings, PortfolioThemeSettings } from "../types";
+import type {
+  HeroMonitorSlot,
+  PortfolioProject,
+  PortfolioSettings,
+  PortfolioThemeSettings,
+} from "../types";
 import {
   ADMIN_SESSION_KEY,
+  applyProjectOverrides,
   compressCoverImage,
   createDefaultSettings,
   DEFAULT_THEME,
+  getDefaultHeroMonitorSlots,
+  resolveHeroMonitors,
   THEME_PRESETS,
 } from "../lib/portfolioSettings";
 
@@ -37,7 +46,13 @@ interface AdminPanelProps {
   onNotify: (msg: string) => void;
 }
 
-type AdminTab = "cards" | "theme";
+type AdminTab = "cards" | "monitors" | "theme";
+
+const MONITOR_SLOT_LABELS = [
+  { index: 0 as const, label: "Monitor Kiri", sub: "Layar 1 - Scroll Tour 01" },
+  { index: 1 as const, label: "Monitor Tengah", sub: "Layar 2 - Layar Utama & Tour 02" },
+  { index: 2 as const, label: "Monitor Kanan", sub: "Layar 3 - Scroll Tour 03" },
+];
 
 export function AdminPanel({
   baseProjects,
@@ -62,17 +77,40 @@ export function AdminPanel({
     JSON.parse(JSON.stringify(settings)) as PortfolioSettings,
   );
   const [selectedCardId, setSelectedCardId] = useState<string>(baseProjects[0]?.id || "");
+  const [selectedMonitorIdx, setSelectedMonitorIdx] = useState<0 | 1 | 2>(1);
   const [uploading, setUploading] = useState(false);
   const [coverMeta, setCoverMeta] = useState<{ width: number; height: number } | null>(null);
+  const [monitorCoverMeta, setMonitorCoverMeta] = useState<{ width: number; height: number } | null>(
+    null,
+  );
   const [isDraggingCover, setIsDraggingCover] = useState(false);
+  const [isDraggingMonitor, setIsDraggingMonitor] = useState(false);
 
   const previewFrameRef = useRef<HTMLDivElement | null>(null);
+  const monitorPreviewRef = useRef<HTMLDivElement | null>(null);
   const dragOriginRef = useRef<{
     clientX: number;
     clientY: number;
     startX: number;
     startY: number;
   } | null>(null);
+  const monitorDragRef = useRef<{
+    clientX: number;
+    clientY: number;
+    startX: number;
+    startY: number;
+  } | null>(null);
+
+  const draftProjects = applyProjectOverrides(baseProjects, draft);
+  const resolvedMonitors = resolveHeroMonitors(draftProjects, draft);
+  const defaultMonitorSlots = getDefaultHeroMonitorSlots(draftProjects);
+  const activeMonitorSlots: [HeroMonitorSlot, HeroMonitorSlot, HeroMonitorSlot] =
+    draft.heroMonitors && draft.heroMonitors.length === 3
+      ? draft.heroMonitors
+      : defaultMonitorSlots;
+  const activeMonitorSlot = activeMonitorSlots[selectedMonitorIdx];
+  const activeResolvedMonitor = resolvedMonitors[selectedMonitorIdx];
+  const activeMonitorHasCustomCover = Boolean(activeMonitorSlot?.customCover?.trim());
 
   const selectedBase = baseProjects.find((p) => p.id === selectedCardId) || baseProjects[0];
   const selectedOverride = selectedBase ? draft.cards[selectedBase.id] || {} : {};
@@ -88,6 +126,10 @@ export function AdminPanel({
   useEffect(() => {
     setCoverMeta(null);
   }, [currentCover, selectedCardId]);
+
+  useEffect(() => {
+    setMonitorCoverMeta(null);
+  }, [activeResolvedMonitor.cover, selectedMonitorIdx]);
 
   const handleLogin = (e: React.FormEvent) => {
     e.preventDefault();
@@ -200,6 +242,90 @@ export function AdminPanel({
     delete nextCards[selectedBase.id];
     const next = { ...draft, cards: nextCards };
     persistDraft(next, `Card ${selectedBase.name} dikembalikan ke bawaan`);
+  };
+
+  const updateMonitorSlot = (slotIdx: 0 | 1 | 2, patch: Partial<HeroMonitorSlot>) => {
+    setDraft((prev) => {
+      const currentProjects = applyProjectOverrides(baseProjects, prev);
+      const baseSlots =
+        prev.heroMonitors && prev.heroMonitors.length === 3
+          ? prev.heroMonitors
+          : getDefaultHeroMonitorSlots(currentProjects);
+      const nextSlots: [HeroMonitorSlot, HeroMonitorSlot, HeroMonitorSlot] = [
+        { ...baseSlots[0] },
+        { ...baseSlots[1] },
+        { ...baseSlots[2] },
+      ];
+      nextSlots[slotIdx] = {
+        ...nextSlots[slotIdx],
+        ...patch,
+      };
+      return {
+        ...prev,
+        heroMonitors: nextSlots,
+      };
+    });
+  };
+
+  const handleMonitorCoverUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    e.target.value = "";
+    if (!file) return;
+    setUploading(true);
+    try {
+      const dataUrl = await compressCoverImage(file);
+      updateMonitorSlot(selectedMonitorIdx, {
+        customCover: dataUrl,
+        coverPosX: 50,
+        coverPosY: 50,
+        coverZoom: 100,
+      });
+      onNotify("Sampul layar PC siap diatur posisinya");
+    } catch (err) {
+      onNotify(err instanceof Error ? err.message : "Gagal memuat gambar");
+    } finally {
+      setUploading(false);
+    }
+  };
+
+  const handleMonitorPointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
+    e.currentTarget.setPointerCapture(e.pointerId);
+    setIsDraggingMonitor(true);
+    monitorDragRef.current = {
+      clientX: e.clientX,
+      clientY: e.clientY,
+      startX: activeResolvedMonitor.coverPosX,
+      startY: activeResolvedMonitor.coverPosY,
+    };
+  };
+
+  const handleMonitorPointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (!isDraggingMonitor || !monitorDragRef.current || !monitorPreviewRef.current) return;
+    const rect = monitorPreviewRef.current.getBoundingClientRect();
+    const dx = e.clientX - monitorDragRef.current.clientX;
+    const dy = e.clientY - monitorDragRef.current.clientY;
+    const sensitivity = 100 / Math.max(120, Math.min(rect.width, rect.height));
+    const nextX = Math.round(clamp(monitorDragRef.current.startX - dx * sensitivity, 0, 100));
+    const nextY = Math.round(clamp(monitorDragRef.current.startY - dy * sensitivity, 0, 100));
+    updateMonitorSlot(selectedMonitorIdx, { coverPosX: nextX, coverPosY: nextY });
+  };
+
+  const handleMonitorPointerUp = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (isDraggingMonitor) {
+      try {
+        e.currentTarget.releasePointerCapture(e.pointerId);
+      } catch {
+        // ignore
+      }
+    }
+    setIsDraggingMonitor(false);
+    monitorDragRef.current = null;
+  };
+
+  const handleResetMonitors = () => {
+    const next = { ...draft };
+    delete next.heroMonitors;
+    persistDraft(next, "Top 3 layar PC dikembalikan ke bawaan");
   };
 
   const updateThemeField = (key: keyof PortfolioThemeSettings, value: string) => {
@@ -326,6 +452,16 @@ export function AdminPanel({
           >
             <LayoutGrid size={15} />
             <span>Atur Card Portofolio</span>
+          </button>
+          <button
+            type="button"
+            role="tab"
+            aria-selected={activeTab === "monitors"}
+            className={`admin-tab ${activeTab === "monitors" ? "active" : ""}`}
+            onClick={() => setActiveTab("monitors")}
+          >
+            <Monitor size={15} />
+            <span>Top 3 Layar PC</span>
           </button>
           <button
             type="button"
@@ -597,6 +733,292 @@ export function AdminPanel({
                       <p>{currentDesc || "Deskripsi singkat project..."}</p>
                       <span className="preview-btn" style={{ background: currentAccent }}>
                         Jalankan Workspace
+                      </span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </section>
+          </div>
+        )}
+
+        {activeTab === "monitors" && (
+          <div className="admin-monitors-layout">
+            <section className="admin-editor-panel">
+              <div className="admin-editor-head">
+                <div>
+                  <h2>Top 3 Layar PC Halaman Depan</h2>
+                  <p>
+                    Pilih 3 project yang tampil di monitor 3D halaman utama, lalu ganti sampul
+                    atau atur posisi gambar langsung di masing-masing layar.
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  className="admin-btn-secondary"
+                  onClick={handleResetMonitors}
+                >
+                  <RotateCcw size={14} />
+                  <span>Reset Top 3</span>
+                </button>
+              </div>
+
+              {/* Interactive 3-Monitor Selector Bar */}
+              <div className="admin-monitor-trio">
+                {MONITOR_SLOT_LABELS.map((slotInfo) => {
+                  const mon = resolvedMonitors[slotInfo.index];
+                  const isSelected = selectedMonitorIdx === slotInfo.index;
+                  const isCustom = Boolean(activeMonitorSlots[slotInfo.index]?.customCover?.trim());
+                  return (
+                    <button
+                      key={slotInfo.index}
+                      type="button"
+                      className={`admin-monitor-tile ${isSelected ? "active" : ""} ${
+                        slotInfo.index === 1 ? "is-center" : ""
+                      }`}
+                      onClick={() => setSelectedMonitorIdx(slotInfo.index)}
+                    >
+                      <div className="admin-monitor-bezel">
+                        <div className="admin-monitor-screen">
+                          <img
+                            src={mon.cover}
+                            alt={mon.name}
+                            style={{
+                              objectPosition: `${mon.coverPosX}% ${mon.coverPosY}%`,
+                              transform:
+                                mon.coverZoom !== 100 ? `scale(${mon.coverZoom / 100})` : undefined,
+                              transformOrigin: `${mon.coverPosX}% ${mon.coverPosY}%`,
+                            }}
+                          />
+                        </div>
+                        <div className="admin-monitor-stand" />
+                      </div>
+                      <div className="admin-monitor-caption">
+                        <strong>{slotInfo.label}</strong>
+                        <span>
+                          {mon.name}
+                          {isCustom ? " (Sampul Khusus)" : ""}
+                        </span>
+                      </div>
+                    </button>
+                  );
+                })}
+              </div>
+
+              <div className="admin-editor-grid">
+                <div className="admin-form-col">
+                  <div className="admin-field">
+                    <label htmlFor="monitor-project-select">
+                      Project untuk {MONITOR_SLOT_LABELS[selectedMonitorIdx].label}
+                    </label>
+                    <select
+                      id="monitor-project-select"
+                      className="admin-select"
+                      value={activeResolvedMonitor.projectId}
+                      onChange={(e) =>
+                        updateMonitorSlot(selectedMonitorIdx, {
+                          projectId: e.target.value,
+                        })
+                      }
+                    >
+                      {draftProjects.map((proj) => (
+                        <option key={proj.id} value={proj.id}>
+                          {proj.name}
+                          {proj.hidden ? " (Tersembunyi di Grid)" : ""}
+                        </option>
+                      ))}
+                    </select>
+                  </div>
+
+                  <div className="admin-field">
+                    <label>Sampul di Dalam Layar PC</label>
+                    <div className="cover-size-info">
+                      <span>
+                        Ukuran ideal layar PC: <strong>1280 x 720 px</strong> (rasio 16:9)
+                      </span>
+                      {monitorCoverMeta && (
+                        <span className="cover-natural-badge">
+                          Ukuran asli gambar:{" "}
+                          <strong>
+                            {monitorCoverMeta.width} x {monitorCoverMeta.height} px
+                          </strong>
+                        </span>
+                      )}
+                    </div>
+                    <div className="cover-upload-row">
+                      <label className="admin-upload-btn">
+                        <Upload size={14} />
+                        <span>{uploading ? "Memproses..." : "Upload Foto Layar"}</span>
+                        <input
+                          type="file"
+                          accept="image/png,image/jpeg,image/webp,image/svg+xml"
+                          onChange={handleMonitorCoverUpload}
+                          disabled={uploading}
+                          hidden
+                        />
+                      </label>
+                      <button
+                        type="button"
+                        className="admin-btn-secondary"
+                        onClick={() =>
+                          updateMonitorSlot(selectedMonitorIdx, {
+                            customCover: undefined,
+                            coverPosX: undefined,
+                            coverPosY: undefined,
+                            coverZoom: undefined,
+                          })
+                        }
+                      >
+                        <ImageIcon size={14} />
+                        <span>Ikuti Sampul Card</span>
+                      </button>
+                    </div>
+                    <input
+                      type="text"
+                      value={
+                        activeMonitorHasCustomCover &&
+                        !activeMonitorSlot.customCover!.startsWith("data:")
+                          ? activeMonitorSlot.customCover!
+                          : ""
+                      }
+                      onChange={(e) =>
+                        updateMonitorSlot(selectedMonitorIdx, {
+                          customCover: e.target.value.trim() || undefined,
+                        })
+                      }
+                      placeholder="Atau tempel URL foto khusus untuk layar PC ini (https://...)"
+                    />
+                  </div>
+
+                  <div className="cover-position-box">
+                    <div className="cover-position-head">
+                      <span>Atur Posisi & Zoom Layar PC</span>
+                      <button
+                        type="button"
+                        className="btn-link-reset"
+                        onClick={() =>
+                          updateMonitorSlot(selectedMonitorIdx, {
+                            coverPosX: 50,
+                            coverPosY: 50,
+                            coverZoom: 100,
+                          })
+                        }
+                      >
+                        Tengah (Reset)
+                      </button>
+                    </div>
+
+                    <div className="slider-row">
+                      <div className="slider-label">
+                        <span>Geser Kiri - Kanan</span>
+                        <strong>{activeResolvedMonitor.coverPosX}%</strong>
+                      </div>
+                      <input
+                        type="range"
+                        min={0}
+                        max={100}
+                        value={activeResolvedMonitor.coverPosX}
+                        onChange={(e) =>
+                          updateMonitorSlot(selectedMonitorIdx, {
+                            coverPosX: Number(e.target.value),
+                          })
+                        }
+                      />
+                    </div>
+
+                    <div className="slider-row">
+                      <div className="slider-label">
+                        <span>Geser Atas - Bawah</span>
+                        <strong>{activeResolvedMonitor.coverPosY}%</strong>
+                      </div>
+                      <input
+                        type="range"
+                        min={0}
+                        max={100}
+                        value={activeResolvedMonitor.coverPosY}
+                        onChange={(e) =>
+                          updateMonitorSlot(selectedMonitorIdx, {
+                            coverPosY: Number(e.target.value),
+                          })
+                        }
+                      />
+                    </div>
+
+                    <div className="slider-row">
+                      <div className="slider-label">
+                        <span>Perbesar (Zoom)</span>
+                        <strong>{activeResolvedMonitor.coverZoom}%</strong>
+                      </div>
+                      <input
+                        type="range"
+                        min={100}
+                        max={200}
+                        value={activeResolvedMonitor.coverZoom}
+                        onChange={(e) =>
+                          updateMonitorSlot(selectedMonitorIdx, {
+                            coverZoom: Number(e.target.value),
+                          })
+                        }
+                      />
+                    </div>
+                  </div>
+                </div>
+
+                {/* Live Interactive Monitor Screen Preview */}
+                <div className="admin-preview-col">
+                  <div className="preview-head-row">
+                    <span className="preview-label">
+                      Preview {MONITOR_SLOT_LABELS[selectedMonitorIdx].label}
+                    </span>
+                    <span className="preview-drag-hint">
+                      <Move size={12} />
+                      <span>Tarik foto untuk geser</span>
+                    </span>
+                  </div>
+                  <div className="admin-monitor-live-frame">
+                    <div className="admin-monitor-topbar">
+                      <span className="dot-r" />
+                      <span className="dot-y" />
+                      <span className="dot-g" />
+                      <span className="admin-monitor-topbar-title">
+                        {activeResolvedMonitor.name}
+                      </span>
+                    </div>
+                    <div
+                      ref={monitorPreviewRef}
+                      className={`preview-cover-wrap draggable ${isDraggingMonitor ? "dragging" : ""}`}
+                      onPointerDown={handleMonitorPointerDown}
+                      onPointerMove={handleMonitorPointerMove}
+                      onPointerUp={handleMonitorPointerUp}
+                      onPointerCancel={handleMonitorPointerUp}
+                    >
+                      <img
+                        src={activeResolvedMonitor.cover}
+                        alt={activeResolvedMonitor.name}
+                        draggable={false}
+                        onLoad={(e) => {
+                          const img = e.currentTarget;
+                          if (img.naturalWidth && img.naturalHeight) {
+                            setMonitorCoverMeta({
+                              width: img.naturalWidth,
+                              height: img.naturalHeight,
+                            });
+                          }
+                        }}
+                        style={{
+                          objectPosition: `${activeResolvedMonitor.coverPosX}% ${activeResolvedMonitor.coverPosY}%`,
+                          transform:
+                            activeResolvedMonitor.coverZoom !== 100
+                              ? `scale(${activeResolvedMonitor.coverZoom / 100})`
+                              : undefined,
+                          transformOrigin: `${activeResolvedMonitor.coverPosX}% ${activeResolvedMonitor.coverPosY}%`,
+                        }}
+                      />
+                    </div>
+                    <div className="admin-monitor-live-foot">
+                      <span>{MONITOR_SLOT_LABELS[selectedMonitorIdx].sub}</span>
+                      <span>
+                        {activeMonitorHasCustomCover ? "Sampul khusus layar" : "Mengikuti sampul card"}
                       </span>
                     </div>
                   </div>

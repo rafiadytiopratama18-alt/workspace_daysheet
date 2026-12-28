@@ -39,7 +39,26 @@ export interface PortfolioThemeSettings {
   textColor: string;
 }
 
+export interface HeroMonitorSlot {
+  projectId: string;
+  customCover?: string;
+  coverPosX?: number;
+  coverPosY?: number;
+  coverZoom?: number;
+}
+
+export interface ResolvedHeroMonitor {
+  projectId: string;
+  name: string;
+  accent: string;
+  cover: string;
+  coverPosX: number;
+  coverPosY: number;
+  coverZoom: number;
+}
+
 export interface PortfolioSettings {
   theme: PortfolioThemeSettings;
   cards: Record<string, ProjectCardOverride>;
+  heroMonitors?: [HeroMonitorSlot, HeroMonitorSlot, HeroMonitorSlot];
 }

@@ -7,6 +7,7 @@ import {
   isHexDark,
   loadPortfolioSettings,
   PORTFOLIO_SETTINGS_KEY,
+  resolveHeroMonitors,
   savePortfolioSettings,
 } from "./lib/portfolioSettings";
 import { WorkspaceView } from "./components/WorkspaceView";
@@ -58,6 +59,11 @@ export default function App() {
   const visibleProjects = useMemo(
     () => allProjects.filter((p) => !p.hidden),
     [allProjects],
+  );
+
+  const heroMonitors = useMemo(
+    () => resolveHeroMonitors(allProjects, settings),
+    [allProjects, settings],
   );
 
   const workspaceProject = useMemo(() => {
@@ -257,7 +263,8 @@ export default function App() {
           }
         >
           <ThreeHeroTour
-            projects={visibleProjects}
+            projectCount={visibleProjects.length}
+            monitors={heroMonitors}
             isDark={isHexDark(settings.theme.heroBg)}
           />
         </Suspense>

@@ -289,11 +289,11 @@ function buildTripleMonitorDeskScene() {
     armCollar.position.set(0, 0.86, -0.82);
     rigGroup.add(armCollar);
 
-    // Outer reaching arm segment
-    const armBar = new THREE.Mesh(new THREE.BoxGeometry(1.98, 0.065, 0.065), materials.matteBlackMetal);
+    // Outer reaching arm segment (cleanly behind monitors)
+    const armBar = new THREE.Mesh(new THREE.BoxGeometry(1.94, 0.065, 0.065), materials.matteBlackMetal);
     armBar.name = `RigArmBar_${side}`;
-    armBar.position.set(dir * 0.96, 0.88, -0.66);
-    armBar.rotation.y = -dir * 0.16;
+    armBar.position.set(dir * 0.94, 0.88, -0.7);
+    armBar.rotation.y = -dir * 0.14;
     rigGroup.add(armBar);
 
     // Elbow joint
@@ -302,14 +302,14 @@ function buildTripleMonitorDeskScene() {
       materials.anodizedSilver,
     );
     elbow.name = `RigElbow_${side}`;
-    elbow.position.set(dir * 1.92, 0.88, -0.49);
+    elbow.position.set(dir * 1.88, 0.88, -0.56);
     rigGroup.add(elbow);
 
-    // Forearm reaching into back of wing monitor
-    const forearm = new THREE.Mesh(new THREE.BoxGeometry(0.46, 0.065, 0.065), materials.matteBlackMetal);
+    // Forearm reaching cleanly into rear VESA plate without piercing screen
+    const forearm = new THREE.Mesh(new THREE.BoxGeometry(0.32, 0.062, 0.062), materials.matteBlackMetal);
     forearm.name = `RigForearm_${side}`;
-    forearm.position.set(dir * 2.08, 0.9, -0.28);
-    forearm.rotation.y = dir * 0.88;
+    forearm.position.set(dir * 2.02, 0.9, -0.4);
+    forearm.rotation.y = dir * 0.72;
     rigGroup.add(forearm);
   });
 

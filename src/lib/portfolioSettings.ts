@@ -1,7 +1,9 @@
 import type {
+  HeroMonitorSlot,
   PortfolioProject,
   PortfolioSettings,
   PortfolioThemeSettings,
+  ResolvedHeroMonitor,
 } from "../types";
 
 export const PORTFOLIO_SETTINGS_KEY = "daysheet_portfolio_settings_v1";
@@ -86,16 +88,71 @@ export function loadPortfolioSettings(): PortfolioSettings {
     const raw = window.localStorage.getItem(PORTFOLIO_SETTINGS_KEY);
     if (!raw) return createDefaultSettings();
     const parsed = JSON.parse(raw) as Partial<PortfolioSettings>;
+    const heroMonitors =
+      Array.isArray(parsed.heroMonitors) && parsed.heroMonitors.length === 3
+        ? (parsed.heroMonitors as [HeroMonitorSlot, HeroMonitorSlot, HeroMonitorSlot])
+        : undefined;
     return {
       theme: {
         ...DEFAULT_THEME,
         ...(parsed.theme || {}),
       },
       cards: parsed.cards && typeof parsed.cards === "object" ? parsed.cards : {},
+      heroMonitors,
     };
   } catch {
     return createDefaultSettings();
   }
+}
+
+export function getDefaultHeroMonitorSlots(
+  projects: PortfolioProject[],
+): [HeroMonitorSlot, HeroMonitorSlot, HeroMonitorSlot] {
+  const center = projects[0]?.id || "";
+  const left = projects[1]?.id || center;
+  const right = projects[2]?.id || left || center;
+  return [{ projectId: left }, { projectId: center }, { projectId: right }];
+}
+
+export function resolveHeroMonitors(
+  projects: PortfolioProject[],
+  settings: PortfolioSettings,
+): [ResolvedHeroMonitor, ResolvedHeroMonitor, ResolvedHeroMonitor] {
+  const defaults = getDefaultHeroMonitorSlots(projects);
+  const rawSlots =
+    settings.heroMonitors && settings.heroMonitors.length === 3
+      ? settings.heroMonitors
+      : defaults;
+
+  const fallbackProj = projects[0];
+  const resolved = rawSlots.map((slot, idx) => {
+    const target =
+      projects.find((p) => p.id === slot?.projectId) ||
+      projects.find((p) => p.id === defaults[idx]?.projectId) ||
+      fallbackProj;
+
+    const hasCustomCover = Boolean(slot?.customCover?.trim());
+    return {
+      projectId: target?.id || "",
+      name: target?.name || `Layar ${idx + 1}`,
+      accent: target?.accent || "#2563eb",
+      cover: hasCustomCover ? slot!.customCover!.trim() : target?.cover || "",
+      coverPosX:
+        typeof slot?.coverPosX === "number"
+          ? slot.coverPosX
+          : (target?.coverPosX ?? 50),
+      coverPosY:
+        typeof slot?.coverPosY === "number"
+          ? slot.coverPosY
+          : (target?.coverPosY ?? 50),
+      coverZoom:
+        typeof slot?.coverZoom === "number"
+          ? slot.coverZoom
+          : (target?.coverZoom ?? 100),
+    };
+  });
+
+  return [resolved[0], resolved[1], resolved[2]];
 }
 
 export function savePortfolioSettings(settings: PortfolioSettings): void {
