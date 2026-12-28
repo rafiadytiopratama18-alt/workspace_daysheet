@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { ArrowRight, CheckCircle2, Play, X } from "lucide-react";
 import { PORTFOLIO_PROJECTS } from "./data/portfolioProjects";
 import { resetProjectLocalData } from "./lib/localStorageTools";
@@ -43,6 +43,9 @@ export default function App() {
   const [settings, setSettings] = useState<PortfolioSettings>(() => loadPortfolioSettings());
   const [urlState, setUrlState] = useState(() => getUrlMode());
   const [toast, setToast] = useState<string | null>(null);
+  const [revealedCards, setRevealedCards] = useState<Record<string, boolean>>({});
+  const heroRef = useRef<HTMLElement | null>(null);
+  const cardNodesRef = useRef<Map<string, HTMLElement>>(new Map());
 
   const allProjects = useMemo(
     () => applyProjectOverrides(PORTFOLIO_PROJECTS, settings),
@@ -97,6 +100,53 @@ export default function App() {
       document.title = "Daysheet Portofolio";
     }
   }, [urlState.isAdmin, workspaceProject]);
+
+  useEffect(() => {
+    if (urlState.isAdmin || workspaceProject) return;
+    if (typeof window === "undefined" || typeof IntersectionObserver === "undefined") {
+      const all: Record<string, boolean> = {};
+      for (const p of visibleProjects) all[p.id] = true;
+      setRevealedCards(all);
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const newlyVisible: string[] = [];
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            const id = entry.target.getAttribute("data-card-id");
+            if (id) newlyVisible.push(id);
+            observer.unobserve(entry.target);
+          }
+        }
+        if (newlyVisible.length > 0) {
+          setRevealedCards((prev) => {
+            const next = { ...prev };
+            for (const id of newlyVisible) next[id] = true;
+            return next;
+          });
+        }
+      },
+      { threshold: 0.12, rootMargin: "0px 0px -36px 0px" },
+    );
+
+    cardNodesRef.current.forEach((node) => {
+      observer.observe(node);
+    });
+
+    return () => observer.disconnect();
+  }, [urlState.isAdmin, workspaceProject, visibleProjects]);
+
+  const handleHeroMouseMove = useCallback((e: React.MouseEvent<HTMLElement>) => {
+    const el = heroRef.current;
+    if (!el) return;
+    const rect = el.getBoundingClientRect();
+    const x = ((e.clientX - rect.left) / rect.width) * 100;
+    const y = ((e.clientY - rect.top) / rect.height) * 100;
+    el.style.setProperty("--mx", `${x.toFixed(1)}%`);
+    el.style.setProperty("--my", `${y.toFixed(1)}%`);
+  }, []);
 
   const handleSaveSettings = (next: PortfolioSettings) => {
     savePortfolioSettings(next);
@@ -201,9 +251,25 @@ export default function App() {
       </header>
 
       <main>
-        <section id="home" className="hero">
+        <section id="home" className="hero" ref={heroRef} onMouseMove={handleHeroMouseMove}>
+          <div className="hero-backdrop" aria-hidden="true">
+            <div className="hero-grid" />
+            <div className="hero-aurora hero-aurora-1" />
+            <div className="hero-aurora hero-aurora-2" />
+            <div className="hero-aurora hero-aurora-3" />
+            <div className="hero-beam hero-beam-1" />
+            <div className="hero-beam hero-beam-2" />
+            <div className="hero-spotlight" />
+          </div>
+
           <div className="container hero-content">
-            <h1>Daysheet Portofolio</h1>
+            <div className="hero-pill">
+              <span className="hero-pill-dot" />
+              <span>{visibleProjects.length} Workspace Interaktif Siap Dicoba</span>
+            </div>
+            <h1>
+              Daysheet <span className="hero-title-accent">Portofolio</span>
+            </h1>
             <p className="hero-text">
               Kumpulan aplikasi web operasional buatan Daysheet untuk membantu pengelolaan tim
               lapangan, inventori gudang, studio acara, distribusi, dan alur kerja bisnis
@@ -212,26 +278,44 @@ export default function App() {
             <div className="hero-actions">
               <a href="#portofolio" className="btn-primary">
                 <span>Lihat Portofolio</span>
-                <ArrowRight size={16} />
+                <ArrowRight size={16} className="btn-arrow" />
               </a>
             </div>
           </div>
         </section>
 
         <section id="portofolio" className="portfolio-section">
-          <div className="container">
+          <div className="portfolio-ambient" aria-hidden="true" />
+          <div className="container portfolio-container">
             <div className="section-head">
               <h2>Portofolio</h2>
               <p>Pilih project di bawah untuk membuka dan mencoba langsung di workspace.</p>
             </div>
 
             <div className="cards-grid">
-              {visibleProjects.map((project) => {
+              {visibleProjects.map((project, index) => {
                 const posX = project.coverPosX ?? 50;
                 const posY = project.coverPosY ?? 50;
                 const zoom = project.coverZoom ?? 100;
+                const fromDirection = index % 2 === 0 ? "from-left" : "from-right";
+                const isRevealed = Boolean(revealedCards[project.id]);
+                const staggerMs = (index % 2) * 110;
                 return (
-                  <article key={project.id} className="card">
+                  <article
+                    key={project.id}
+                    data-card-id={project.id}
+                    ref={(el) => {
+                      if (el) cardNodesRef.current.set(project.id, el);
+                      else cardNodesRef.current.delete(project.id);
+                    }}
+                    className={`card card-reveal ${fromDirection}${isRevealed ? " is-visible" : ""}`}
+                    style={
+                      {
+                        "--card-accent": project.accent,
+                        "--reveal-delay": `${staggerMs}ms`,
+                      } as React.CSSProperties
+                    }
+                  >
                     <div className="card-cover-wrap">
                       <img
                         src={project.cover}
