@@ -29,8 +29,13 @@ function getUrlMode(): { workspaceId: string | null; isAdmin: boolean } {
   if (typeof window === "undefined") return { workspaceId: null, isAdmin: false };
   const params = new URLSearchParams(window.location.search);
   const wsId = params.get("workspace");
-  const normalizedPath = window.location.pathname.replace(/\/+$/, "") || "/";
-  const isAdmin = normalizedPath === "/admin";
+  const normalizedPath = window.location.pathname.replace(/\/+$/, "").toLowerCase() || "/";
+  const hashPath = window.location.hash.replace(/^#/, "").replace(/\/+$/, "").toLowerCase();
+  const isAdmin =
+    normalizedPath === "/admin" ||
+    normalizedPath === "/admin/index.html" ||
+    hashPath === "/admin" ||
+    params.get("admin") === "1";
   return { workspaceId: wsId, isAdmin };
 }
 
@@ -75,9 +80,11 @@ export default function App() {
     };
     window.addEventListener("storage", onStorage);
     window.addEventListener("popstate", onPopState);
+    window.addEventListener("hashchange", onPopState);
     return () => {
       window.removeEventListener("storage", onStorage);
       window.removeEventListener("popstate", onPopState);
+      window.removeEventListener("hashchange", onPopState);
     };
   }, []);
 

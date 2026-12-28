@@ -152,6 +152,14 @@ function daysheetLocalSyncPlugin(): Plugin {
     configurePreviewServer(server) {
       server.middlewares.use(createEmbeddedAppsMiddleware(distAppsDir));
     },
+    closeBundle() {
+      const distIndex = path.join(__dirname, "dist", "index.html");
+      const distAdminDir = path.join(__dirname, "dist", "admin");
+      if (fs.existsSync(distIndex)) {
+        fs.mkdirSync(distAdminDir, { recursive: true });
+        fs.copyFileSync(distIndex, path.join(distAdminDir, "index.html"));
+      }
+    },
   };
 }
 
