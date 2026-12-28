@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { ArrowRight, CheckCircle2, Play, X } from "lucide-react";
+import { ArrowRight, CheckCircle2, ChevronDown, Play, X } from "lucide-react";
 import { PORTFOLIO_PROJECTS } from "./data/portfolioProjects";
 import { resetProjectLocalData } from "./lib/localStorageTools";
 import {
@@ -262,25 +262,52 @@ export default function App() {
             <div className="hero-spotlight" />
           </div>
 
-          <div className="container hero-content">
-            <div className="hero-pill">
-              <span className="hero-pill-dot" />
-              <span>{visibleProjects.length} Workspace Interaktif Siap Dicoba</span>
+          <div className="container hero-stage">
+            <div className="hero-content">
+              <div className="hero-pill">
+                <span className="hero-pill-dot" />
+                <span>{visibleProjects.length} Workspace Interaktif Siap Dicoba</span>
+              </div>
+              <h1>
+                Daysheet <span className="hero-title-accent">Portofolio</span>
+              </h1>
+              <p className="hero-text">
+                Kumpulan aplikasi web operasional buatan Daysheet untuk membantu pengelolaan tim
+                lapangan, inventori gudang, studio acara, distribusi, dan alur kerja bisnis
+                sehari-hari.
+              </p>
+              <div className="hero-actions">
+                <a href="#portofolio" className="btn-primary">
+                  <span>Lihat Portofolio</span>
+                  <ArrowRight size={16} className="btn-arrow" />
+                </a>
+              </div>
             </div>
-            <h1>
-              Daysheet <span className="hero-title-accent">Portofolio</span>
-            </h1>
-            <p className="hero-text">
-              Kumpulan aplikasi web operasional buatan Daysheet untuk membantu pengelolaan tim
-              lapangan, inventori gudang, studio acara, distribusi, dan alur kerja bisnis
-              sehari-hari.
-            </p>
-            <div className="hero-actions">
-              <a href="#portofolio" className="btn-primary">
-                <span>Lihat Portofolio</span>
-                <ArrowRight size={16} className="btn-arrow" />
-              </a>
-            </div>
+
+            {visibleProjects.length >= 3 && (
+              <div className="hero-showcase" aria-hidden="true">
+                {[visibleProjects[1], visibleProjects[0], visibleProjects[2]].map((item, idx) => (
+                  <div
+                    key={item.id}
+                    className={`hero-glass-card hero-glass-card-${idx}`}
+                    style={{ "--glass-accent": item.accent } as React.CSSProperties}
+                  >
+                    <div className="hero-glass-thumb">
+                      <img src={item.cover} alt="" loading="eager" />
+                    </div>
+                    <div className="hero-glass-meta">
+                      <span className="hero-glass-dot" />
+                      <span className="hero-glass-title">{item.name}</span>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            )}
+
+            <a href="#portofolio" className="hero-scroll-cue" aria-label="Gulir ke daftar portofolio">
+              <span>Jelajahi Portofolio</span>
+              <ChevronDown size={16} className="hero-scroll-chevron" />
+            </a>
           </div>
         </section>
 
