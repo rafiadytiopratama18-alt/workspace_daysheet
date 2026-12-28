@@ -29,13 +29,15 @@ function pureLocalInventoryRiaPlugin() {
         };
       }
       if (normalized.endsWith("/inventory_ria/apps/web/src/lib/api.ts")) {
-        return {
-          code: code.replace(
-            /const DEFAULT_PROD_API_URL\s*=\s*['"][^'"]+['"]/,
-            `const DEFAULT_PROD_API_URL = ''`,
-          ),
-          map: null,
-        };
+        let next = code.replace(
+          /const DEFAULT_PROD_API_URL\s*=\s*['"][^'"]+['"]/,
+          `const DEFAULT_PROD_API_URL = ''`,
+        );
+        next = next.replace(
+          /export const attachmentUrl = \(key\?: string \| null\) =>\s*key \? `\$\{baseUrl\}\/api\/uploads\/\$\{encodeURIComponent\(key\)\.replace\(\/%2F\/g, '\/'\)\}` : ''/,
+          `export const attachmentUrl = (key?: string | null) => !key ? '' : (/^(https?:|data:|\\/demo-media\\/)/i.test(key) ? key : \`\${baseUrl}/api/uploads/\${encodeURIComponent(key).replace(/%2F/g, '/')}\`)`,
+        );
+        return { code: next, map: null };
       }
       return null;
     },

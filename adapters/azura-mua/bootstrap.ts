@@ -5,7 +5,7 @@
  */
 
 const STORAGE_KEY = "azura-mua-demo-v1";
-const SEED_FLAG = "daysheet_localdb__azura_mua____seeded_v2";
+const SEED_FLAG = "daysheet_localdb__azura_mua____seeded_v3";
 
 function dateOffset(offsetDays: number): string {
   return new Date(Date.now() + offsetDays * 86_400_000).toISOString().slice(0, 10);
@@ -158,14 +158,14 @@ function seedAzuraMuaLocalDb() {
   ];
 
   const weddingAttire = [
-    { id: "attire-1", code: "BTR-0001", name: "Kebaya Sekar Arum Ivory", category: "Bride", size: "M", status: "Tersedia" },
-    { id: "attire-2", code: "BTR-0002", name: "Kebaya Ayu Ratih Champagne", category: "Bride", size: "L", status: "Terpakai" },
-    { id: "attire-3", code: "BTR-0003", name: "Paes Ageng Velvet Maroon", category: "Bride", size: "S", status: "Laundry" },
-    { id: "attire-4", code: "BTR-0004", name: "Kebaya Modern Sage Pearl", category: "Bride", size: "M", status: "Tersedia" },
-    { id: "attire-5", code: "BTR-0005", name: "Beskap Gading Payet Gold", category: "Groom", size: "L", status: "Tersedia" },
-    { id: "attire-6", code: "BTR-0006", name: "Beskap Surjan Navy Royal", category: "Groom", size: "XL", status: "Tersedia" },
-    { id: "attire-7", code: "BTR-0007", name: "Beskap Klasik Hitam Beludru", category: "Groom", size: "M", status: "Laundry" },
-    { id: "attire-8", code: "BTR-0008", name: "Beskap Sunda Broken White", category: "Groom", size: "L", status: "Terpakai" },
+    { id: "attire-1", code: "BTR-0001", name: "Kebaya Sekar Arum Ivory", category: "Bride", size: "M", status: "Tersedia", imageUrl: "/demo-media/mua-kebaya-ivory.webp" },
+    { id: "attire-2", code: "BTR-0002", name: "Kebaya Ayu Ratih Champagne", category: "Bride", size: "L", status: "Terpakai", imageUrl: "/demo-media/mua-kebaya-champagne.webp" },
+    { id: "attire-3", code: "BTR-0003", name: "Paes Ageng Velvet Maroon", category: "Bride", size: "S", status: "Laundry", imageUrl: "/demo-media/mua-kebaya-maroon.webp" },
+    { id: "attire-4", code: "BTR-0004", name: "Kebaya Modern Sage Pearl", category: "Bride", size: "M", status: "Tersedia", imageUrl: "/demo-media/mua-kebaya-sage.webp" },
+    { id: "attire-5", code: "BTR-0005", name: "Beskap Gading Payet Gold", category: "Groom", size: "L", status: "Tersedia", imageUrl: "/demo-media/mua-beskap-gading.webp" },
+    { id: "attire-6", code: "BTR-0006", name: "Beskap Surjan Navy Royal", category: "Groom", size: "XL", status: "Tersedia", imageUrl: "/demo-media/mua-beskap-navy.webp" },
+    { id: "attire-7", code: "BTR-0007", name: "Beskap Klasik Hitam Beludru", category: "Groom", size: "M", status: "Laundry", imageUrl: "/demo-media/mua-beskap-hitam.webp" },
+    { id: "attire-8", code: "BTR-0008", name: "Beskap Sunda Broken White", category: "Groom", size: "L", status: "Terpakai", imageUrl: "/demo-media/mua-beskap-sunda.webp" },
   ];
 
   const employees = [

@@ -5,7 +5,7 @@
  */
 
 const STATE_KEY = "daysheet_localdb__putri_sayur__state";
-const SEED_FLAG = "daysheet_localdb__putri_sayur____seeded_v2";
+const SEED_FLAG = "daysheet_localdb__putri_sayur____seeded_v3";
 const TX_KEY = "daysheet_localdb__putri_sayur__tx";
 const BACKUPS_KEY = "daysheet_localdb__putri_sayur__backups";
 
@@ -54,18 +54,18 @@ function createDemoState() {
   const ym = today.slice(0, 7).replace("-", "");
 
   const products = [
-    { id: "p-bayam", code: "SYR-001", name: "Bayam Hijau Segar", category: "Sayur", unit: "ikat", catalogPrice: 4500, referenceBuyPrice: 3000, minStock: 25 },
-    { id: "p-kangkung", code: "SYR-002", name: "Kangkung Akar Hidroponik", category: "Sayur", unit: "ikat", catalogPrice: 5000, referenceBuyPrice: 3200, minStock: 20 },
-    { id: "p-wortel", code: "SYR-003", name: "Wortel Brastagi Super", category: "Sayur", unit: "kg", catalogPrice: 16000, referenceBuyPrice: 11500, minStock: 20 },
-    { id: "p-tomat", code: "SYR-004", name: "Tomat Merah Grade A", category: "Sayur", unit: "kg", catalogPrice: 18500, referenceBuyPrice: 13500, minStock: 18 },
-    { id: "p-cabai", code: "SYR-005", name: "Cabai Rawit Merah", category: "Sayur", unit: "kg", catalogPrice: 58000, referenceBuyPrice: 46000, minStock: 8 },
-    { id: "p-bawang", code: "SYR-006", name: "Bawang Merah Brebes Kupas", category: "Sayur", unit: "kg", catalogPrice: 46000, referenceBuyPrice: 37000, minStock: 10 },
-    { id: "p-brokoli", code: "SYR-007", name: "Brokoli Hijau Lembang", category: "Sayur", unit: "kg", catalogPrice: 32000, referenceBuyPrice: 24000, minStock: 10 },
-    { id: "p-kentang", code: "SYR-008", name: "Kentang Dieng AB", category: "Sayur", unit: "kg", catalogPrice: 21000, referenceBuyPrice: 16500, minStock: 25 },
-    { id: "p-jeruk", code: "BH-001", name: "Jeruk Santang Madu", category: "Buah", unit: "kg", catalogPrice: 34000, referenceBuyPrice: 25500, minStock: 12 },
-    { id: "p-semangka", code: "BH-002", name: "Semangka Merah Non-Biji", category: "Buah", unit: "kg", catalogPrice: 13500, referenceBuyPrice: 9500, minStock: 20 },
-    { id: "p-alpukat", code: "BH-003", name: "Alpukat Mentega Super", category: "Buah", unit: "kg", catalogPrice: 38000, referenceBuyPrice: 29000, minStock: 10 },
-    { id: "p-lemon", code: "BH-004", name: "Lemon Impor Australia", category: "Buah", unit: "kg", catalogPrice: 42000, referenceBuyPrice: 33000, minStock: 8 },
+    { id: "p-bayam", code: "SYR-001", name: "Bayam Hijau Segar", category: "Sayur", unit: "ikat", catalogPrice: 4500, referenceBuyPrice: 3000, minStock: 25, imageUrl: "/demo-media/sayur-bayam.webp" },
+    { id: "p-kangkung", code: "SYR-002", name: "Kangkung Akar Hidroponik", category: "Sayur", unit: "ikat", catalogPrice: 5000, referenceBuyPrice: 3200, minStock: 20, imageUrl: "/demo-media/sayur-kangkung.webp" },
+    { id: "p-wortel", code: "SYR-003", name: "Wortel Brastagi Super", category: "Sayur", unit: "kg", catalogPrice: 16000, referenceBuyPrice: 11500, minStock: 20, imageUrl: "/demo-media/sayur-wortel.webp" },
+    { id: "p-tomat", code: "SYR-004", name: "Tomat Merah Grade A", category: "Sayur", unit: "kg", catalogPrice: 18500, referenceBuyPrice: 13500, minStock: 18, imageUrl: "/demo-media/sayur-tomat.webp" },
+    { id: "p-cabai", code: "SYR-005", name: "Cabai Rawit Merah", category: "Sayur", unit: "kg", catalogPrice: 58000, referenceBuyPrice: 46000, minStock: 8, imageUrl: "/demo-media/sayur-cabai.webp" },
+    { id: "p-bawang", code: "SYR-006", name: "Bawang Merah Brebes Kupas", category: "Sayur", unit: "kg", catalogPrice: 46000, referenceBuyPrice: 37000, minStock: 10, imageUrl: "/demo-media/sayur-bawang.webp" },
+    { id: "p-brokoli", code: "SYR-007", name: "Brokoli Hijau Lembang", category: "Sayur", unit: "kg", catalogPrice: 32000, referenceBuyPrice: 24000, minStock: 10, imageUrl: "/demo-media/sayur-brokoli.webp" },
+    { id: "p-kentang", code: "SYR-008", name: "Kentang Dieng AB", category: "Sayur", unit: "kg", catalogPrice: 21000, referenceBuyPrice: 16500, minStock: 25, imageUrl: "/demo-media/sayur-kentang.webp" },
+    { id: "p-jeruk", code: "BH-001", name: "Jeruk Santang Madu", category: "Buah", unit: "kg", catalogPrice: 34000, referenceBuyPrice: 25500, minStock: 12, imageUrl: "/demo-media/sayur-jeruk.webp" },
+    { id: "p-semangka", code: "BH-002", name: "Semangka Merah Non-Biji", category: "Buah", unit: "kg", catalogPrice: 13500, referenceBuyPrice: 9500, minStock: 20, imageUrl: "/demo-media/sayur-semangka.webp" },
+    { id: "p-alpukat", code: "BH-003", name: "Alpukat Mentega Super", category: "Buah", unit: "kg", catalogPrice: 38000, referenceBuyPrice: 29000, minStock: 10, imageUrl: "/demo-media/sayur-alpukat.webp" },
+    { id: "p-lemon", code: "BH-004", name: "Lemon Impor Australia", category: "Buah", unit: "kg", catalogPrice: 42000, referenceBuyPrice: 33000, minStock: 8, imageUrl: "/demo-media/sayur-lemon.webp" },
   ];
 
   const purchases = [
