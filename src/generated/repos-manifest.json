@@ -1,6 +1,6 @@
 {
-  "syncedAt": "2026-12-28T16:17:06.949Z",
-  "durationMs": 6231,
+  "syncedAt": "2026-12-28T16:35:17.594Z",
+  "durationMs": 5753,
   "projects": {
     "fieldforce-hub": {
       "id": "fieldforce-hub",
@@ -713,6 +713,71 @@
           "author": "tio",
           "date": "2026-12-07T19:11:44+07:00",
           "url": "https://github.com/laptopasoy123-jpg/inventory_ria/commit/aba63dabe912b2f6b1028db9f436da7d36b91fe6"
+        }
+      ]
+    },
+    "inv-jcf": {
+      "id": "inv-jcf",
+      "repoOwner": "siapabangku576-sketch",
+      "repoName": "inv_jcf",
+      "branch": "main",
+      "builtAt": "2026-12-28T16:35:17.587Z",
+      "latestCommit": {
+        "sha": "c28893fad38d41953071c782684afc823c348011",
+        "shortSha": "c28893f",
+        "message": "fix: remove broken google-ai gitlink and resolve duplicate conflict in ReportsPage",
+        "author": "Dandimaulana12",
+        "date": "2026-12-15T01:26:30+07:00",
+        "url": "https://github.com/siapabangku576-sketch/inv_jcf/commit/c28893fad38d41953071c782684afc823c348011"
+      },
+      "recentCommits": [
+        {
+          "sha": "c28893fad38d41953071c782684afc823c348011",
+          "shortSha": "c28893f",
+          "message": "fix: remove broken google-ai gitlink and resolve duplicate conflict in ReportsPage",
+          "author": "Dandimaulana12",
+          "date": "2026-12-15T01:26:30+07:00",
+          "url": "https://github.com/siapabangku576-sketch/inv_jcf/commit/c28893fad38d41953071c782684afc823c348011"
+        },
+        {
+          "sha": "e0e60c3965372c1e7110f9dbb38f609842826710",
+          "shortSha": "e0e60c3",
+          "message": "chore: prepare Cloudflare Pages proxy, custom subdomain, and backend deploy configs",
+          "author": "Dandimaulana12",
+          "date": "2026-12-15T00:58:02+07:00",
+          "url": "https://github.com/siapabangku576-sketch/inv_jcf/commit/e0e60c3965372c1e7110f9dbb38f609842826710"
+        },
+        {
+          "sha": "40a4f29b0fb1a2e79d5cde8c43f69e0870e83e47",
+          "shortSha": "40a4f29",
+          "message": "baru",
+          "author": "tio",
+          "date": "2026-12-11T23:42:35+07:00",
+          "url": "https://github.com/siapabangku576-sketch/inv_jcf/commit/40a4f29b0fb1a2e79d5cde8c43f69e0870e83e47"
+        },
+        {
+          "sha": "d27e107efd41ae9c8f8ada8b8a311f3956477880",
+          "shortSha": "d27e107",
+          "message": "feat: Foldline Plinth UI, FIFO raw materials & HPP, DaySheet loader, in-app password reset & multi-select Master reports",
+          "author": "tio",
+          "date": "2026-12-11T20:00:52+07:00",
+          "url": "https://github.com/siapabangku576-sketch/inv_jcf/commit/d27e107efd41ae9c8f8ada8b8a311f3956477880"
+        },
+        {
+          "sha": "9d5365812c566554ed42bd7712ca0163970e8232",
+          "shortSha": "9d53658",
+          "message": "first commit",
+          "author": "tio",
+          "date": "2026-12-11T19:20:32+07:00",
+          "url": "https://github.com/siapabangku576-sketch/inv_jcf/commit/9d5365812c566554ed42bd7712ca0163970e8232"
+        },
+        {
+          "sha": "94b4b2e6bb8d0038be4f1c2663235548801463b7",
+          "shortSha": "94b4b2e",
+          "message": "first commit",
+          "author": "tio",
+          "date": "2026-12-11T19:17:29+07:00",
+          "url": "https://github.com/siapabangku576-sketch/inv_jcf/commit/94b4b2e6bb8d0038be4f1c2663235548801463b7"
         }
       ]
     }

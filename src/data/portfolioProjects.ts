@@ -160,4 +160,25 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
       { role: "Admin (Mode Admin)", username: "order.demo", password: "orderdemo26" },
     ],
   },
+  {
+    id: "inv-jcf",
+    name: "CheeseOps",
+    description:
+      "Sistem operasional bakery dan manufaktur multi-cabang - mengelola pesanan outlet, batch produksi, bahan baku BOM dan FIFO, stok gudang chiller, surat jalan, portal cabang, hingga laporan ekspor.",
+    cover: "/covers/inv-jcf.svg",
+    appPath: "/apps/inv-jcf/index.html",
+    accent: "#d97706",
+    storagePrefix: "daysheet_localdb__inv_jcf__",
+    extraStoragePrefixes: ["cheeseops_"],
+    indexedDbNames: [],
+    demoAccounts: [
+      { role: "Master", username: "jcf.owner@cheeseops.local", password: "jcfdemo26" },
+      { role: "Admin Operasional", username: "jcf.admin@cheeseops.local", password: "jcfdemo26" },
+      { role: "Supervisor", username: "jcf.supervisor@cheeseops.local", password: "jcfdemo26" },
+      { role: "Produksi", username: "jcf.produksi@cheeseops.local", password: "jcfdemo26" },
+      { role: "Gudang", username: "jcf.gudang@cheeseops.local", password: "jcfdemo26" },
+      { role: "Pengiriman", username: "jcf.kirim@cheeseops.local", password: "jcfdemo26" },
+      { role: "Cabang Condet", username: "jcf.condet@cheeseops.local", password: "jcfdemo26" },
+    ],
+  },
 ];

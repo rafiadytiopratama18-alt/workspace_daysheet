@@ -282,6 +282,7 @@ function syncSharedPublicAssets() {
     [path.join(rootDir, "repos", "dakar-andi", "public", "maplibre-gl-worker.mjs"), "maplibre-gl-worker.mjs"],
     [path.join(rootDir, "repos", "System_Daysheet", "public", "logo-daysheet.png"), "logo-daysheet.png"],
     [path.join(rootDir, "repos", "System_Daysheet", "public", "logo-daymoment.svg"), "logo-daymoment.svg"],
+    [path.join(rootDir, "repos", "inv_jcf", "client", "public", "jcf-logo.png"), "jcf-logo.png"],
   ];
 
   for (const [src, targetName] of copies) {

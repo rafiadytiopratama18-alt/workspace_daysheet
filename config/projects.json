@@ -130,6 +130,19 @@
       "appPath": "/apps/order-daysheet/index.html",
       "buildMode": "vite",
       "viteConfig": "adapters/order-daysheet/vite.config.local.mjs"
+    },
+    {
+      "id": "inv-jcf",
+      "name": "CheeseOps",
+      "repoOwner": "siapabangku576-sketch",
+      "repoName": "inv_jcf",
+      "repoUrl": "https://github.com/siapabangku576-sketch/inv_jcf",
+      "gitUrl": "https://github.com/siapabangku576-sketch/inv_jcf.git",
+      "branch": "main",
+      "repoDir": "repos/inv_jcf",
+      "appPath": "/apps/inv-jcf/index.html",
+      "buildMode": "vite",
+      "viteConfig": "adapters/inv-jcf/vite.config.local.mjs"
     }
   ]
 }

@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fffbeb"/>
+      <stop offset="55%" stop-color="#fef3c7"/>
+      <stop offset="100%" stop-color="#fde68a"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#d97706"/>
+      <stop offset="100%" stop-color="#b45309"/>
+    </linearGradient>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="14" stdDeviation="18" flood-color="#78350f" flood-opacity="0.14"/>
+    </filter>
+  </defs>
+  <rect width="800" height="500" fill="url(#bg)"/>
+  <circle cx="690" cy="85" r="145" fill="#f59e0b" fill-opacity="0.14"/>
+  <circle cx="95" cy="430" r="130" fill="#d97706" fill-opacity="0.1"/>
+
+  <g filter="url(#shadow)">
+    <rect x="76" y="54" width="648" height="392" rx="22" fill="#ffffff" stroke="#fde68a" stroke-width="1.5"/>
+    <rect x="76" y="54" width="152" height="392" rx="22" fill="#1c1917"/>
+    <rect x="206" y="54" width="22" height="392" fill="#1c1917"/>
+  </g>
+
+  <!-- Sidebar brand & nav -->
+  <rect x="98" y="78" width="32" height="32" rx="9" fill="url(#accent)"/>
+  <circle cx="114" cy="94" r="7" fill="#fef3c7"/>
+  <rect x="140" y="83" width="64" height="9" rx="4.5" fill="#fafaf9"/>
+  <rect x="140" y="98" width="46" height="6" rx="3" fill="#a8a29e"/>
+
+  <rect x="94" y="132" width="116" height="30" rx="8" fill="#d97706" fill-opacity="0.22"/>
+  <rect x="108" y="143" width="70" height="8" rx="4" fill="#fbbf24"/>
+  <rect x="108" y="178" width="62" height="7" rx="3.5" fill="#78716c"/>
+  <rect x="108" y="206" width="76" height="7" rx="3.5" fill="#78716c"/>
+  <rect x="108" y="234" width="58" height="7" rx="3.5" fill="#78716c"/>
+  <rect x="108" y="262" width="68" height="7" rx="3.5" fill="#78716c"/>
+  <rect x="108" y="290" width="52" height="7" rx="3.5" fill="#78716c"/>
+
+  <!-- Top header -->
+  <rect x="252" y="78" width="150" height="14" rx="7" fill="#1c1917"/>
+  <rect x="252" y="100" width="220" height="8" rx="4" fill="#a8a29e"/>
+  <rect x="610" y="78" width="88" height="28" rx="14" fill="#fef3c7" stroke="#fcd34d"/>
+  <rect x="628" y="88" width="52" height="8" rx="4" fill="#b45309"/>
+
+  <!-- KPI Cards -->
+  <g>
+    <rect x="252" y="128" width="140" height="72" rx="12" fill="#fffbeb" stroke="#fde68a"/>
+    <rect x="268" y="144" width="58" height="7" rx="3.5" fill="#b45309" fill-opacity="0.7"/>
+    <rect x="268" y="162" width="78" height="16" rx="6" fill="#78350f"/>
+
+    <rect x="406" y="128" width="140" height="72" rx="12" fill="#f0fdf4" stroke="#bbf7d0"/>
+    <rect x="422" y="144" width="64" height="7" rx="3.5" fill="#15803d" fill-opacity="0.7"/>
+    <rect x="422" y="162" width="72" height="16" rx="6" fill="#14532d"/>
+
+    <rect x="560" y="128" width="138" height="72" rx="12" fill="#eff6ff" stroke="#bfdbfe"/>
+    <rect x="576" y="144" width="60" height="7" rx="3.5" fill="#1d4ed8" fill-opacity="0.7"/>
+    <rect x="576" y="162" width="76" height="16" rx="6" fill="#1e3a8a"/>
+  </g>
+
+  <!-- Production & Stock chart panel -->
+  <rect x="252" y="216" width="270" height="206" rx="14" fill="#ffffff" stroke="#e7e5e4"/>
+  <rect x="270" y="234" width="110" height="9" rx="4.5" fill="#292524"/>
+  <rect x="276" y="344" width="26" height="58" rx="6" fill="#fde68a"/>
+  <rect x="314" y="314" width="26" height="88" rx="6" fill="#f59e0b"/>
+  <rect x="352" y="290" width="26" height="112" rx="6" fill="#d97706"/>
+  <rect x="390" y="328" width="26" height="74" rx="6" fill="#fbbf24"/>
+  <rect x="428" y="274" width="26" height="128" rx="6" fill="#b45309"/>
+  <rect x="466" y="302" width="26" height="100" rx="6" fill="#f59e0b"/>
+
+  <!-- Outlet shipments list panel -->
+  <rect x="536" y="216" width="162" height="206" rx="14" fill="#fafaf9" stroke="#e7e5e4"/>
+  <rect x="552" y="234" width="84" height="9" rx="4.5" fill="#292524"/>
+  <rect x="552" y="260" width="130" height="36" rx="9" fill="#ffffff" stroke="#e7e5e4"/>
+  <circle cx="570" cy="278" r="8" fill="#fef3c7"/>
+  <rect x="586" y="271" width="74" height="7" rx="3.5" fill="#44403c"/>
+  <rect x="586" y="283" width="48" height="5" rx="2.5" fill="#a8a29e"/>
+
+  <rect x="552" y="308" width="130" height="36" rx="9" fill="#ffffff" stroke="#e7e5e4"/>
+  <circle cx="570" cy="326" r="8" fill="#dcfce7"/>
+  <rect x="586" y="319" width="68" height="7" rx="3.5" fill="#44403c"/>
+  <rect x="586" y="331" width="54" height="5" rx="2.5" fill="#a8a29e"/>
+
+  <rect x="552" y="356" width="130" height="36" rx="9" fill="#ffffff" stroke="#e7e5e4"/>
+  <circle cx="570" cy="374" r="8" fill="#dbeafe"/>
+  <rect x="586" y="367" width="76" height="7" rx="3.5" fill="#44403c"/>
+  <rect x="586" y="379" width="44" height="5" rx="2.5" fill="#a8a29e"/>
+</svg>

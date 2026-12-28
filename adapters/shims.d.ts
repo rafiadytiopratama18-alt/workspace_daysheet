@@ -24,3 +24,13 @@ declare module "@order-worker/index" {
   };
   export default app;
 }
+
+declare module "@inv-jcf-server/app.ts" {
+  export function createApp(): {
+    app: {
+      handleFetch: (request: Request) => Promise<Response>;
+    };
+    store: unknown;
+    realtime: unknown;
+  };
+}
