@@ -4,7 +4,6 @@ import * as THREE from "three";
 import { GLTFExporter } from "three/examples/jsm/exporters/GLTFExporter.js";
 import { mergeVertices } from "three/examples/jsm/utils/BufferGeometryUtils.js";
 
-// Polyfill FileReader for Node.js so GLTFExporter binary mode works seamlessly
 if (typeof globalThis.FileReader === "undefined") {
   globalThis.FileReader = class NodeFileReader {
     constructor() {
@@ -18,19 +17,6 @@ if (typeof globalThis.FileReader === "undefined") {
         .arrayBuffer()
         .then((buf) => {
           this.result = buf;
-          if (this.onload) this.onload({ target: this });
-          if (this.onloadend) this.onloadend({ target: this });
-        })
-        .catch((err) => {
-          if (this.onerror) this.onerror(err);
-        });
-    }
-    readAsDataURL(blob) {
-      blob
-        .arrayBuffer()
-        .then((buf) => {
-          const base64 = Buffer.from(buf).toString("base64");
-          this.result = `data:${blob.type || "application/octet-stream"};base64,${base64}`;
           if (this.onload) this.onload({ target: this });
           if (this.onloadend) this.onloadend({ target: this });
         })
@@ -59,15 +45,15 @@ function createRoundedRectShape(width, height, radius) {
   return shape;
 }
 
-function createBeveledPanelGeometry(width, height, depth, radius, bevelSize = 0.018) {
+function createBeveledBox(width, height, depth, radius = 0.04, bevel = 0.012) {
   const shape = createRoundedRectShape(width, height, radius);
   const raw = new THREE.ExtrudeGeometry(shape, {
     depth,
     bevelEnabled: true,
     bevelSegments: 2,
     steps: 1,
-    bevelSize,
-    bevelThickness: bevelSize,
+    bevelSize: bevel,
+    bevelThickness: bevel,
     curveSegments: 6,
   });
   raw.center();
@@ -77,339 +63,436 @@ function createBeveledPanelGeometry(width, height, depth, radius, bevelSize = 0.
   return indexed;
 }
 
-function buildDaysheetHubScene() {
+function buildMonitorUnit(namePrefix, materials) {
+  const group = new THREE.Group();
+  group.name = `${namePrefix}MonitorGroup`;
+
+  // Big 16:9 studio monitor dimensions (2.28 x 1.32)
+  const w = 2.28;
+  const h = 1.32;
+
+  // Rear sleek aluminum/matte chassis
+  const chassis = new THREE.Mesh(
+    createBeveledBox(w, h, 0.042, 0.045, 0.012),
+    materials.monitorBody,
+  );
+  chassis.name = `${namePrefix}Chassis`;
+  group.add(chassis);
+
+  // Subtle tapered rear VESA housing bump
+  const rearBump = new THREE.Mesh(
+    createBeveledBox(0.95, 0.52, 0.036, 0.04, 0.01),
+    materials.matteBlackMetal,
+  );
+  rearBump.name = `${namePrefix}VesaHousing`;
+  rearBump.position.set(0, -0.02, -0.036);
+  group.add(rearBump);
+
+  // Ultra-slim dark glass bezel frame
+  const bezel = new THREE.Mesh(
+    createBeveledBox(w - 0.02, h - 0.02, 0.01, 0.03, 0.004),
+    materials.bezelBlack,
+  );
+  bezel.name = `${namePrefix}Bezel`;
+  bezel.position.z = 0.027;
+  group.add(bezel);
+
+  // Big crisp screen plane (exact 0..1 UVs for live dashboard textures)
+  const screen = new THREE.Mesh(
+    new THREE.PlaneGeometry(w - 0.085, h - 0.115),
+    materials.screenSurface.clone(),
+  );
+  screen.name = `${namePrefix}Screen`;
+  screen.position.set(0, 0.014, 0.038);
+  group.add(screen);
+
+  // Tiny subtle power status LED on bottom right chin
+  const led = new THREE.Mesh(new THREE.BoxGeometry(0.032, 0.008, 0.006), materials.statusLed);
+  led.name = `${namePrefix}PowerLed`;
+  led.position.set(w / 2 - 0.16, -h / 2 + 0.028, 0.038);
+  group.add(led);
+
+  return group;
+}
+
+function buildTripleMonitorDeskScene() {
   const scene = new THREE.Scene();
-  scene.name = "DaysheetHubScene";
+  scene.name = "DaysheetTripleMonitorDeskScene";
 
   const root = new THREE.Group();
-  root.name = "HubRoot";
+  root.name = "WorkstationRoot";
   scene.add(root);
 
-  // Shared PBR Materials (Blender Principled BSDF compatible via glTF 2.0)
-  const brushedAluminum = new THREE.MeshStandardMaterial({
-    name: "BrushedAluminum",
-    color: new THREE.Color("#dbe4f0"),
-    metalness: 0.86,
-    roughness: 0.22,
-  });
-
-  const anodizedSlate = new THREE.MeshStandardMaterial({
-    name: "AnodizedSlate",
-    color: new THREE.Color("#1e293b"),
-    metalness: 0.72,
-    roughness: 0.28,
-  });
-
-  const darkMirrorGlass = new THREE.MeshStandardMaterial({
-    name: "DarkMirrorGlass",
-    color: new THREE.Color("#0b1220"),
-    metalness: 0.92,
-    roughness: 0.08,
-  });
-
-  const frostedGlass = new THREE.MeshStandardMaterial({
-    name: "FrostedGlass",
-    color: new THREE.Color("#eef6ff"),
-    metalness: 0.18,
-    roughness: 0.14,
-    transparent: true,
-    opacity: 0.78,
-  });
-
-  const chromeRingMat = new THREE.MeshStandardMaterial({
-    name: "PolishedChrome",
-    color: new THREE.Color("#e2e8f0"),
-    metalness: 0.98,
-    roughness: 0.08,
-  });
-
-  const cyanGlowMat = new THREE.MeshStandardMaterial({
-    name: "CyanAccentGlow",
-    color: new THREE.Color("#38bdf8"),
-    emissive: new THREE.Color("#0284c7"),
-    emissiveIntensity: 1.15,
-    metalness: 0.35,
-    roughness: 0.2,
-  });
-
-  const tealGlowMat = new THREE.MeshStandardMaterial({
-    name: "TealAccentGlow",
-    color: new THREE.Color("#14b8a6"),
-    emissive: new THREE.Color("#0d9488"),
-    emissiveIntensity: 1.05,
-    metalness: 0.35,
-    roughness: 0.2,
-  });
-
-  const blueGlowMat = new THREE.MeshStandardMaterial({
-    name: "BlueAccentGlow",
-    color: new THREE.Color("#3b82f6"),
-    emissive: new THREE.Color("#2563eb"),
-    emissiveIntensity: 1.05,
-    metalness: 0.35,
-    roughness: 0.2,
-  });
-
-  const screenPlaceholderMat = new THREE.MeshStandardMaterial({
-    name: "ScreenSurface",
-    color: new THREE.Color("#ffffff"),
-    metalness: 0.08,
-    roughness: 0.14,
-  });
-
-  // 1. Precision Machined Base Pedestal
-  const pedestalGroup = new THREE.Group();
-  pedestalGroup.name = "BasePedestal";
-  pedestalGroup.position.set(0, -1.16, 0);
-
-  const lathePoints = [
-    new THREE.Vector2(0.0, 0.0),
-    new THREE.Vector2(1.42, 0.0),
-    new THREE.Vector2(1.62, 0.05),
-    new THREE.Vector2(1.68, 0.11),
-    new THREE.Vector2(1.62, 0.17),
-    new THREE.Vector2(1.48, 0.185),
-    new THREE.Vector2(0.0, 0.185),
-  ];
-  const pedestalBody = new THREE.Mesh(new THREE.LatheGeometry(lathePoints, 48), brushedAluminum);
-  pedestalBody.name = "PedestalBody";
-  pedestalGroup.add(pedestalBody);
-
-  const pedestalMirrorPlate = new THREE.Mesh(
-    new THREE.CylinderGeometry(1.36, 1.4, 0.025, 48),
-    darkMirrorGlass,
-  );
-  pedestalMirrorPlate.name = "PedestalMirrorPlate";
-  pedestalMirrorPlate.position.y = 0.19;
-  pedestalGroup.add(pedestalMirrorPlate);
-
-  const pedestalGlowRing = new THREE.Mesh(new THREE.TorusGeometry(1.53, 0.015, 12, 64), cyanGlowMat);
-  pedestalGlowRing.name = "PedestalGlowRing";
-  pedestalGlowRing.rotation.x = Math.PI / 2;
-  pedestalGlowRing.position.y = 0.18;
-  pedestalGroup.add(pedestalGlowRing);
-
-  root.add(pedestalGroup);
-
-  // 2. Flagship Central Studio Display
-  const coreGroup = new THREE.Group();
-  coreGroup.name = "CoreDisplayGroup";
-  coreGroup.position.set(0, 0.05, 0.08);
-
-  const coreChassis = new THREE.Mesh(
-    createBeveledPanelGeometry(2.36, 1.46, 0.055, 0.11, 0.02),
-    brushedAluminum,
-  );
-  coreChassis.name = "CoreChassis";
-  coreGroup.add(coreChassis);
-
-  const coreBezel = new THREE.Mesh(
-    createBeveledPanelGeometry(2.22, 1.33, 0.018, 0.075, 0.008),
-    anodizedSlate,
-  );
-  coreBezel.name = "CoreBezel";
-  coreBezel.position.z = 0.036;
-  coreGroup.add(coreBezel);
-
-  const coreScreen = new THREE.Mesh(new THREE.PlaneGeometry(2.12, 1.24), screenPlaceholderMat.clone());
-  coreScreen.name = "CoreScreen";
-  coreScreen.position.z = 0.056;
-  coreGroup.add(coreScreen);
-
-  // Floating magnetic spine beneath core display
-  const coreStand = new THREE.Mesh(
-    createBeveledPanelGeometry(0.46, 0.36, 0.04, 0.05, 0.012),
-    brushedAluminum,
-  );
-  coreStand.name = "CoreStandSpine";
-  coreStand.position.set(0, -0.92, -0.05);
-  coreStand.rotation.x = -0.18;
-  coreGroup.add(coreStand);
-
-  // Subtle top camera/status bar accent
-  const topAccentBar = new THREE.Mesh(
-    createBeveledPanelGeometry(0.42, 0.022, 0.012, 0.01, 0.004),
-    cyanGlowMat,
-  );
-  topAccentBar.name = "CoreTopAccent";
-  topAccentBar.position.set(0, 0.745, 0.01);
-  coreGroup.add(topAccentBar);
-
-  root.add(coreGroup);
-
-  // 3. Left Spatial Glass Wing
-  const leftWing = new THREE.Group();
-  leftWing.name = "LeftWingGroup";
-  leftWing.position.set(-1.92, -0.04, 0.28);
-  leftWing.rotation.set(0.03, 0.34, 0.02);
-
-  const leftGlassFrame = new THREE.Mesh(
-    createBeveledPanelGeometry(1.48, 0.98, 0.038, 0.09, 0.016),
-    frostedGlass,
-  );
-  leftGlassFrame.name = "LeftWingChassis";
-  leftWing.add(leftGlassFrame);
-
-  const leftBezel = new THREE.Mesh(
-    createBeveledPanelGeometry(1.38, 0.89, 0.014, 0.065, 0.006),
-    anodizedSlate,
-  );
-  leftBezel.name = "LeftWingBezel";
-  leftBezel.position.z = 0.028;
-  leftWing.add(leftBezel);
-
-  const leftScreen = new THREE.Mesh(new THREE.PlaneGeometry(1.32, 0.82), screenPlaceholderMat.clone());
-  leftScreen.name = "LeftScreen";
-  leftScreen.position.z = 0.044;
-  leftWing.add(leftScreen);
-
-  const leftEdgeAccent = new THREE.Mesh(
-    createBeveledPanelGeometry(0.026, 0.56, 0.026, 0.012, 0.004),
-    blueGlowMat,
-  );
-  leftEdgeAccent.name = "LeftWingAccent";
-  leftEdgeAccent.position.set(-0.765, 0, 0);
-  leftWing.add(leftEdgeAccent);
-
-  root.add(leftWing);
-
-  // 4. Right Spatial Glass Wing
-  const rightWing = new THREE.Group();
-  rightWing.name = "RightWingGroup";
-  rightWing.position.set(1.92, -0.04, 0.28);
-  rightWing.rotation.set(0.03, -0.34, -0.02);
-
-  const rightGlassFrame = new THREE.Mesh(
-    createBeveledPanelGeometry(1.48, 0.98, 0.038, 0.09, 0.016),
-    frostedGlass,
-  );
-  rightGlassFrame.name = "RightWingChassis";
-  rightWing.add(rightGlassFrame);
-
-  const rightBezel = new THREE.Mesh(
-    createBeveledPanelGeometry(1.38, 0.89, 0.014, 0.065, 0.006),
-    anodizedSlate,
-  );
-  rightBezel.name = "RightWingBezel";
-  rightBezel.position.z = 0.028;
-  rightWing.add(rightBezel);
-
-  const rightScreen = new THREE.Mesh(new THREE.PlaneGeometry(1.32, 0.82), screenPlaceholderMat.clone());
-  rightScreen.name = "RightScreen";
-  rightScreen.position.z = 0.044;
-  rightWing.add(rightScreen);
-
-  const rightEdgeAccent = new THREE.Mesh(
-    createBeveledPanelGeometry(0.026, 0.56, 0.026, 0.012, 0.004),
-    tealGlowMat,
-  );
-  rightEdgeAccent.name = "RightWingAccent";
-  rightEdgeAccent.position.set(0.765, 0, 0);
-  rightWing.add(rightEdgeAccent);
-
-  root.add(rightWing);
-
-  // 5. Precision Chrome Gyroscopic Rings
-  const innerRingGroup = new THREE.Group();
-  innerRingGroup.name = "OrbitRingInner";
-  innerRingGroup.position.set(0, -0.02, -0.08);
-  innerRingGroup.rotation.set(1.26, 0.14, 0.26);
-
-  const innerRingMesh = new THREE.Mesh(new THREE.TorusGeometry(2.12, 0.016, 12, 68), chromeRingMat);
-  innerRingMesh.name = "OrbitRingInnerMesh";
-  innerRingGroup.add(innerRingMesh);
-
-  for (let i = 0; i < 3; i++) {
-    const angle = (i * Math.PI * 2) / 3 + 0.4;
-    const node = new THREE.Mesh(new THREE.SphereGeometry(0.046, 12, 12), cyanGlowMat);
-    node.name = `InnerRingNode_${i}`;
-    node.position.set(Math.cos(angle) * 2.12, Math.sin(angle) * 2.12, 0);
-    innerRingGroup.add(node);
-  }
-  root.add(innerRingGroup);
-
-  const outerRingGroup = new THREE.Group();
-  outerRingGroup.name = "OrbitRingOuter";
-  outerRingGroup.position.set(0, -0.04, -0.14);
-  outerRingGroup.rotation.set(1.18, -0.16, -0.32);
-
-  const outerRingMesh = new THREE.Mesh(new THREE.TorusGeometry(2.68, 0.012, 10, 72), chromeRingMat);
-  outerRingMesh.name = "OrbitRingOuterMesh";
-  outerRingGroup.add(outerRingMesh);
-
-  for (let i = 0; i < 4; i++) {
-    const angle = (i * Math.PI * 2) / 4 + 0.8;
-    const node = new THREE.Mesh(new THREE.SphereGeometry(0.036, 10, 10), brushedAluminum);
-    node.name = `OuterRingNode_${i}`;
-    node.position.set(Math.cos(angle) * 2.68, Math.sin(angle) * 2.68, 0);
-    outerRingGroup.add(node);
-  }
-  root.add(outerRingGroup);
-
-  // 6. Faceted Glass Prism Core Emblem
-  const prismGroup = new THREE.Group();
-  prismGroup.name = "GlassPrismCore";
-  prismGroup.position.set(0, 1.12, -0.14);
-
-  const prismOuter = new THREE.Mesh(new THREE.OctahedronGeometry(0.22, 0), frostedGlass);
-  prismOuter.name = "GlassPrismOuter";
-  prismGroup.add(prismOuter);
-
-  const prismInner = new THREE.Mesh(new THREE.OctahedronGeometry(0.105, 0), cyanGlowMat);
-  prismInner.name = "GlassPrismInner";
-  prismGroup.add(prismInner);
-
-  root.add(prismGroup);
-
-  // 7. Four Floating Modular Isometric App Tiles
-  const moduleSpecs = [
-    { name: "ModuleTile_0", pos: [-1.42, 0.86, 0.42], rot: [0.18, 0.36, -0.14], color: "#2563eb" },
-    { name: "ModuleTile_1", pos: [1.42, 0.86, 0.42], rot: [0.18, -0.36, 0.14], color: "#0d9488" },
-    { name: "ModuleTile_2", pos: [-1.26, -0.78, 0.72], rot: [-0.2, 0.28, 0.12], color: "#4f46e5" },
-    { name: "ModuleTile_3", pos: [1.26, -0.78, 0.72], rot: [-0.2, -0.28, -0.12], color: "#10b981" },
-  ];
-
-  moduleSpecs.forEach((spec) => {
-    const tileGroup = new THREE.Group();
-    tileGroup.name = spec.name;
-    tileGroup.position.set(...spec.pos);
-    tileGroup.rotation.set(...spec.rot);
-
-    const tileShell = new THREE.Mesh(
-      createBeveledPanelGeometry(0.42, 0.42, 0.08, 0.08, 0.016),
-      frostedGlass,
-    );
-    tileShell.name = `${spec.name}_Shell`;
-    tileGroup.add(tileShell);
-
-    const tileCoreMat = new THREE.MeshStandardMaterial({
-      name: `${spec.name}_CoreMat`,
-      color: new THREE.Color(spec.color),
-      emissive: new THREE.Color(spec.color),
-      emissiveIntensity: 0.42,
-      metalness: 0.45,
+  // Grounded realistic PBR materials (Blender Principled BSDF compatible)
+  const materials = {
+    deskSurface: new THREE.MeshStandardMaterial({
+      name: "DeskCharcoalWood",
+      color: new THREE.Color("#222833"),
+      metalness: 0.08,
+      roughness: 0.58,
+    }),
+    deskMat: new THREE.MeshStandardMaterial({
+      name: "DeskFeltMat",
+      color: new THREE.Color("#141820"),
+      metalness: 0.02,
+      roughness: 0.92,
+    }),
+    matteBlackMetal: new THREE.MeshStandardMaterial({
+      name: "MatteBlackMetal",
+      color: new THREE.Color("#171b22"),
+      metalness: 0.65,
+      roughness: 0.36,
+    }),
+    anodizedSilver: new THREE.MeshStandardMaterial({
+      name: "AnodizedSilver",
+      color: new THREE.Color("#94a3b8"),
+      metalness: 0.85,
+      roughness: 0.25,
+    }),
+    monitorBody: new THREE.MeshStandardMaterial({
+      name: "MonitorChassis",
+      color: new THREE.Color("#1b2029"),
+      metalness: 0.55,
+      roughness: 0.34,
+    }),
+    bezelBlack: new THREE.MeshStandardMaterial({
+      name: "MonitorBezel",
+      color: new THREE.Color("#0b0e14"),
+      metalness: 0.28,
+      roughness: 0.2,
+    }),
+    screenSurface: new THREE.MeshStandardMaterial({
+      name: "ScreenSurface",
+      color: new THREE.Color("#ffffff"),
+      metalness: 0.05,
       roughness: 0.16,
-    });
-    const tileCore = new THREE.Mesh(
-      createBeveledPanelGeometry(0.24, 0.24, 0.045, 0.05, 0.008),
-      tileCoreMat,
-    );
-    tileCore.name = `${spec.name}_Core`;
-    tileCore.position.z = 0.036;
-    tileGroup.add(tileCore);
+    }),
+    keycapDark: new THREE.MeshStandardMaterial({
+      name: "KeycapMatte",
+      color: new THREE.Color("#252c38"),
+      metalness: 0.12,
+      roughness: 0.62,
+    }),
+    keycapAccent: new THREE.MeshStandardMaterial({
+      name: "KeycapAccent",
+      color: new THREE.Color("#2563eb"),
+      metalness: 0.15,
+      roughness: 0.5,
+    }),
+    lightbarGlow: new THREE.MeshStandardMaterial({
+      name: "LightbarStrip",
+      color: new THREE.Color("#f8fafc"),
+      emissive: new THREE.Color("#e0f2fe"),
+      emissiveIntensity: 1.4,
+      roughness: 0.2,
+    }),
+    statusLed: new THREE.MeshStandardMaterial({
+      name: "StatusLed",
+      color: new THREE.Color("#38bdf8"),
+      emissive: new THREE.Color("#38bdf8"),
+      emissiveIntensity: 1.2,
+    }),
+    ceramicMug: new THREE.MeshStandardMaterial({
+      name: "CeramicMug",
+      color: new THREE.Color("#cbd5e1"),
+      metalness: 0.05,
+      roughness: 0.32,
+    }),
+    paperWhite: new THREE.MeshStandardMaterial({
+      name: "NotebookPaper",
+      color: new THREE.Color("#f1f5f9"),
+      metalness: 0.02,
+      roughness: 0.88,
+    }),
+  };
 
-    root.add(tileGroup);
+  // =========================================================
+  // 1. Minimalist Studio Desk + Legs + Desk Mat (Top at y = 0)
+  // =========================================================
+  const deskGroup = new THREE.Group();
+  deskGroup.name = "DeskGroup";
+
+  const tabletop = new THREE.Mesh(
+    createBeveledBox(7.4, 0.1, 2.75, 0.05, 0.014),
+    materials.deskSurface,
+  );
+  tabletop.name = "DeskTabletop";
+  tabletop.position.set(0, -0.064, 0.08);
+  deskGroup.add(tabletop);
+
+  // Under-desk steel frame + side legs
+  const crossbar = new THREE.Mesh(new THREE.BoxGeometry(6.3, 0.07, 0.09), materials.matteBlackMetal);
+  crossbar.name = "DeskCrossbar";
+  crossbar.position.set(0, -0.17, -0.45);
+  deskGroup.add(crossbar);
+
+  [-3.15, 3.15].forEach((lx, i) => {
+    const leg = new THREE.Mesh(new THREE.BoxGeometry(0.11, 2.1, 0.11), materials.matteBlackMetal);
+    leg.name = `DeskLeg_${i}`;
+    leg.position.set(lx, -1.16, -0.1);
+    deskGroup.add(leg);
+
+    const upperArm = new THREE.Mesh(new THREE.BoxGeometry(0.11, 0.06, 2.05), materials.matteBlackMetal);
+    upperArm.name = `DeskLegBracket_${i}`;
+    upperArm.position.set(lx, -0.15, 0.08);
+    deskGroup.add(upperArm);
   });
+
+  // Large matte desk mat
+  const deskMat = new THREE.Mesh(
+    createBeveledBox(3.15, 0.012, 1.12, 0.04, 0.003),
+    materials.deskMat,
+  );
+  deskMat.name = "DeskMat";
+  deskMat.position.set(0, 0.004, 0.44);
+  deskGroup.add(deskMat);
+
+  root.add(deskGroup);
+
+  // =========================================================
+  // 2. Triple-Monitor Articulated Desk Clamp & VESA Arms
+  // =========================================================
+  const rigGroup = new THREE.Group();
+  rigGroup.name = "MonitorRigGroup";
+
+  // Heavy desk clamp base + vertical steel column
+  const clampBase = new THREE.Mesh(
+    createBeveledBox(0.32, 0.06, 0.28, 0.03, 0.008),
+    materials.matteBlackMetal,
+  );
+  clampBase.name = "RigClampBase";
+  clampBase.position.set(0, 0.025, -0.82);
+  rigGroup.add(clampBase);
+
+  const centerPole = new THREE.Mesh(
+    new THREE.CylinderGeometry(0.045, 0.048, 1.12, 20),
+    materials.matteBlackMetal,
+  );
+  centerPole.name = "RigCenterPole";
+  centerPole.position.set(0, 0.56, -0.82);
+  rigGroup.add(centerPole);
+
+  // Center VESA arm neck reaching forward to CenterMonitor
+  const centerArm = new THREE.Mesh(new THREE.BoxGeometry(0.1, 0.09, 0.34), materials.matteBlackMetal);
+  centerArm.name = "RigCenterArm";
+  centerArm.position.set(0, 0.92, -0.64);
+  rigGroup.add(centerArm);
+
+  // Left & Right articulated monitor arms
+  [-1, 1].forEach((dir) => {
+    const side = dir < 0 ? "Left" : "Right";
+    const armCollar = new THREE.Mesh(
+      new THREE.CylinderGeometry(0.065, 0.065, 0.14, 18),
+      materials.anodizedSilver,
+    );
+    armCollar.name = `RigCollar_${side}`;
+    armCollar.position.set(0, 0.86, -0.82);
+    rigGroup.add(armCollar);
+
+    // Outer reaching arm segment
+    const armBar = new THREE.Mesh(new THREE.BoxGeometry(1.98, 0.065, 0.065), materials.matteBlackMetal);
+    armBar.name = `RigArmBar_${side}`;
+    armBar.position.set(dir * 0.96, 0.88, -0.66);
+    armBar.rotation.y = -dir * 0.16;
+    rigGroup.add(armBar);
+
+    // Elbow joint
+    const elbow = new THREE.Mesh(
+      new THREE.CylinderGeometry(0.048, 0.048, 0.11, 16),
+      materials.anodizedSilver,
+    );
+    elbow.name = `RigElbow_${side}`;
+    elbow.position.set(dir * 1.92, 0.88, -0.49);
+    rigGroup.add(elbow);
+
+    // Forearm reaching into back of wing monitor
+    const forearm = new THREE.Mesh(new THREE.BoxGeometry(0.46, 0.065, 0.065), materials.matteBlackMetal);
+    forearm.name = `RigForearm_${side}`;
+    forearm.position.set(dir * 2.08, 0.9, -0.28);
+    forearm.rotation.y = dir * 0.88;
+    rigGroup.add(forearm);
+  });
+
+  root.add(rigGroup);
+
+  // =========================================================
+  // 3. THREE BIG STUDIO MONITORS (Left, Center, Right Cockpit)
+  // =========================================================
+  const centerMonitor = buildMonitorUnit("Center", materials);
+  centerMonitor.position.set(0, 0.96, -0.44);
+  centerMonitor.rotation.set(-0.025, 0, 0);
+
+  // Sleek Studio Monitor Lightbar mounted on top of Center Monitor
+  const lightBarGroup = new THREE.Group();
+  lightBarGroup.name = "MonitorLightBar";
+  lightBarGroup.position.set(0, 0.695, 0.04);
+
+  const lightBarTube = new THREE.Mesh(
+    new THREE.CylinderGeometry(0.024, 0.024, 1.38, 16),
+    materials.matteBlackMetal,
+  );
+  lightBarTube.rotation.z = Math.PI / 2;
+  lightBarTube.name = "LightBarTube";
+  lightBarGroup.add(lightBarTube);
+
+  const lightBarEmitter = new THREE.Mesh(new THREE.BoxGeometry(1.3, 0.01, 0.018), materials.lightbarGlow);
+  lightBarEmitter.position.set(0, -0.022, 0.008);
+  lightBarEmitter.name = "LightBarEmitter";
+  lightBarGroup.add(lightBarEmitter);
+
+  const lightBarClip = new THREE.Mesh(new THREE.BoxGeometry(0.18, 0.055, 0.09), materials.matteBlackMetal);
+  lightBarClip.position.set(0, -0.02, -0.045);
+  lightBarClip.name = "LightBarClip";
+  lightBarGroup.add(lightBarClip);
+
+  centerMonitor.add(lightBarGroup);
+  root.add(centerMonitor);
+
+  // Left BIG Monitor (angled inward cleanly, tight seam with Center)
+  const leftMonitor = buildMonitorUnit("Left", materials);
+  leftMonitor.position.set(-2.24, 0.96, -0.04);
+  leftMonitor.rotation.set(-0.025, 0.35, 0);
+  root.add(leftMonitor);
+
+  // Right BIG Monitor (mirror-angled inward cleanly)
+  const rightMonitor = buildMonitorUnit("Right", materials);
+  rightMonitor.position.set(2.24, 0.96, -0.04);
+  rightMonitor.rotation.set(-0.025, -0.35, 0);
+  root.add(rightMonitor);
+
+  // =========================================================
+  // 4. Clean Real Desk Peripherals (Keyboard, Mouse, Speakers, Mug, Pad)
+  // =========================================================
+  const keyboardGroup = new THREE.Group();
+  keyboardGroup.name = "KeyboardGroup";
+  keyboardGroup.position.set(-0.18, 0.028, 0.44);
+  keyboardGroup.rotation.x = 0.075;
+
+  const kbBody = new THREE.Mesh(
+    createBeveledBox(1.18, 0.032, 0.42, 0.025, 0.006),
+    materials.matteBlackMetal,
+  );
+  kbBody.name = "KeyboardChassis";
+  keyboardGroup.add(kbBody);
+
+  // Clean sculpted keycap rows (low-poly precision rows)
+  for (let row = 0; row < 4; row++) {
+    const zPos = -0.13 + row * 0.082;
+    const rowWidth = row === 3 ? 1.06 : 1.08;
+    const keyRow = new THREE.Mesh(new THREE.BoxGeometry(rowWidth, 0.018, 0.062), materials.keycapDark);
+    keyRow.name = `KeyRow_${row}`;
+    keyRow.position.set(0, 0.022, zPos);
+    keyboardGroup.add(keyRow);
+  }
+  // Subtle blue Esc accent keycap
+  const escKey = new THREE.Mesh(new THREE.BoxGeometry(0.065, 0.02, 0.062), materials.keycapAccent);
+  escKey.name = "KeyEscAccent";
+  escKey.position.set(-0.505, 0.024, -0.13);
+  keyboardGroup.add(escKey);
+  root.add(keyboardGroup);
+
+  // Ergonomic Wireless Mouse
+  const mouseGroup = new THREE.Group();
+  mouseGroup.name = "MouseGroup";
+  mouseGroup.position.set(0.84, 0.032, 0.48);
+
+  const mouseBody = new THREE.Mesh(
+    createBeveledBox(0.22, 0.042, 0.36, 0.09, 0.016),
+    materials.matteBlackMetal,
+  );
+  mouseBody.name = "MouseBody";
+  mouseGroup.add(mouseBody);
+
+  const scrollWheel = new THREE.Mesh(
+    new THREE.CylinderGeometry(0.014, 0.014, 0.024, 12),
+    materials.anodizedSilver,
+  );
+  scrollWheel.rotation.z = Math.PI / 2;
+  scrollWheel.position.set(0, 0.026, -0.08);
+  scrollWheel.name = "MouseWheel";
+  mouseGroup.add(scrollWheel);
+  root.add(mouseGroup);
+
+  // Compact Studio Speakers tucked subtly under outer corners
+  [-2.82, 2.82].forEach((sx, idx) => {
+    const spk = new THREE.Group();
+    spk.name = `StudioSpeaker_${idx}`;
+    spk.position.set(sx, 0.16, -0.25);
+    spk.rotation.y = sx < 0 ? 0.34 : -0.34;
+
+    const cab = new THREE.Mesh(
+      createBeveledBox(0.32, 0.34, 0.3, 0.03, 0.008),
+      materials.matteBlackMetal,
+    );
+    spk.add(cab);
+
+    const woofer = new THREE.Mesh(
+      new THREE.TorusGeometry(0.082, 0.012, 10, 24),
+      materials.anodizedSilver,
+    );
+    woofer.position.set(0, -0.04, 0.16);
+    spk.add(woofer);
+    root.add(spk);
+  });
+
+  // Minimalist Ceramic Coffee Mug on left desk side
+  const mugGroup = new THREE.Group();
+  mugGroup.name = "CoffeeMug";
+  mugGroup.position.set(-1.92, 0.13, 0.56);
+
+  const mugBody = new THREE.Mesh(
+    new THREE.CylinderGeometry(0.11, 0.102, 0.25, 24),
+    materials.ceramicMug,
+  );
+  mugGroup.add(mugBody);
+
+  const mugHandle = new THREE.Mesh(
+    new THREE.TorusGeometry(0.068, 0.016, 10, 20, Math.PI),
+    materials.ceramicMug,
+  );
+  mugHandle.rotation.z = -Math.PI / 2;
+  mugHandle.position.set(0.105, 0, 0);
+  mugGroup.add(mugHandle);
+  root.add(mugGroup);
+
+  // Clean Open Sketchpad / Notebook on right desk side
+  const notebookGroup = new THREE.Group();
+  notebookGroup.name = "DeskNotebook";
+  notebookGroup.position.set(1.88, 0.018, 0.55);
+  notebookGroup.rotation.y = -0.24;
+
+  const nbCover = new THREE.Mesh(new THREE.BoxGeometry(0.76, 0.014, 0.56), materials.matteBlackMetal);
+  notebookGroup.add(nbCover);
+
+  const nbPages = new THREE.Mesh(new THREE.BoxGeometry(0.72, 0.018, 0.52), materials.paperWhite);
+  nbPages.position.y = 0.012;
+  notebookGroup.add(nbPages);
+
+  const pen = new THREE.Mesh(
+    new THREE.CylinderGeometry(0.009, 0.009, 0.38, 10),
+    materials.anodizedSilver,
+  );
+  pen.rotation.z = Math.PI / 2;
+  pen.rotation.y = 0.35;
+  pen.position.set(0.06, 0.03, 0.08);
+  notebookGroup.add(pen);
+  root.add(notebookGroup);
 
   return scene;
 }
 
 async function main() {
-  const scene = buildDaysheetHubScene();
+  const scene = buildTripleMonitorDeskScene();
   const exporter = new GLTFExporter();
   const outDir = path.resolve("public", "models");
-  const outFile = path.join(outDir, "daysheet-hub.glb");
+  const outFile = path.join(outDir, "daysheet-desk.glb");
   fs.mkdirSync(outDir, { recursive: true });
+
+  // Clean up previous model if present
+  const oldFile = path.join(outDir, "daysheet-hub.glb");
+  if (fs.existsSync(oldFile)) {
+    fs.unlinkSync(oldFile);
+  }
 
   const glbBuffer = await new Promise((resolve, reject) => {
     exporter.parse(
@@ -428,7 +511,7 @@ async function main() {
 
   fs.writeFileSync(outFile, glbBuffer);
   const sizeKb = (glbBuffer.length / 1024).toFixed(1);
-  console.log(`Generated Blender-compatible GLB: ${outFile} (${sizeKb} KB)`);
+  console.log(`Generated Blender-compatible Triple-Monitor Desk GLB: ${outFile} (${sizeKb} KB)`);
 }
 
 main().catch((err) => {

@@ -122,10 +122,10 @@ button {
   color: var(--ink);
 }
 
-/* Home / Hero - 3D Three.js Scroll-Tour Stage */
+/* Home / Hero - 3D Triple-Monitor Studio Desk Scroll-Tour Stage */
 .hero-tour-track {
   position: relative;
-  height: 300vh;
+  height: 390vh;
   background: var(--hero-bg);
   border-bottom: 1px solid var(--border);
   --mx: 50%;
@@ -376,7 +376,29 @@ button {
 }
 
 .tour-card-right {
-  right: 24px;
+  right: 54px;
+}
+
+.tour-card-bottom {
+  top: auto;
+  bottom: 26px;
+  left: 0;
+  right: 0;
+  margin-top: 0;
+  margin-inline: auto;
+  width: min(620px, calc(100vw - 96px));
+  padding: 20px 26px;
+  text-align: center;
+}
+
+.tour-card-bottom .tour-card-kicker {
+  justify-content: center;
+  margin-bottom: 8px;
+}
+
+.tour-card-bottom h2 {
+  font-size: clamp(19px, 1.9vw, 24px);
+  margin-bottom: 6px;
 }
 
 .tour-card::after {
@@ -2312,14 +2334,17 @@ button {
   }
 
   .hero-tour-track {
-    height: 270vh;
+    height: 340vh;
   }
 
   .hero-intro-layer {
     padding-top: 22px;
   }
 
-  .tour-card {
+  .tour-card,
+  .tour-card-left,
+  .tour-card-right,
+  .tour-card-bottom {
     top: auto;
     bottom: 24px;
     margin-top: 0;
@@ -2327,6 +2352,11 @@ button {
     right: 16px;
     width: auto;
     padding: 20px 22px;
+    text-align: left;
+  }
+
+  .tour-card-bottom .tour-card-kicker {
+    justify-content: flex-start;
   }
 
   .tour-progress-rail {
