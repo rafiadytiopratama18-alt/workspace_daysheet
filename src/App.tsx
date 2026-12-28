@@ -13,6 +13,18 @@ import { WorkspaceView } from "./components/WorkspaceView";
 import { AdminPanel } from "./components/AdminPanel";
 import type { PortfolioProject, PortfolioSettings } from "./types";
 
+const prefetchedCards = new Set<string>();
+
+function warmAppEntry(url: string) {
+  if (typeof document === "undefined" || !url || prefetchedCards.has(url)) return;
+  prefetchedCards.add(url);
+  const link = document.createElement("link");
+  link.rel = "prefetch";
+  link.as = "document";
+  link.href = url;
+  document.head.appendChild(link);
+}
+
 function getUrlMode(): { workspaceId: string | null; isAdmin: boolean } {
   if (typeof window === "undefined") return { workspaceId: null, isAdmin: false };
   const params = new URLSearchParams(window.location.search);
@@ -238,6 +250,8 @@ export default function App() {
                           rel="noopener noreferrer"
                           className="btn-workspace"
                           style={{ "--btn-accent": project.accent } as React.CSSProperties}
+                          onMouseEnter={() => warmAppEntry(project.appPath)}
+                          onFocus={() => warmAppEntry(project.appPath)}
                         >
                           <Play size={15} fill="currentColor" />
                           <span>Jalankan Workspace</span>

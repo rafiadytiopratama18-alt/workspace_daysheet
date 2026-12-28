@@ -1,10 +1,12 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import {
   ArrowLeft,
   Check,
   ChevronDown,
   Copy,
   KeyRound,
+  Maximize2,
+  Minimize2,
   Monitor,
   RefreshCw,
   RotateCcw,
@@ -25,6 +27,19 @@ interface WorkspaceViewProps {
 
 type ViewportMode = "desktop" | "tablet" | "mobile";
 
+const MAX_KEEP_ALIVE = 4;
+const prefetchedUrls = new Set<string>();
+
+function prefetchAppUrl(url: string) {
+  if (typeof document === "undefined" || !url || prefetchedUrls.has(url)) return;
+  prefetchedUrls.add(url);
+  const link = document.createElement("link");
+  link.rel = "prefetch";
+  link.as = "document";
+  link.href = url;
+  document.head.appendChild(link);
+}
+
 export function WorkspaceView({
   projects,
   activeProject,
@@ -34,15 +49,50 @@ export function WorkspaceView({
 }: WorkspaceViewProps) {
   const [viewport, setViewport] = useState<ViewportMode>("desktop");
   const [showAccounts, setShowAccounts] = useState(false);
-  const [iframeKey, setIframeKey] = useState(0);
+  const [isFullscreen, setIsFullscreen] = useState(false);
   const [copiedKey, setCopiedKey] = useState<string | null>(null);
+
+  // Keep-alive pool of recently opened projects for instant 0ms switching back
+  const [mountedIds, setMountedIds] = useState<string[]>([activeProject.id]);
+  const [reloadSeeds, setReloadSeeds] = useState<Record<string, number>>({});
+  const [loadedMap, setLoadedMap] = useState<Record<string, boolean>>({});
 
   // Searchable dropdown state
   const [dropdownOpen, setDropdownOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
   const [highlightIndex, setHighlightIndex] = useState(0);
+  const rootRef = useRef<HTMLDivElement | null>(null);
   const dropdownRef = useRef<HTMLDivElement | null>(null);
   const searchInputRef = useRef<HTMLInputElement | null>(null);
+
+  // Register active project in LRU keep-alive pool
+  useEffect(() => {
+    setMountedIds((prev) => {
+      const next = [activeProject.id, ...prev.filter((id) => id !== activeProject.id)];
+      return next.slice(0, MAX_KEEP_ALIVE);
+    });
+  }, [activeProject.id]);
+
+  // Sync browser fullscreen state
+  useEffect(() => {
+    const onFsChange = () => {
+      setIsFullscreen(Boolean(document.fullscreenElement));
+    };
+    document.addEventListener("fullscreenchange", onFsChange);
+    return () => document.removeEventListener("fullscreenchange", onFsChange);
+  }, []);
+
+  // Global Ctrl+K / Cmd+K shortcut to toggle searchable dropdown
+  useEffect(() => {
+    const onGlobalKey = (ev: KeyboardEvent) => {
+      if ((ev.ctrlKey || ev.metaKey) && ev.key.toLowerCase() === "k") {
+        ev.preventDefault();
+        setDropdownOpen((v) => !v);
+      }
+    };
+    window.addEventListener("keydown", onGlobalKey);
+    return () => window.removeEventListener("keydown", onGlobalKey);
+  }, []);
 
   const filteredProjects = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
@@ -53,6 +103,13 @@ export function WorkspaceView({
         p.description.toLowerCase().includes(q),
     );
   }, [projects, searchQuery]);
+
+  const mountedProjects = useMemo(() => {
+    const byId = new Map(projects.map((p) => [p.id, p]));
+    return mountedIds
+      .map((id) => byId.get(id))
+      .filter((p): p is PortfolioProject => Boolean(p));
+  }, [projects, mountedIds]);
 
   useEffect(() => {
     setHighlightIndex(0);
@@ -84,11 +141,14 @@ export function WorkspaceView({
     };
   }, [dropdownOpen]);
 
-  const handleChooseProject = (proj: PortfolioProject) => {
-    onSelectProject(proj);
-    setDropdownOpen(false);
-    setSearchQuery("");
-  };
+  const handleChooseProject = useCallback(
+    (proj: PortfolioProject) => {
+      onSelectProject(proj);
+      setDropdownOpen(false);
+      setSearchQuery("");
+    },
+    [onSelectProject],
+  );
 
   const handleSearchKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
     if (e.key === "ArrowDown") {
@@ -105,6 +165,24 @@ export function WorkspaceView({
     }
   };
 
+  const handleReloadActive = useCallback(() => {
+    const id = activeProject.id;
+    setLoadedMap((prev) => ({ ...prev, [id]: false }));
+    setReloadSeeds((prev) => ({ ...prev, [id]: (prev[id] || 0) + 1 }));
+  }, [activeProject.id]);
+
+  const handleToggleFullscreen = async () => {
+    try {
+      if (!document.fullscreenElement) {
+        await rootRef.current?.requestFullscreen();
+      } else {
+        await document.exitFullscreen();
+      }
+    } catch {
+      // ignore if unsupported
+    }
+  };
+
   const handleCopy = async (text: string, key: string, label: string) => {
     try {
       await navigator.clipboard.writeText(text);
@@ -118,11 +196,13 @@ export function WorkspaceView({
 
   const handleReset = async () => {
     await onResetData(activeProject);
-    setIframeKey((k) => k + 1);
+    handleReloadActive();
   };
 
+  const isActiveLoaded = Boolean(loadedMap[activeProject.id]);
+
   return (
-    <div className="workspace-page">
+    <div className="workspace-page" ref={rootRef}>
       <header className="workspace-bar">
         <div className="workspace-bar-left">
           <a href="/" className="workspace-back" title="Kembali ke Daysheet Portofolio">
@@ -141,9 +221,11 @@ export function WorkspaceView({
               aria-haspopup="listbox"
               aria-expanded={dropdownOpen}
               onClick={() => setDropdownOpen((v) => !v)}
+              title="Pindah aplikasi (Ctrl+K)"
             >
               <span className="ws-dot" style={{ background: activeProject.accent }} />
               <span className="ws-trigger-label">{activeProject.name}</span>
+              <kbd className="ws-kbd hide-md">Ctrl K</kbd>
               <ChevronDown size={15} className={`ws-chevron ${dropdownOpen ? "rotated" : ""}`} />
             </button>
 
@@ -157,7 +239,7 @@ export function WorkspaceView({
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
                     onKeyDown={handleSearchKeyDown}
-                    placeholder="Cari aplikasi..."
+                    placeholder={`Cari dari ${projects.length} aplikasi...`}
                     aria-label="Cari aplikasi"
                   />
                   {searchQuery && (
@@ -176,6 +258,7 @@ export function WorkspaceView({
                   {filteredProjects.map((proj, idx) => {
                     const isSelected = proj.id === activeProject.id;
                     const isHighlighted = idx === highlightIndex;
+                    const isWarm = mountedIds.includes(proj.id) && loadedMap[proj.id];
                     return (
                       <button
                         key={proj.id}
@@ -185,7 +268,11 @@ export function WorkspaceView({
                         className={`ws-dropdown-item ${isSelected ? "selected" : ""} ${
                           isHighlighted ? "highlighted" : ""
                         }`}
-                        onMouseEnter={() => setHighlightIndex(idx)}
+                        onMouseEnter={() => {
+                          setHighlightIndex(idx);
+                          prefetchAppUrl(proj.appPath);
+                        }}
+                        onFocus={() => prefetchAppUrl(proj.appPath)}
                         onClick={() => handleChooseProject(proj)}
                       >
                         <img
@@ -200,6 +287,7 @@ export function WorkspaceView({
                           <div className="ws-item-title-row">
                             <span className="ws-dot" style={{ background: proj.accent }} />
                             <strong>{proj.name}</strong>
+                            {isWarm && !isSelected && <span className="ws-warm-pill">Aktif</span>}
                           </div>
                           <span className="ws-item-desc">{proj.description}</span>
                         </div>
@@ -209,7 +297,7 @@ export function WorkspaceView({
                   })}
 
                   {filteredProjects.length === 0 && (
-                    <div className="ws-dropdown-empty">Project tidak ditemukan.</div>
+                    <div className="ws-dropdown-empty">Aplikasi tidak ditemukan.</div>
                   )}
                 </div>
               </div>
@@ -251,28 +339,66 @@ export function WorkspaceView({
             onClick={() => setShowAccounts((v) => !v)}
           >
             <KeyRound size={14} />
-            <span>Akun Demo</span>
+            <span className="hide-sm">Akun Demo</span>
+            {activeProject.demoAccounts.length > 0 && (
+              <span className="ws-count-badge">{activeProject.demoAccounts.length}</span>
+            )}
           </button>
 
           <button
             type="button"
             className="ws-btn-icon"
-            onClick={() => setIframeKey((k) => k + 1)}
-            title="Muat ulang"
+            onClick={handleReloadActive}
+            title="Muat ulang aplikasi"
           >
-            <RefreshCw size={14} />
+            <RefreshCw size={14} className={!isActiveLoaded ? "spin" : ""} />
+          </button>
+
+          <button
+            type="button"
+            className="ws-btn-icon hide-sm"
+            onClick={handleToggleFullscreen}
+            title={isFullscreen ? "Keluar layar penuh" : "Layar penuh"}
+          >
+            {isFullscreen ? <Minimize2 size={14} /> : <Maximize2 size={14} />}
           </button>
         </div>
       </header>
 
       <div className="workspace-content">
         <div className={`workspace-stage stage-${viewport}`}>
-          <iframe
-            key={`${activeProject.id}-${iframeKey}`}
-            src={activeProject.appPath}
-            title={activeProject.name}
-            className="workspace-frame"
-          />
+          <div className="workspace-frame-shell">
+            {/* Instant clean loading overlay until active iframe finishes loading */}
+            {!isActiveLoaded && (
+              <div className="workspace-loader" role="status" aria-live="polite">
+                <div
+                  className="workspace-spinner"
+                  style={{ borderTopColor: activeProject.accent }}
+                />
+                <strong>Memuat {activeProject.name}...</strong>
+                <span>Menyiapkan ruang kerja</span>
+              </div>
+            )}
+
+            {/* Keep-alive iframe pool: switching back to recently opened apps is 0ms */}
+            {mountedProjects.map((proj) => {
+              const isCurrent = proj.id === activeProject.id;
+              const seed = reloadSeeds[proj.id] || 0;
+              return (
+                <iframe
+                  key={`${proj.id}-${seed}`}
+                  src={proj.appPath}
+                  title={proj.name}
+                  className={`workspace-frame ${isCurrent ? "is-active" : "is-cached"}`}
+                  onLoad={() => {
+                    setLoadedMap((prev) =>
+                      prev[proj.id] ? prev : { ...prev, [proj.id]: true },
+                    );
+                  }}
+                />
+              );
+            })}
+          </div>
         </div>
 
         {showAccounts && (
