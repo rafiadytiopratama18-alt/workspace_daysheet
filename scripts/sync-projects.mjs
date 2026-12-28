@@ -246,8 +246,9 @@ function buildStaticInvNandoApp(project, repoPath) {
 
 /**
  * Post-processes built app index.html (inside public/apps/<id>/ only, never repos/):
- * 1. Converts render-blocking Google Fonts <link rel="stylesheet"> into async preload
+ * 1. Converts render-blocking Google Fonts <link rel="stylesheet"> into non-blocking media="print" onload
  * 2. Strips dead/unused preconnect hints (workers.dev / cdn.jsdelivr.net)
+ * Idempotent: safe to run repeatedly and cleans any prior preload/noscript wrappers.
  */
 function optimizeBuiltAppHtml(appDir) {
   const htmlPath = path.join(appDir, "index.html");
@@ -261,7 +262,13 @@ function optimizeBuiltAppHtml(appDir) {
     "",
   );
 
-  // Convert render-blocking Google Fonts stylesheets to non-blocking preload + noscript fallback
+  // Normalize any previously injected preload+noscript Google Fonts wrappers cleanly
+  html = html.replace(
+    /<link\b[^>]*rel=["']preload["'][^>]*href=["'](https:\/\/fonts\.googleapis\.com\/css2[^"']*)["'][^>]*>(?:<noscript>[\s\S]*?<\/noscript>)+/gi,
+    (_m, href) => `<link rel="stylesheet" href="${href}" media="print" onload="this.media='all'" />`,
+  );
+
+  // Convert standard render-blocking Google Fonts stylesheets to non-blocking media="print" onload
   html = html.replace(
     /<link\b([^>]*href=["']https:\/\/fonts\.googleapis\.com\/css2[^"']*["'][^>]*)>/gi,
     (fullMatch, attrs) => {
@@ -270,8 +277,7 @@ function optimizeBuiltAppHtml(appDir) {
       }
       const hrefMatch = attrs.match(/href=["']([^"']+)["']/i);
       if (!hrefMatch) return fullMatch;
-      const href = hrefMatch[1];
-      return `<link rel="preload" as="style" href="${href}" onload="this.onload=null;this.rel='stylesheet'" /><noscript><link rel="stylesheet" href="${href}" /></noscript>`;
+      return `<link rel="stylesheet" href="${hrefMatch[1]}" media="print" onload="this.media='all'" />`;
     },
   );
 

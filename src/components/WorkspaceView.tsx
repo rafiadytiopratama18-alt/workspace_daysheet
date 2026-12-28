@@ -54,57 +54,17 @@ export function WorkspaceView({
   const rootRef = useRef<HTMLDivElement | null>(null);
   const dropdownRef = useRef<HTMLDivElement | null>(null);
   const searchInputRef = useRef<HTMLInputElement | null>(null);
-  const iframeRefs = useRef<Map<string, HTMLIFrameElement>>(new Map());
 
-  // Fast same-origin readiness detector: hides the loading overlay the millisecond the
-  // embedded app paints DOM content instead of waiting seconds for slow Google Fonts window.load!
+  // Safety timeout: never let the wrapper overlay obscure an already-rendering iframe
+  // if a slow third-party resource (like a font or map tile) delays iframe window.load.
+  const activeReloadSeed = reloadSeeds[activeProject.id] || 0;
   useEffect(() => {
     const id = activeProject.id;
-    if (loadedMap[id]) return;
-
-    let stopped = false;
-    const startedAt = performance.now();
-
-    const markReady = () => {
-      if (stopped) return;
-      stopped = true;
+    const timer = window.setTimeout(() => {
       setLoadedMap((prev) => (prev[id] ? prev : { ...prev, [id]: true }));
-    };
-
-    const probe = () => {
-      if (stopped) return;
-      if (performance.now() - startedAt > 2400) {
-        markReady();
-        return;
-      }
-      const iframe = iframeRefs.current.get(id);
-      if (iframe) {
-        try {
-          const doc = iframe.contentDocument;
-          if (doc && doc.readyState !== "loading" && doc.body) {
-            const mountEl =
-              doc.getElementById("root") ||
-              doc.getElementById("app") ||
-              doc.querySelector("main") ||
-              doc.body;
-            if (mountEl && mountEl.children.length > 0 && (doc.body.innerText || "").trim().length > 0) {
-              markReady();
-              return;
-            }
-          }
-        } catch {
-          // ignore cross-origin access errors
-        }
-      }
-      window.setTimeout(probe, 65);
-    };
-
-    const timer = window.setTimeout(probe, 80);
-    return () => {
-      stopped = true;
-      window.clearTimeout(timer);
-    };
-  }, [activeProject.id, reloadSeeds[activeProject.id], loadedMap]);
+    }, 1500);
+    return () => window.clearTimeout(timer);
+  }, [activeProject.id, activeReloadSeed]);
 
   // Register active project in LRU keep-alive pool
   useEffect(() => {
@@ -429,10 +389,6 @@ export function WorkspaceView({
               return (
                 <iframe
                   key={`${proj.id}-${seed}`}
-                  ref={(el) => {
-                    if (el) iframeRefs.current.set(proj.id, el);
-                    else iframeRefs.current.delete(proj.id);
-                  }}
                   src={proj.appPath}
                   title={proj.name}
                   className={`workspace-frame ${isCurrent ? "is-active" : "is-cached"}`}

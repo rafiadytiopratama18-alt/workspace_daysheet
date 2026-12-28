@@ -7,7 +7,7 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     description:
       "Aplikasi manajemen operasional tim lapangan - mencakup presensi, peta sebaran personel, pengajuan cuti, pelacakan program toko, klaim biaya, hingga laporan PDF dan Excel.",
     cover: "/covers/fieldforce-hub.svg",
-    appPath: "/apps/fieldforce-hub/index.html",
+    appPath: "/apps/fieldforce-hub/",
     accent: "#2563eb",
     storagePrefix: "daysheet_localdb__fieldforce_hub__",
     extraStoragePrefixes: ["fieldforce:", "ff_media:"],
@@ -28,7 +28,7 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     description:
       "Sistem inventori gudang dan pengelolaan pesanan - mendukung pencatatan barang masuk dan keluar, pesanan pembelian (PO), surat jalan, faktur penjualan, pembayaran, retur, dan stok opname.",
     cover: "/covers/stokruang.svg",
-    appPath: "/apps/inventory-plat/index.html",
+    appPath: "/apps/inventory-plat/",
     accent: "#0d9488",
     storagePrefix: "daysheet_localdb__inventory_plat__",
     extraStoragePrefixes: ["stokruang_", "daysheet_inv_"],
@@ -44,7 +44,7 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     description:
       "Aplikasi manajemen studio dekorasi dan proyek pernikahan - mengelola data klien, paket dekorasi, jadwal acara, vendor, pembayaran, pengeluaran, invoice, dan laporan arus kas.",
     cover: "/covers/wedding.svg",
-    appPath: "/apps/wedding/index.html",
+    appPath: "/apps/wedding/",
     accent: "#d97706",
     storagePrefix: "daysheet_localdb__wedding__",
     extraStoragePrefixes: [],
@@ -57,7 +57,7 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     description:
       "Sistem CRM dan operasional studio makeup wedding - mengelola booking klien, form fitting busana, katalog layanan, penugasan tim, pembayaran, inventori, dan cetak invoice.",
     cover: "/covers/azura-mua.svg",
-    appPath: "/apps/azura-mua/index.html",
+    appPath: "/apps/azura-mua/",
     accent: "#db2777",
     storagePrefix: "daysheet_localdb__azura_mua__",
     extraStoragePrefixes: ["azura-mua-"],
@@ -70,7 +70,7 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     description:
       "Aplikasi pengelolaan stok alat pelindung diri (APD) dan register aset perusahaan - mencatat pengadaan, penerimaan, pengeluaran karyawan, pengembalian, serta audit stok opname.",
     cover: "/covers/inventory-ria.svg",
-    appPath: "/apps/inventory-ria/index.html",
+    appPath: "/apps/inventory-ria/",
     accent: "#ea580c",
     storagePrefix: "daysheet_localdb__inventory_ria__",
     extraStoragePrefixes: ["inventaris_"],
@@ -86,7 +86,7 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     description:
       "Sistem distribusi sayur, buah, dan bahan segar - mengatur pesanan harian pelanggan, harga khusus per pelanggan, belanja pasar, pengiriman, penagihan, pengeluaran, dan laporan keuangan.",
     cover: "/covers/putri-sayur.svg",
-    appPath: "/apps/putri-sayur/index.html",
+    appPath: "/apps/putri-sayur/",
     accent: "#059669",
     storagePrefix: "daysheet_localdb__putri_sayur__",
     extraStoragePrefixes: ["segarledger_"],
@@ -102,7 +102,7 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     description:
       "Sistem informasi manajemen SDM dan kontrak kerja (PKWT) - dilengkapi peta sebaran kantor cabang, pemantauan masa kontrak, riwayat karyawan, dan generator dokumen kontrak otomatis.",
     cover: "/covers/dakar-andi.svg",
-    appPath: "/apps/dakar-andi/index.html",
+    appPath: "/apps/dakar-andi/",
     accent: "#0284c7",
     storagePrefix: "daysheet_localdb__dakar_andi__",
     extraStoragePrefixes: ["bsm_"],
@@ -117,7 +117,7 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     description:
       "Aplikasi manajemen inventori dan pembukuan toko ponsel - melacak unit berbasis IMEI, transaksi penjualan dan tukar tambah, pencairan platform, workspace reseller, hingga laporan neraca.",
     cover: "/covers/inv-nando.svg",
-    appPath: "/apps/inv-nando/index.html",
+    appPath: "/apps/inv-nando/",
     accent: "#4f46e5",
     storagePrefix: "daysheet_localdb__inv_nando__",
     extraStoragePrefixes: ["istock_"],
@@ -134,7 +134,7 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     description:
       "Ruang kerja terpadu untuk kalender tugas, pelacakan proyek, manajemen pelanggan, penerbitan invoice dan kwitansi PDF, papan tulis tugas, hingga manajemen produk digital.",
     cover: "/covers/system-daysheet.svg",
-    appPath: "/apps/system-daysheet/index.html",
+    appPath: "/apps/system-daysheet/",
     accent: "#0284c7",
     storagePrefix: "daysheet_localdb__system_daysheet__",
     extraStoragePrefixes: ["daysheet_sb_", "daysheet_auth_"],
@@ -151,7 +151,7 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     description:
       "Platform etalase produk digital dan pemesanan online - dilengkapi tampilan storefront mobile, keranjang belanja, checkout, serta panel admin pengatur blok, tampilan, pesanan, dan statistik.",
     cover: "/covers/order-daysheet.svg",
-    appPath: "/apps/order-daysheet/index.html",
+    appPath: "/apps/order-daysheet/",
     accent: "#0891b2",
     storagePrefix: "daysheet_localdb__order_daysheet__",
     extraStoragePrefixes: ["daysheet_order_", "daysheet_admin_session"],
@@ -166,7 +166,7 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     description:
       "Sistem operasional bakery dan manufaktur multi-cabang - mengelola pesanan outlet, batch produksi, bahan baku BOM dan FIFO, stok gudang chiller, surat jalan, portal cabang, hingga laporan ekspor.",
     cover: "/covers/inv-jcf.svg",
-    appPath: "/apps/inv-jcf/index.html",
+    appPath: "/apps/inv-jcf/",
     accent: "#d97706",
     storagePrefix: "daysheet_localdb__inv_jcf__",
     extraStoragePrefixes: ["cheeseops_"],

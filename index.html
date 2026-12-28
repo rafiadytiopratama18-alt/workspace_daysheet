@@ -8,18 +8,21 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      rel="preload"
-      as="style"
       href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
-      onload="this.onload=null;this.rel='stylesheet'"
+      rel="stylesheet"
+      media="print"
+      onload="this.media='all'"
     />
-    <noscript>
-      <link
-        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
-        rel="stylesheet"
-      />
-    </noscript>
-    <!--__DAYSHEET_PREBOOT__-->
+    <script>
+      if (!location.search.includes("workspace=") && !/^\/admin\b/i.test(location.pathname)) {
+        var l = document.createElement("link");
+        l.rel = "preload";
+        l.as = "fetch";
+        l.crossOrigin = "anonymous";
+        l.href = "/models/daysheet-desk.glb";
+        document.head.appendChild(l);
+      }
+    </script>
   </head>
   <body>
     <div id="root"></div>

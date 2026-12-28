@@ -12,13 +12,11 @@ import {
   resolveHeroMonitors,
   savePortfolioSettings,
 } from "./lib/portfolioSettings";
+import { WorkspaceView } from "./components/WorkspaceView";
 import type { PortfolioProject, PortfolioSettings } from "./types";
 
 const ThreeHeroTour = lazy(() =>
   import("./components/ThreeHeroTour").then((m) => ({ default: m.ThreeHeroTour })),
-);
-const WorkspaceView = lazy(() =>
-  import("./components/WorkspaceView").then((m) => ({ default: m.WorkspaceView })),
 );
 const AdminPanel = lazy(() =>
   import("./components/AdminPanel").then((m) => ({ default: m.AdminPanel })),
@@ -234,28 +232,13 @@ export default function App() {
   if (workspaceProject) {
     return (
       <>
-        <Suspense
-          fallback={
-            <div className="workspace-page">
-              <div className="workspace-loader" role="status">
-                <div
-                  className="workspace-spinner"
-                  style={{ borderTopColor: workspaceProject.accent }}
-                />
-                <strong>Memuat {workspaceProject.name}...</strong>
-                <span>Menyiapkan ruang kerja</span>
-              </div>
-            </div>
-          }
-        >
-          <WorkspaceView
-            projects={visibleProjects.length > 0 ? visibleProjects : allProjects}
-            activeProject={workspaceProject}
-            onSelectProject={handleSelectWorkspaceProject}
-            onResetData={handleResetData}
-            onNotify={showToast}
-          />
-        </Suspense>
+        <WorkspaceView
+          projects={visibleProjects.length > 0 ? visibleProjects : allProjects}
+          activeProject={workspaceProject}
+          onSelectProject={handleSelectWorkspaceProject}
+          onResetData={handleResetData}
+          onNotify={showToast}
+        />
         {toast && (
           <div className="toast" role="status">
             <CheckCircle2 size={15} />

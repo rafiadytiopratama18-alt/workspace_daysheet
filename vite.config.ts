@@ -50,61 +50,9 @@ function createEmbeddedAppsMiddleware(appsBaseDir: string) {
   };
 }
 
-function collectAppsPreloadMap(appsBaseDir: string): Record<string, { scripts: string[]; styles: string[] }> {
-  const map: Record<string, { scripts: string[]; styles: string[] }> = {};
-  if (!fs.existsSync(appsBaseDir)) return map;
-
-  for (const entry of fs.readdirSync(appsBaseDir, { withFileTypes: true })) {
-    if (!entry.isDirectory()) continue;
-    const id = entry.name;
-    const htmlPath = path.join(appsBaseDir, id, "index.html");
-    if (!fs.existsSync(htmlPath)) continue;
-
-    const html = fs.readFileSync(htmlPath, "utf8");
-    const scripts: string[] = [];
-    const styles: string[] = [];
-
-    const toAbs = (raw: string) => {
-      const clean = raw.trim();
-      if (!clean || /^https?:\/\//i.test(clean) || clean.startsWith("//") || clean.startsWith("data:")) {
-        return null;
-      }
-      if (clean.startsWith("/")) return clean;
-      return `/apps/${id}/${clean.replace(/^\.\//, "")}`;
-    };
-
-    for (const m of html.matchAll(/<script[^>]+src=["']([^"']+)["'][^>]*>/gi)) {
-      const abs = toAbs(m[1]);
-      if (abs && !scripts.includes(abs)) scripts.push(abs);
-    }
-    for (const m of html.matchAll(/<link[^>]+rel=["']modulepreload["'][^>]+href=["']([^"']+)["'][^>]*>/gi)) {
-      const abs = toAbs(m[1]);
-      if (abs && !scripts.includes(abs)) scripts.push(abs);
-    }
-    for (const m of html.matchAll(/<link[^>]+rel=["']stylesheet["'][^>]+href=["']([^"']+)["'][^>]*>/gi)) {
-      const abs = toAbs(m[1]);
-      if (abs && !styles.includes(abs)) styles.push(abs);
-    }
-
-    map[id] = { scripts: scripts.slice(0, 5), styles: styles.slice(0, 4) };
-  }
-
-  return map;
-}
-
-function buildPrebootSnippet(preloadMap: Record<string, { scripts: string[]; styles: string[] }>): string {
-  const serialized = JSON.stringify(preloadMap).replace(/</g, "\\u003c");
-  return `<script>(function(){var M=${serialized};window.__DAYSHEET_PRELOAD__=M;var h=document.head;function add(rel,href,asT,co){var l=document.createElement("link");l.rel=rel;l.href=href;if(asT)l.as=asT;if(co)l.crossOrigin="anonymous";h.appendChild(l);}var p=new URLSearchParams(location.search);var ws=p.get("workspace");if(ws&&M[ws]){add("preload","/apps/"+ws+"/","document");var e=M[ws];for(var i=0;i<e.styles.length;i++)add("preload",e.styles[i],"style");for(var j=0;j<e.scripts.length;j++)add("preload",e.scripts[j],"script",true);}else if(!/^\\/admin\\b/i.test(location.pathname)){add("preload","/models/daysheet-desk.glb","fetch",true);}})();</script>`;
-}
-
 function daysheetLocalSyncPlugin(): Plugin {
   return {
     name: "daysheet-local-sync-api",
-    transformIndexHtml(html) {
-      const preloadMap = collectAppsPreloadMap(publicAppsDir);
-      const snippet = buildPrebootSnippet(preloadMap);
-      return html.replace("<!--__DAYSHEET_PREBOOT__-->", snippet);
-    },
     configureServer(server) {
       server.middlewares.use(createEmbeddedAppsMiddleware(publicAppsDir));
       server.middlewares.use((req, res, next) => {
