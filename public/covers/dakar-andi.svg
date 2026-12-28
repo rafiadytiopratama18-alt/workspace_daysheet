@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" fill="none">
+  <defs>
+    <linearGradient id="dk-bg" x1="0" y1="0" x2="960" y2="540" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F0F9FF"/>
+      <stop offset="55%" stop-color="#F8FAFC"/>
+      <stop offset="100%" stop-color="#E0F2FE"/>
+    </linearGradient>
+    <filter id="dk-shadow" x="-10%" y="-10%" width="120%" height="128%">
+      <feDropShadow dx="0" dy="14" stdDeviation="18" flood-color="#0F172A" flood-opacity="0.09"/>
+    </filter>
+    <clipPath id="dk-win">
+      <rect x="72" y="48" width="816" height="444" rx="18"/>
+    </clipPath>
+  </defs>
+  <rect width="960" height="540" fill="url(#dk-bg)"/>
+  <g stroke="#CBD5E1" stroke-opacity="0.35" stroke-width="1">
+    <path d="M0 108 H960 M0 216 H960 M0 324 H960 M0 432 H960"/>
+    <path d="M160 0 V540 M320 0 V540 M480 0 V540 M640 0 V540 M800 0 V540"/>
+  </g>
+  <g filter="url(#dk-shadow)">
+    <rect x="72" y="48" width="816" height="444" rx="18" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5"/>
+  </g>
+  <g clip-path="url(#dk-win)">
+    <rect x="72" y="48" width="184" height="444" fill="#0C4A6E"/>
+    <rect x="94" y="72" width="32" height="32" rx="8" fill="#0284C7"/>
+    <rect x="103" y="81" width="14" height="14" rx="3" fill="#FFFFFF"/>
+    <rect x="136" y="79" width="76" height="8" rx="4" fill="#F0F9FF"/>
+    <rect x="136" y="93" width="54" height="6" rx="3" fill="#7DD3FC"/>
+
+    <rect x="90" y="132" width="148" height="34" rx="8" fill="#0369A1"/>
+    <circle cx="108" cy="149" r="5" fill="#7DD3FC"/>
+    <rect x="122" y="145" width="76" height="8" rx="4" fill="#FFFFFF"/>
+    <circle cx="108" cy="186" r="5" fill="#38BDF8" fill-opacity="0.5"/>
+    <rect x="122" y="182" width="88" height="7" rx="3.5" fill="#BAE6FD"/>
+    <circle cx="108" cy="220" r="5" fill="#38BDF8" fill-opacity="0.5"/>
+    <rect x="122" y="216" width="74" height="7" rx="3.5" fill="#BAE6FD"/>
+    <circle cx="108" cy="254" r="5" fill="#38BDF8" fill-opacity="0.5"/>
+    <rect x="122" y="250" width="90" height="7" rx="3.5" fill="#BAE6FD"/>
+
+    <rect x="256" y="48" width="632" height="56" fill="#FFFFFF"/>
+    <line x1="256" y1="104" x2="888" y2="104" stroke="#E2E8F0"/>
+    <rect x="280" y="68" width="160" height="14" rx="5" fill="#0F172A"/>
+    <rect x="752" y="63" width="112" height="26" rx="8" fill="#0284C7"/>
+    <rect x="772" y="72" width="72" height="8" rx="4" fill="#FFFFFF"/>
+
+    <rect x="256" y="104" width="632" height="388" fill="#F8FAFC"/>
+
+    <!-- Contract Status KPIs -->
+    <rect x="280" y="122" width="136" height="68" rx="11" fill="#FFFFFF" stroke="#E2E8F0"/>
+    <rect x="296" y="138" width="66" height="6" rx="3" fill="#94A3B8"/>
+    <rect x="296" y="154" width="50" height="16" rx="4" fill="#0284C7"/>
+
+    <rect x="428" y="122" width="136" height="68" rx="11" fill="#FFFFFF" stroke="#E2E8F0"/>
+    <rect x="444" y="138" width="70" height="6" rx="3" fill="#94A3B8"/>
+    <rect x="444" y="154" width="54" height="16" rx="4" fill="#16A34A"/>
+
+    <rect x="576" y="122" width="136" height="68" rx="11" fill="#FFFFFF" stroke="#E2E8F0"/>
+    <rect x="592" y="138" width="62" height="6" rx="3" fill="#94A3B8"/>
+    <rect x="592" y="154" width="46" height="16" rx="4" fill="#D97706"/>
+
+    <rect x="724" y="122" width="140" height="68" rx="11" fill="#FFFFFF" stroke="#E2E8F0"/>
+    <rect x="740" y="138" width="72" height="6" rx="3" fill="#94A3B8"/>
+    <rect x="740" y="154" width="42" height="16" rx="4" fill="#DC2626"/>
+
+    <!-- Area Map + PKWT Document Preview -->
+    <rect x="280" y="206" width="352" height="262" rx="12" fill="#FFFFFF" stroke="#E2E8F0"/>
+    <rect x="298" y="224" width="118" height="10" rx="4" fill="#0F172A"/>
+    <rect x="298" y="246" width="316" height="204" rx="10" fill="#F0F9FF"/>
+    <path d="M298 308 Q390 278 468 332 T614 294" stroke="#BAE6FD" stroke-width="5" fill="none"/>
+    <path d="M366 246 Q400 340 384 450" stroke="#E0F2FE" stroke-width="5" fill="none"/>
+    <path d="M500 246 Q532 346 560 450" stroke="#E0F2FE" stroke-width="4" fill="none"/>
+    <circle cx="388" cy="312" r="15" fill="#0284C7" fill-opacity="0.18"/>
+    <circle cx="388" cy="312" r="7" fill="#0284C7" stroke="#FFFFFF" stroke-width="2.5"/>
+    <circle cx="486" cy="356" r="16" fill="#0EA5E9" fill-opacity="0.2"/>
+    <circle cx="486" cy="356" r="7" fill="#0369A1" stroke="#FFFFFF" stroke-width="2.5"/>
+    <circle cx="556" cy="298" r="14" fill="#10B981" fill-opacity="0.2"/>
+    <circle cx="556" cy="298" r="6.5" fill="#059669" stroke="#FFFFFF" stroke-width="2.5"/>
+
+    <!-- PKWT Contract List -->
+    <rect x="648" y="206" width="216" height="262" rx="12" fill="#FFFFFF" stroke="#E2E8F0"/>
+    <rect x="664" y="224" width="108" height="10" rx="4" fill="#0F172A"/>
+    <rect x="664" y="252" width="184" height="54" rx="9" fill="#F0F9FF" stroke="#BAE6FD"/>
+    <rect x="678" y="266" width="104" height="7" rx="3.5" fill="#0369A1"/>
+    <rect x="678" y="280" width="136" height="6" rx="3" fill="#64748B"/>
+    <rect x="678" y="292" width="76" height="5" rx="2.5" fill="#0284C7"/>
+
+    <rect x="664" y="318" width="184" height="54" rx="9" fill="#F8FAFC" stroke="#E2E8F0"/>
+    <rect x="678" y="332" width="96" height="7" rx="3.5" fill="#334155"/>
+    <rect x="678" y="346" width="128" height="6" rx="3" fill="#94A3B8"/>
+
+    <rect x="664" y="384" width="184" height="54" rx="9" fill="#F8FAFC" stroke="#E2E8F0"/>
+    <rect x="678" y="398" width="112" height="7" rx="3.5" fill="#334155"/>
+    <rect x="678" y="412" width="120" height="6" rx="3" fill="#94A3B8"/>
+  </g>
+</svg>

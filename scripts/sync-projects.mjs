@@ -3,10 +3,10 @@
  * Daysheet Portofolio — GitHub Sync & Pure-Local Builder
  *
  * Tugas script ini:
- * 1. Clone atau `git pull` commit terakhir dari setiap repo GitHub di `config/projects.json`
- * 2. Install dependensi jika belum ada atau jika package-lock.json berubah
+ * 1. Clone atau `git pull` commit terakhir dari setiap repo di `config/projects.json`
+ * 2. Install dependensi jika dibutuhkan dan belum up-to-date
  * 3. Build ulang setiap project dalam mode PURE-LOCAL (0% Supabase) ke `public/apps/<id>/`
- * 4. Menyalin aset branding Daysheet (`daysheet-logo.png`, `gbw-stamp.png`) ke `public/`
+ * 4. Menyalin aset root publik yang direferensikan sub-aplikasi ke `public/`
  * 5. Menulis manifest commit terbaru ke `src/generated/repos-manifest.json`
  */
 
@@ -31,14 +31,21 @@ const onlyId = onlyArg ? onlyArg.split("=")[1] : null;
 const isWin = process.platform === "win32";
 const npmCmd = isWin ? "npm.cmd" : "npm";
 const npxCmd = isWin ? "npx.cmd" : "npx";
+const githubToken = (process.env.GITHUB_TOKEN || process.env.GH_TOKEN || "").trim();
 
 function log(msg) {
   console.log(`[daysheet-sync] ${msg}`);
 }
 
+function withAuthUrl(gitUrl) {
+  if (!githubToken || !gitUrl.startsWith("https://github.com/")) return gitUrl;
+  return gitUrl.replace("https://github.com/", `https://x-access-token:${githubToken}@github.com/`);
+}
+
 function run(command, cmdArgs, options = {}) {
   const cwd = options.cwd || rootDir;
-  const label = `${command} ${cmdArgs.join(" ")}`;
+  const safeArgs = cmdArgs.map((a) => (githubToken ? a.replaceAll(githubToken, "***") : a));
+  const label = `${command} ${safeArgs.join(" ")}`;
   log(`> (${path.relative(rootDir, cwd) || "."}) ${label}`);
   const result = spawnSync(command, cmdArgs, {
     cwd,
@@ -62,10 +69,28 @@ function sha256File(filePath) {
   return crypto.createHash("sha256").update(fs.readFileSync(filePath)).digest("hex");
 }
 
-function ensureDependencies(repoPath) {
+function copyRecursive(src, dest) {
+  if (!fs.existsSync(src)) return;
+  const stat = fs.statSync(src);
+  if (stat.isDirectory()) {
+    fs.mkdirSync(dest, { recursive: true });
+    for (const entry of fs.readdirSync(src)) {
+      if (entry.startsWith(".")) continue;
+      copyRecursive(path.join(src, entry), path.join(dest, entry));
+    }
+  } else {
+    fs.mkdirSync(path.dirname(dest), { recursive: true });
+    fs.copyFileSync(src, dest);
+  }
+}
+
+function ensureDependencies(project, repoPath) {
+  if (project.buildMode !== "vite") return;
+  const pkgFile = path.join(repoPath, "package.json");
+  if (!fs.existsSync(pkgFile)) return;
+
   const nodeModulesDir = path.join(repoPath, "node_modules");
   const lockFile = path.join(repoPath, "package-lock.json");
-  const pkgFile = path.join(repoPath, "package.json");
   const stampFile = path.join(nodeModulesDir, ".daysheet-deps-hash");
   const currentHash = sha256File(fs.existsSync(lockFile) ? lockFile : pkgFile);
 
@@ -92,12 +117,16 @@ function ensureDependencies(repoPath) {
 function syncGitRepo(project) {
   const repoPath = path.join(rootDir, project.repoDir);
   fs.mkdirSync(path.dirname(repoPath), { recursive: true });
+  const remoteUrl = withAuthUrl(project.gitUrl);
 
   if (!fs.existsSync(path.join(repoPath, ".git"))) {
     log(`Clone repository ${project.gitUrl} -> ${project.repoDir}`);
-    run("git", ["clone", "--branch", project.branch, "--depth", "15", project.gitUrl, repoPath]);
+    run("git", ["clone", "--branch", project.branch, "--depth", "15", remoteUrl, repoPath]);
   } else if (!skipPull) {
     log(`Menarik commit terbaru untuk ${project.name} (${project.branch})...`);
+    if (githubToken) {
+      run("git", ["remote", "set-url", "origin", remoteUrl], { cwd: repoPath });
+    }
     run("git", ["fetch", "origin", project.branch, "--depth", "15"], { cwd: repoPath });
     run("git", ["reset", "--hard", `origin/${project.branch}`], { cwd: repoPath });
     run("git", ["clean", "-fd", "-e", "node_modules"], { cwd: repoPath });
@@ -105,7 +134,6 @@ function syncGitRepo(project) {
     log(`Melewati git pull (--skip-pull) untuk ${project.name}`);
   }
 
-  // Ambil metadata commit terakhir + 8 commit terakhir
   const format = "%H%x1f%h%x1f%s%x1f%an%x1f%aI";
   const rawLog = run("git", ["log", "-n", "8", `--pretty=format:${format}`], {
     cwd: repoPath,
@@ -134,20 +162,85 @@ function syncGitRepo(project) {
   };
 }
 
-function buildPureLocalApp(project, repoPath) {
-  const adapterConfigMap = {
-    "fieldforce-hub": path.join(rootDir, "adapters", "fieldforce", "vite.config.local.mjs"),
-    "inventory-plat": path.join(rootDir, "adapters", "inventory-plat", "vite.config.local.mjs"),
-  };
+function buildStaticWeddingApp(project, repoPath) {
+  const outDir = path.join(publicDir, "apps", project.id);
+  fs.rmSync(outDir, { recursive: true, force: true });
+  fs.mkdirSync(outDir, { recursive: true });
 
-  const viteConfigPath = adapterConfigMap[project.id];
+  const staticFiles = [
+    "app.js",
+    "database.js",
+    "style.css",
+    "gudetama.css",
+    "logo-daysheet.png",
+    "wedding1.jpeg",
+  ];
+  for (const file of staticFiles) {
+    const src = path.join(repoPath, file);
+    if (fs.existsSync(src)) {
+      fs.copyFileSync(src, path.join(outDir, file));
+    }
+  }
+
+  const shimSrc = path.join(rootDir, "adapters", "wedding", "local-supabase-shim.js");
+  fs.copyFileSync(shimSrc, path.join(outDir, "local-supabase-shim.js"));
+
+  let html = fs.readFileSync(path.join(repoPath, "index.html"), "utf8");
+  html = html.replace(
+    /<script\s+src="https:\/\/cdn\.jsdelivr\.net\/npm\/@supabase\/supabase-js[^"]*"><\/script>\s*<script\s+src="supabase-config\.js[^"]*"><\/script>/i,
+    `<script src="local-supabase-shim.js"></script>`,
+  );
+  html = html.replace(/Memuat data dari Supabase\.\.\./g, "Memuat data...");
+  fs.writeFileSync(path.join(outDir, "index.html"), html, "utf8");
+  log(`Berhasil membangun ${project.name} (static pure-local) ke public/apps/${project.id}`);
+}
+
+function buildStaticInvNandoApp(project, repoPath) {
+  const outDir = path.join(publicDir, "apps", project.id);
+  fs.rmSync(outDir, { recursive: true, force: true });
+  fs.mkdirSync(outDir, { recursive: true });
+
+  copyRecursive(path.join(repoPath, "assets"), path.join(outDir, "assets"));
+  copyRecursive(path.join(repoPath, "src"), path.join(outDir, "src"));
+
+  const bootstrapSrc = path.join(rootDir, "adapters", "inv-nando", "local-bootstrap.js");
+  fs.copyFileSync(bootstrapSrc, path.join(outDir, "local-bootstrap.js"));
+
+  let html = fs.readFileSync(path.join(repoPath, "index.html"), "utf8");
+  html = html.replace(
+    /(<script\s+type="module"\s+src="\.\/src\/app\.js[^"]*"><\/script>)/i,
+    `<script src="./local-bootstrap.js"></script>\n  $1`,
+  );
+  fs.writeFileSync(path.join(outDir, "index.html"), html, "utf8");
+  log(`Berhasil membangun ${project.name} (static pure-local) ke public/apps/${project.id}`);
+}
+
+function findViteBin(repoPath) {
+  const candidates = [
+    path.join(repoPath, "node_modules", "vite", "bin", "vite.js"),
+    path.join(repoPath, "apps", "web", "node_modules", "vite", "bin", "vite.js"),
+  ];
+  return candidates.find((p) => fs.existsSync(p)) || null;
+}
+
+function buildPureLocalApp(project, repoPath) {
+  if (project.buildMode === "static-wedding") {
+    buildStaticWeddingApp(project, repoPath);
+    return;
+  }
+  if (project.buildMode === "static-inv-nando") {
+    buildStaticInvNandoApp(project, repoPath);
+    return;
+  }
+
+  const viteConfigPath = project.viteConfig ? path.join(rootDir, project.viteConfig) : null;
   if (!viteConfigPath || !fs.existsSync(viteConfigPath)) {
     throw new Error(`Adapter Vite config tidak ditemukan untuk project: ${project.id}`);
   }
 
   log(`Membangun ${project.name} dalam mode PURE-LOCAL (tanpa Supabase)...`);
-  const viteBin = path.join(repoPath, "node_modules", "vite", "bin", "vite.js");
-  if (fs.existsSync(viteBin)) {
+  const viteBin = findViteBin(repoPath);
+  if (viteBin) {
     run(process.execPath, [viteBin, "build", "--config", viteConfigPath], { cwd: repoPath });
   } else {
     run(npxCmd, ["vite", "build", "--config", `"${viteConfigPath}"`], { cwd: repoPath });
@@ -156,24 +249,21 @@ function buildPureLocalApp(project, repoPath) {
 
 function syncSharedPublicAssets() {
   fs.mkdirSync(publicDir, { recursive: true });
-  const ffPublic = path.join(rootDir, "repos", "FieldForceHub", "public");
-  const invPublic = path.join(rootDir, "repos", "inventory_plat", "public");
-
-  // Prefer higher-resolution daysheet-logo.png from FieldForceHub if available
-  const logoCandidates = [
-    path.join(ffPublic, "daysheet-logo.png"),
-    path.join(invPublic, "daysheet-logo.png"),
+  const copies = [
+    [path.join(rootDir, "repos", "FieldForceHub", "public", "daysheet-logo.png"), "daysheet-logo.png"],
+    [path.join(rootDir, "repos", "inventory_plat", "public", "gbw-stamp.png"), "gbw-stamp.png"],
+    [path.join(rootDir, "repos", "Putri-sayur", "public", "daysheet-loading-logo.png"), "daysheet-loading-logo.png"],
+    [path.join(rootDir, "repos", "Putri-sayur", "public", "store-logo-default.svg"), "store-logo-default.svg"],
+    [path.join(rootDir, "repos", "dakar-andi", "public", "logo-bsm.png"), "logo-bsm.png"],
+    [path.join(rootDir, "repos", "dakar-andi", "public", "logo-bsm-dark.png"), "logo-bsm-dark.png"],
+    [path.join(rootDir, "repos", "dakar-andi", "public", "logo-bsm-emblem.png"), "logo-bsm-emblem.png"],
+    [path.join(rootDir, "repos", "dakar-andi", "public", "maplibre-gl-worker.mjs"), "maplibre-gl-worker.mjs"],
   ];
-  for (const src of logoCandidates) {
-    if (fs.existsSync(src)) {
-      fs.copyFileSync(src, path.join(publicDir, "daysheet-logo.png"));
-      break;
-    }
-  }
 
-  const stampSrc = path.join(invPublic, "gbw-stamp.png");
-  if (fs.existsSync(stampSrc)) {
-    fs.copyFileSync(stampSrc, path.join(publicDir, "gbw-stamp.png"));
+  for (const [src, targetName] of copies) {
+    if (fs.existsSync(src)) {
+      fs.copyFileSync(src, path.join(publicDir, targetName));
+    }
   }
 }
 
@@ -202,19 +292,35 @@ async function main() {
 
   for (const project of targets) {
     log(`=== Memproses ${project.name} (${project.repoOwner}/${project.repoName}) ===`);
-    const { repoPath, latestCommit, recentCommits } = syncGitRepo(project);
-    ensureDependencies(repoPath);
-    buildPureLocalApp(project, repoPath);
+    try {
+      const { repoPath, latestCommit, recentCommits } = syncGitRepo(project);
+      ensureDependencies(project, repoPath);
+      buildPureLocalApp(project, repoPath);
 
-    projectsManifest[project.id] = {
-      id: project.id,
-      repoOwner: project.repoOwner,
-      repoName: project.repoName,
-      branch: project.branch,
-      builtAt: new Date().toISOString(),
-      latestCommit,
-      recentCommits,
-    };
+      projectsManifest[project.id] = {
+        id: project.id,
+        repoOwner: project.repoOwner,
+        repoName: project.repoName,
+        branch: project.branch,
+        builtAt: new Date().toISOString(),
+        latestCommit,
+        recentCommits,
+      };
+    } catch (err) {
+      const fallbackDir = path.join(rootDir, "prebuilt-apps", project.id);
+      if (fs.existsSync(path.join(fallbackDir, "index.html"))) {
+        log(
+          `Peringatan: gagal menarik ${project.repoOwner}/${project.repoName} (${
+            err instanceof Error ? err.message : String(err)
+          }). Menggunakan snapshot prebuilt-apps/${project.id} (set GITHUB_TOKEN atau ubah repo ke Public agar auto-sync aktif).`,
+        );
+        const outDir = path.join(publicDir, "apps", project.id);
+        fs.rmSync(outDir, { recursive: true, force: true });
+        copyRecursive(fallbackDir, outDir);
+      } else {
+        throw err;
+      }
+    }
   }
 
   syncSharedPublicAssets();

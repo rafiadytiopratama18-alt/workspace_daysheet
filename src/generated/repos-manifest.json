@@ -1,6 +1,6 @@
 {
-  "syncedAt": "2026-12-27T15:16:06.354Z",
-  "durationMs": 14966,
+  "syncedAt": "2026-12-28T02:56:22.399Z",
+  "durationMs": 83,
   "projects": {
     "fieldforce-hub": {
       "id": "fieldforce-hub",
@@ -161,6 +161,120 @@
           "author": "tio",
           "date": "2026-12-03T20:23:36+07:00",
           "url": "https://github.com/pratamarafiadytio-star/inventory_plat/commit/c60074810099437b9b8469edddcc556477acee6d"
+        }
+      ]
+    },
+    "dakar-andi": {
+      "id": "dakar-andi",
+      "repoOwner": "ratnaayucantika3-creator",
+      "repoName": "dakar-andi",
+      "branch": "main",
+      "builtAt": "2026-12-28T02:56:22.227Z",
+      "latestCommit": {
+        "sha": "d11580ebc0df5d8487b7aae8e9dc3ff49c9afacc",
+        "shortSha": "d11580e",
+        "message": "update",
+        "author": "tio",
+        "date": "2026-12-18T02:56:31+07:00",
+        "url": "https://github.com/ratnaayucantika3-creator/dakar-andi/commit/d11580ebc0df5d8487b7aae8e9dc3ff49c9afacc"
+      },
+      "recentCommits": [
+        {
+          "sha": "d11580ebc0df5d8487b7aae8e9dc3ff49c9afacc",
+          "shortSha": "d11580e",
+          "message": "update",
+          "author": "tio",
+          "date": "2026-12-18T02:56:31+07:00",
+          "url": "https://github.com/ratnaayucantika3-creator/dakar-andi/commit/d11580ebc0df5d8487b7aae8e9dc3ff49c9afacc"
+        },
+        {
+          "sha": "f67cc03a64267fb0c5f7b2b3cc8f8dabf2dd50cc",
+          "shortSha": "f67cc03",
+          "message": "updated",
+          "author": "tio",
+          "date": "2026-12-16T17:50:07+07:00",
+          "url": "https://github.com/ratnaayucantika3-creator/dakar-andi/commit/f67cc03a64267fb0c5f7b2b3cc8f8dabf2dd50cc"
+        },
+        {
+          "sha": "9d9c8901a67e8f4e73e7ab43599fc57d3f071fc7",
+          "shortSha": "9d9c890",
+          "message": "Add Cloudflare Pages Functions API backed by Supabase and harden auth",
+          "author": "Dandimaulana12",
+          "date": "2026-12-16T14:33:12+07:00",
+          "url": "https://github.com/ratnaayucantika3-creator/dakar-andi/commit/9d9c8901a67e8f4e73e7ab43599fc57d3f071fc7"
+        },
+        {
+          "sha": "5454a154cc36ff8a23e279fb386c7cced369d455",
+          "shortSha": "5454a15",
+          "message": "push pertama",
+          "author": "tio",
+          "date": "2026-12-16T05:41:35+07:00",
+          "url": "https://github.com/ratnaayucantika3-creator/dakar-andi/commit/5454a154cc36ff8a23e279fb386c7cced369d455"
+        },
+        {
+          "sha": "a28e0e8502a8d92098f9c24e2af9d4c27e9e3a3a",
+          "shortSha": "a28e0e8",
+          "message": "first commit",
+          "author": "tio",
+          "date": "2026-12-16T05:38:52+07:00",
+          "url": "https://github.com/ratnaayucantika3-creator/dakar-andi/commit/a28e0e8502a8d92098f9c24e2af9d4c27e9e3a3a"
+        }
+      ]
+    },
+    "inv-nando": {
+      "id": "inv-nando",
+      "repoOwner": "siapabangku576-sketch",
+      "repoName": "Inv_nando",
+      "branch": "main",
+      "builtAt": "2026-12-28T02:56:22.393Z",
+      "latestCommit": {
+        "sha": "bd2d70ed602281d257fe525f9d85fd8d00d7d7e6",
+        "shortSha": "bd2d70e",
+        "message": "Refine loading screen copy and remove technical Supabase wording from UI",
+        "author": "tio",
+        "date": "2026-12-28T02:01:45+07:00",
+        "url": "https://github.com/siapabangku576-sketch/Inv_nando/commit/bd2d70ed602281d257fe525f9d85fd8d00d7d7e6"
+      },
+      "recentCommits": [
+        {
+          "sha": "bd2d70ed602281d257fe525f9d85fd8d00d7d7e6",
+          "shortSha": "bd2d70e",
+          "message": "Refine loading screen copy and remove technical Supabase wording from UI",
+          "author": "tio",
+          "date": "2026-12-28T02:01:45+07:00",
+          "url": "https://github.com/siapabangku576-sketch/Inv_nando/commit/bd2d70ed602281d257fe525f9d85fd8d00d7d7e6"
+        },
+        {
+          "sha": "0ec376011353268f303af75de72b62e3c2c40416",
+          "shortSha": "0ec3760",
+          "message": "Show live cloud readiness and business name on login screen before signing in",
+          "author": "tio",
+          "date": "2026-12-17T22:37:59+07:00",
+          "url": "https://github.com/siapabangku576-sketch/Inv_nando/commit/0ec376011353268f303af75de72b62e3c2c40416"
+        },
+        {
+          "sha": "08eb16252b239a5fd65fb70e709126453c9ebc95",
+          "shortSha": "08eb162",
+          "message": "Improve new-device cloud pull reliability, config retry, profile branch sync & login clarity",
+          "author": "tio",
+          "date": "2026-12-17T22:34:53+07:00",
+          "url": "https://github.com/siapabangku576-sketch/Inv_nando/commit/08eb16252b239a5fd65fb70e709126453c9ebc95"
+        },
+        {
+          "sha": "ba68c5aae40117a4b7e9144e93613b46b871f9f8",
+          "shortSha": "ba68c5a",
+          "message": "Harden app security: fix authz flaws, add CSP/HSTS headers, block XSS/SQL exposure & anti-phishing compliance",
+          "author": "tio",
+          "date": "2026-12-17T15:15:17+07:00",
+          "url": "https://github.com/siapabangku576-sketch/Inv_nando/commit/ba68c5aae40117a4b7e9144e93613b46b871f9f8"
+        },
+        {
+          "sha": "0feaccb10a568c4ea668625d8901358c23c97ac6",
+          "shortSha": "0feaccb",
+          "message": "Make Supabase strict cloud-only source of truth on refresh (zero stale localStorage DB)",
+          "author": "tio",
+          "date": "2026-12-16T23:12:56+07:00",
+          "url": "https://github.com/siapabangku576-sketch/Inv_nando/commit/0feaccb10a568c4ea668625d8901358c23c97ac6"
         }
       ]
     }

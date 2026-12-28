@@ -1,0 +1,3233 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>1.7onedecoration — Gudetama Edition</title>
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+    <link rel="dns-prefetch" href="//cdn.jsdelivr.net">
+
+    <meta name="theme-color" content="#2f241d">
+    <meta name="description" content="Wedding project command center by 1.7onedecoration.">
+    <link rel="icon" type="image/jpeg" href="wedding1.jpeg">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css?v=20260913-document-settings">
+    <link rel="stylesheet" href="gudetama.css?v=20260914-invoice-description-wrap-r1">
+</head>
+
+<body>
+
+    <div class="ambient-orb ambient-orb-one" aria-hidden="true"></div>
+    <div class="ambient-orb ambient-orb-two" aria-hidden="true"></div>
+
+    <div class="sidebar-backdrop" aria-hidden="true" onclick="closeSidebar()"></div>
+
+    <!-- =========================
+         SIDEBAR
+    ========================== -->
+
+    <aside class="sidebar" id="appSidebar">
+
+        <div class="brand">
+            <div class="brand-logo">
+                <img src="wedding1.jpeg" alt="Logo 1.7onedecoration" width="1600" height="1600" decoding="async" fetchpriority="high">
+            </div>
+
+            <div class="brand-copy-wrap">
+                <a class="brand-copy brand-link" href="https://www.instagram.com/1.7onedecoration/#" target="_blank" rel="noopener noreferrer" aria-label="Instagram 1.7onedecoration">
+                    <span class="brand-kicker">WEDDING STUDIO</span>
+                    <h2>1.7onedecoration</h2>
+                    <span class="brand-subtitle">Decoration & planning</span>
+                </a>
+                <small class="brand-copyright">Copyright © 2026 <strong>Daysheet</strong></small>
+            </div>
+
+            <button class="sidebar-close" type="button" aria-label="Tutup menu" onclick="closeSidebar()">×</button>
+
+        </div>
+
+
+        <nav class="sidebar-menu">
+
+            <button class="menu-item active" onclick="showPage('dashboard')">
+                <span>⌂</span>
+                Dashboard
+            </button>
+
+            <button class="menu-item" onclick="showPage('clients')">
+                <span>♙</span>
+                Klien
+            </button>
+
+            <button class="menu-item" onclick="showPage('projects')">
+                <span>▣</span>
+                Proyek
+            </button>
+
+            <button class="menu-item" onclick="showPage('payments')">
+                <span class="sidebar-payment-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3.5" y="5.5" width="17" height="13" rx="2.5"></rect><path d="M3.5 10h17M7 15h4"></path></svg></span>
+                Pembayaran
+            </button>
+
+            <button class="menu-item" onclick="showPage('vendors')">
+                <span>◆</span>
+                Vendor
+            </button>
+
+            <button class="menu-item" onclick="showPage('expenses')">
+                <span>Rp</span>
+                Pengeluaran
+            </button>
+
+            <button class="menu-item" onclick="showPage('invoices')">
+                <span>▤</span>
+                Invoice
+            </button>
+
+            <button class="menu-item" onclick="showPage('schedules')">
+                <span>◷</span>
+                Jadwal
+            </button>
+
+            <button class="menu-item" onclick="showPage('checklist')">
+                <span>✓</span>
+                Checklist
+            </button>
+
+            <button class="menu-item" onclick="showPage('settings')">
+                <span>⚙</span>
+                Setting
+            </button>
+
+        </nav>
+
+    </aside>
+
+
+    <!-- =========================
+         MAIN
+    ========================== -->
+
+    <main class="main">
+
+        <!-- TOPBAR -->
+
+        <header class="topbar">
+
+            <div class="topbar-heading">
+                <button class="menu-toggle" type="button" aria-label="Buka menu" aria-controls="appSidebar" aria-expanded="false" onclick="toggleSidebar()">
+                    <span></span><span></span><span></span>
+                </button>
+
+                <div>
+                <h1 id="pageTitle">Dashboard</h1>
+                <p id="pageSubtitle">
+                    Ringkasan seluruh proyek kamu
+                </p>
+                </div>
+            </div>
+
+        </header>
+
+
+        <!-- =========================
+             PAGE CONTENT
+        ========================== -->
+
+        <section class="content">
+
+
+            <!-- =====================
+                 DASHBOARD
+            ====================== -->
+
+            <div id="dashboard" class="page active">
+
+                <div class="welcome">
+                    <div class="welcome-copy">
+                        <span class="eyebrow">DASHBOARD 1.7 ONE DECORATION</span>
+
+                        <h2>
+                            Semua urusan pernikahan,<br><em>lebih mudah dipantau.</em>
+                        </h2>
+
+                        <p>
+                            Cek jadwal, pembayaran, pengeluaran, dan kebutuhan proyek dari satu tempat.
+                        </p>
+                    </div>
+
+                    <div class="gude-scene" aria-hidden="true">
+                        <div class="gude-spark spark-one">✦</div>
+                        <div class="gude-spark spark-two">·</div>
+                        <div class="egg-white">
+                            <div class="egg-yolk">
+                                <i class="eye eye-left"></i>
+                                <i class="eye eye-right"></i>
+                                <i class="egg-mouth"></i>
+                                <i class="egg-arm arm-left"></i>
+                                <i class="egg-arm arm-right"></i>
+                            </div>
+                        </div>
+                        <span class="gude-note">pelan-pelan, yang penting beres.</span>
+                    </div>
+                </div>
+
+
+                <!-- STAT CARDS -->
+
+                <div class="stats-grid dashboard-core-stats">
+                    <article class="stat-card stat-card-clickable dashboard-summary-card dashboard-summary-upcoming" role="button" tabindex="0" aria-label="Lihat rincian proyek belum berjalan" onclick="openDashboardDetail('upcomingProjects')" onkeydown="if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); openDashboardDetail('upcomingProjects'); }">
+                        <span class="stat-icon dashboard-summary-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M7 3v3M17 3v3M4.5 9h15M6 5h12a2 2 0 0 1 2 2v11.5a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2Z"/><path d="M12 12v3l2 1"/></svg></span>
+                        <div class="dashboard-summary-copy"><span>Proyek Belum Berjalan</span><strong id="totalUpcomingProjects">0</strong></div>
+                        <span class="dashboard-stat-detail-hint">Lihat Detail <b aria-hidden="true">›</b></span>
+                    </article>
+                    <article class="stat-card stat-card-clickable dashboard-summary-card dashboard-summary-project" role="button" tabindex="0" aria-label="Lihat rincian proyek aktif" onclick="openDashboardDetail('activeProjects')" onkeydown="if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); openDashboardDetail('activeProjects'); }">
+                        <span class="stat-icon dashboard-summary-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M7 3v3M17 3v3M4.5 9h15M6 5h12a2 2 0 0 1 2 2v11.5a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2Z"/><path d="m8.5 14 2.1 2.1 4.9-5"/></svg></span>
+                        <div class="dashboard-summary-copy"><span>Proyek Aktif / Berjalan</span><strong id="totalActiveProjects">0</strong></div>
+                        <span class="dashboard-stat-detail-hint">Lihat Detail <b aria-hidden="true">›</b></span>
+                    </article>
+                    <article class="stat-card stat-card-clickable dashboard-summary-card dashboard-summary-debt" role="button" tabindex="0" aria-label="Lihat rincian hutang vendor" onclick="openDashboardDetail('debts')" onkeydown="if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); openDashboardDetail('debts'); }">
+                        <span class="stat-icon dashboard-summary-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M4 7.5h14.5A1.5 1.5 0 0 1 20 9v9a2 2 0 0 1-2 2H5.5A2.5 2.5 0 0 1 3 17.5v-12A2.5 2.5 0 0 1 5.5 3H17v4.5"/><path d="M15 13h5v4h-5a2 2 0 1 1 0-4ZM8 11v5M6 14l2 2 2-2"/></svg></span>
+                        <div class="dashboard-summary-copy"><span>Total Hutang Saat Ini</span><strong id="totalCurrentDebt">Rp. 0</strong></div>
+                        <span class="dashboard-stat-detail-hint">Lihat Detail <b aria-hidden="true">›</b></span>
+                    </article>
+                    <article class="stat-card stat-card-clickable dashboard-summary-card dashboard-summary-receivable" role="button" tabindex="0" aria-label="Lihat rincian piutang klien" onclick="openDashboardDetail('receivables')" onkeydown="if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); openDashboardDetail('receivables'); }">
+                        <span class="stat-icon dashboard-summary-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M4 7.5h14.5A1.5 1.5 0 0 1 20 9v9a2 2 0 0 1-2 2H5.5A2.5 2.5 0 0 1 3 17.5v-12A2.5 2.5 0 0 1 5.5 3H17v4.5"/><path d="M15 13h5v4h-5a2 2 0 1 1 0-4ZM8 16v-5M6 13l2-2 2 2"/></svg></span>
+                        <div class="dashboard-summary-copy"><span>Total Piutang Saat Ini</span><strong id="totalCurrentReceivable">Rp. 0</strong></div>
+                        <span class="dashboard-stat-detail-hint">Lihat Detail <b aria-hidden="true">›</b></span>
+                    </article>
+                </div>
+
+
+                <section class="dashboard-activity-section" aria-labelledby="dashboardActivityTitle">
+                    <div class="dashboard-section-heading">
+                        <div><span class="eyebrow">AKTIVITAS TERBARU</span><h2 id="dashboardActivityTitle">Yang perlu kamu pantau</h2><p>Maksimal 10 data terbaru dari setiap aktivitas.</p></div>
+                    </div>
+
+                    <div class="dashboard-feed-grid">
+                        <article class="panel dashboard-feed-card schedule-feed-card">
+                            <header class="dashboard-feed-header">
+                                <div class="dashboard-feed-heading"><span class="dashboard-feed-icon">◷</span><div><h3>10 Jadwal Terdekat</h3><p>Agenda yang belum selesai mulai hari ini.</p></div></div>
+                                <div class="dashboard-feed-actions"><span id="upcomingSchedulesCount">0 data</span><button type="button" onclick="showPage('schedules')">Lihat Semua <b>›</b></button></div>
+                            </header>
+                            <div id="upcomingSchedules" class="dashboard-feed-list"></div>
+                        </article>
+
+                        <article class="panel dashboard-feed-card customer-payment-feed-card">
+                            <header class="dashboard-feed-header">
+                                <div class="dashboard-feed-heading"><span class="dashboard-feed-icon">Rp</span><div><h3>10 Pembayaran Customer Terbaru</h3><p>Pembayaran klien yang baru diterima.</p></div></div>
+                                <div class="dashboard-feed-actions"><span id="recentPaymentsCount">0 data</span><button type="button" onclick="openDashboardPaymentLedger('client')">Lihat Semua <b>›</b></button></div>
+                            </header>
+                            <div id="recentPayments" class="dashboard-feed-list"></div>
+                        </article>
+
+                        <article class="panel dashboard-feed-card expense-feed-card">
+                            <header class="dashboard-feed-header">
+                                <div class="dashboard-feed-heading"><span class="dashboard-feed-icon">−</span><div><h3>10 Pengeluaran Terbaru</h3><p>Biaya umum dan biaya proyek terbaru.</p></div></div>
+                                <div class="dashboard-feed-actions"><span id="recentExpensesCount">0 data</span><button type="button" onclick="showPage('expenses')">Lihat Semua <b>›</b></button></div>
+                            </header>
+                            <div id="recentExpenses" class="dashboard-feed-list"></div>
+                        </article>
+
+                        <article class="panel dashboard-feed-card vendor-payment-feed-card">
+                            <header class="dashboard-feed-header">
+                                <div class="dashboard-feed-heading"><span class="dashboard-feed-icon">V</span><div><h3>10 Pembayaran Vendor Terbaru</h3><p>Transaksi pembayaran kepada vendor.</p></div></div>
+                                <div class="dashboard-feed-actions"><span id="recentVendorPaymentsCount">0 data</span><button type="button" onclick="openDashboardPaymentLedger('vendor')">Lihat Semua <b>›</b></button></div>
+                            </header>
+                            <div id="recentVendorPayments" class="dashboard-feed-list"></div>
+                        </article>
+                    </div>
+                </section>
+
+                <section class="panel finance-report-panel" aria-labelledby="financeReportTitle">
+                    <div class="finance-report-heading">
+                        <div><span class="eyebrow">ARUS KAS</span><h2 id="financeReportTitle">Laporan Keuangan</h2><p id="financePeriodLabel">Seluruh transaksi yang tercatat.</p></div>
+                        <div class="finance-report-actions">
+                            <button class="secondary-button" type="button" onclick="shareFinancePDF(this)">Kirim</button>
+                            <button class="primary-button" type="button" onclick="downloadFinancePDF(this)">Download PDF</button>
+                        </div>
+                    </div>
+                    <div class="dashboard-finance-filters">
+                        <div class="finance-mode-tabs" role="tablist" aria-label="Periode laporan keuangan">
+                            <button class="active" type="button" data-finance-mode="all" onclick="setFinanceFilterMode('all')">Semua Tanggal</button>
+                            <button type="button" data-finance-mode="year" onclick="setFinanceFilterMode('year')">Bulan & Tahun</button>
+                            <button type="button" data-finance-mode="range" onclick="setFinanceFilterMode('range')">Rentang Tanggal</button>
+                        </div>
+                        <div class="finance-period-fields">
+                            <div class="finance-month-year-fields" id="financeYearField" hidden>
+                                <label><span>Tahun</span><input type="number" inputmode="numeric" id="financeYear" min="1900" max="2200" step="1" placeholder="2026" onchange="setFinanceFilterMode('year')"></label>
+                                <label><span>Bulan Dari (Opsional)</span><select id="financeMonthFrom" onchange="updateFinanceMonthRange('from')"><option value="">Awal tahun (Januari)</option><option value="1">Januari</option><option value="2">Februari</option><option value="3">Maret</option><option value="4">April</option><option value="5">Mei</option><option value="6">Juni</option><option value="7">Juli</option><option value="8">Agustus</option><option value="9">September</option><option value="10">Oktober</option><option value="11">November</option><option value="12">Desember</option></select></label>
+                                <label><span>Bulan Sampai (Opsional)</span><select id="financeMonthTo" onchange="updateFinanceMonthRange('to')"><option value="">Akhir tahun (Desember)</option><option value="1">Januari</option><option value="2">Februari</option><option value="3">Maret</option><option value="4">April</option><option value="5">Mei</option><option value="6">Juni</option><option value="7">Juli</option><option value="8">Agustus</option><option value="9">September</option><option value="10">Oktober</option><option value="11">November</option><option value="12">Desember</option></select></label>
+                            </div>
+                            <div class="finance-range-fields" id="financeRangeFields" hidden>
+                                <label><span>Dari Tanggal</span><input type="date" id="financeStart" onchange="setFinanceFilterMode('range')"></label>
+                                <label><span>Sampai Tanggal</span><input type="date" id="financeEnd" onchange="setFinanceFilterMode('range')"></label>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="finance-summary dashboard-finance-summary">
+                        <button class="finance-kpi-card income" type="button" onclick="openFinanceDetail('income')">
+                            <span class="finance-kpi-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M12 3v12M7.5 10.5 12 15l4.5-4.5"/><path d="M5 20h14"/></svg></span>
+                            <span class="finance-kpi-copy"><small>Total Pemasukan</small><strong id="financeIncome">Rp. 0</strong></span>
+                            <span class="finance-kpi-action">Lihat rincian <b>›</b></span>
+                        </button>
+                        <button class="finance-kpi-card outgoing" type="button" onclick="openFinanceDetail('expense')">
+                            <span class="finance-kpi-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M12 21V9M7.5 13.5 12 9l4.5 4.5"/><path d="M5 4h14"/></svg></span>
+                            <span class="finance-kpi-copy"><small>Total Pengeluaran</small><strong id="financeExpense">Rp. 0</strong></span>
+                            <span class="finance-kpi-action">Lihat rincian <b>›</b></span>
+                        </button>
+                        <button class="finance-kpi-card net" type="button" onclick="openFinanceDetail('net')">
+                            <span class="finance-kpi-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M4 18V9M10 18V5M16 18v-7M3 20h18"/><path d="m4 8 5-4 6 5 5-4"/></svg></span>
+                            <span class="finance-kpi-copy"><small>Total Bersih</small><strong id="financeNet">Rp. 0</strong></span>
+                            <span class="finance-kpi-action">Lihat rincian <b>›</b></span>
+                        </button>
+                    </div>
+                    <div class="finance-chart-heading"><div><strong>Pergerakan Arus Kas</strong><span id="financeChartCaption">Perbandingan pemasukan dan pengeluaran.</span></div><div class="finance-chart-legend"><span><i class="income"></i>Pemasukan</span><span><i class="expense"></i>Pengeluaran</span><span><i class="net"></i>Bersih</span></div></div>
+                    <div class="finance-chart-scroll"><div id="financeChart" class="finance-chart"></div></div>
+                </section>
+
+            </div>
+
+
+            <!-- =====================
+                 KLIEN
+            ====================== -->
+
+<div id="clients" class="page">
+
+    <div class="page-header">
+
+        <div>
+            <h2>Data Klien</h2>
+
+            <p>
+                Simpan dan temukan kontak klien dengan cepat.
+            </p>
+        </div>
+
+        <button
+            class="primary-button"
+            onclick="openClientModal()">
+            + Tambah Klien
+        </button>
+
+    </div>
+
+
+    <!-- CLIENT SEARCH -->
+
+    <div class="panel client-toolbar client-search-toolbar">
+
+        <div class="client-search-main">
+            <span class="client-search-icon" aria-hidden="true">⌕</span>
+            <div class="client-search-copy">
+                <label for="clientSearch">Cari klien</label>
+                <div class="client-search-field">
+                    <input
+                        type="search"
+                        id="clientSearch"
+                        placeholder="Ketik nama, nomor HP, email, atau alamat…"
+                        autocomplete="off"
+                        oninput="handleClientSearch()">
+                    <button id="clearClientSearch" type="button" aria-label="Hapus pencarian" onclick="clearClientSearch()" hidden>×</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="client-result-count" aria-live="polite">
+            <strong id="clientResultCount">0</strong>
+            <span>klien ditemukan</span>
+        </div>
+
+        <div class="responsive-sort-controls client-responsive-sort" aria-label="Urutan data klien">
+            <span>Urutkan</span>
+            <button type="button" data-date-sort-group="client" data-date-sort-field="created" data-direction="desc" onclick="toggleClientDateSort()">
+                Tanggal Dibuat
+                <span class="table-date-sort-arrows" aria-hidden="true"><b class="sort-asc">&#8593;</b><b class="sort-desc">&#8595;</b></span>
+            </button>
+        </div>
+
+    </div>
+
+
+    <!-- DATA CLIENT -->
+
+    <div class="panel client-table-panel">
+
+        <div class="table-wrapper">
+
+            <table class="data-table">
+
+                <thead>
+
+                    <tr>
+                        <th>Nama Klien</th>
+                        <th>No. HP</th>
+                        <th>Email</th>
+                        <th>Alamat Klien</th>
+                        <th id="clientCreatedDateHeader" aria-sort="descending">
+                            <button class="table-date-sort" type="button" data-date-sort-group="client" data-date-sort-field="created" data-direction="desc" onclick="toggleClientDateSort()">
+                                <span>Tanggal Dibuat</span>
+                                <span class="table-date-sort-arrows" aria-hidden="true"><b class="sort-asc">&#8593;</b><b class="sort-desc">&#8595;</b></span>
+                            </button>
+                        </th>
+                        <th>Aksi</th>
+                    </tr>
+
+                </thead>
+
+                <tbody id="clientsTableBody"></tbody>
+
+            </table>
+
+        </div>
+
+
+        <div
+            id="clientsEmpty"
+            class="empty-state">
+
+            <div class="empty-icon">
+                ♙
+            </div>
+
+            <strong>
+                Belum ada data klien
+            </strong>
+
+            <span>
+                Tambahkan klien pertama kamu.
+            </span>
+
+        </div>
+
+        <div class="client-pagination" id="clientPagination" hidden>
+            <div class="client-page-size">
+                <span>Tampilkan</span>
+                <div class="client-page-size-dropdown" id="clientPageSizeDropdown">
+                    <button
+                        class="client-page-size-trigger"
+                        id="clientPageSizeTrigger"
+                        type="button"
+                        aria-haspopup="listbox"
+                        aria-expanded="false"
+                        onclick="toggleClientRowsMenu(event)">
+                        <span id="clientRowsPerPageValue">10</span>
+                        <i aria-hidden="true"></i>
+                    </button>
+                    <div class="client-page-size-options" id="clientPageSizeOptions" role="listbox" aria-label="Jumlah klien per halaman">
+                        <button type="button" role="option" data-value="5" aria-selected="false" onclick="chooseClientRowsPerPage(5)">5</button>
+                        <button class="active" type="button" role="option" data-value="10" aria-selected="true" onclick="chooseClientRowsPerPage(10)">10</button>
+                    </div>
+                </div>
+                <span>baris</span>
+            </div>
+
+            <span class="client-page-summary" id="clientPageSummary">0–0 dari 0 klien</span>
+
+            <nav class="client-page-nav" aria-label="Pagination data klien">
+                <button id="clientPrevPage" type="button" onclick="changeClientPage(-1)" aria-label="Halaman sebelumnya">‹</button>
+                <div id="clientPageButtons" class="client-page-buttons"></div>
+                <button id="clientNextPage" type="button" onclick="changeClientPage(1)" aria-label="Halaman berikutnya">›</button>
+            </nav>
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- =====================
+     CLIENT MODAL
+====================== -->
+
+<div
+    id="clientModal"
+    class="modal-overlay">
+
+    <div class="modal">
+
+        <div class="modal-header">
+
+            <div>
+                <h3 id="clientModalTitle">
+                    Tambah Klien
+                </h3>
+
+                <span>
+                    Simpan kontak utama klien dengan ringkas.
+                </span>
+            </div>
+
+            <button
+                class="modal-close"
+                onclick="closeClientModal()">
+                ×
+            </button>
+
+        </div>
+
+
+        <form
+            id="clientForm"
+            onsubmit="saveClient(event)">
+
+            <input
+                type="hidden"
+                id="clientId">
+
+
+            <div class="form-grid">
+
+
+                <!-- NAMA -->
+
+                <div class="form-group full">
+
+                    <label>
+                        Nama Klien *
+                    </label>
+
+                    <input
+                        type="text"
+                        id="clientName"
+                        placeholder="Contoh: Rafi & Aisyah"
+                        autocomplete="name"
+                        required>
+
+                </div>
+
+
+                <!-- HP -->
+
+                <div class="form-group">
+
+                    <label>
+                        No. HP *
+                    </label>
+
+                    <input
+                        type="tel"
+                        id="clientPhone"
+                        placeholder="Contoh: 0812 3456 7890"
+                        autocomplete="tel"
+                        inputmode="tel"
+                        required>
+
+                </div>
+
+
+                <!-- EMAIL -->
+
+                <div class="form-group">
+
+                    <label>
+                        Email
+                    </label>
+
+                    <input
+                        type="email"
+                        id="clientEmail"
+                        placeholder="nama@email.com"
+                        autocomplete="email">
+
+                </div>
+
+                <!-- ALAMAT -->
+
+                <div class="form-group full">
+
+                    <label>
+                        Alamat Klien
+                    </label>
+
+                    <textarea
+                        id="clientAddress"
+                        rows="3"
+                        placeholder="Masukkan alamat lengkap klien"
+                        autocomplete="street-address"></textarea>
+
+                </div>
+
+            </div>
+
+
+            <div class="modal-footer">
+
+                <button
+                    type="button"
+                    class="secondary-button"
+                    onclick="closeClientModal()">
+                    Batal
+                </button>
+
+                <button
+                    type="submit"
+                    class="primary-button">
+                    Simpan Klien
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+
+            <!-- =====================
+                 PROYEK
+            ====================== -->
+
+<div id="projects" class="page">
+
+    <div class="page-header">
+
+        <div>
+            <h2>Proyek</h2>
+
+            <p>
+                Kelola paket, harga, pembayaran,
+                dan pekerjaan setiap proyek.
+            </p>
+        </div>
+
+        <button
+            class="primary-button"
+            onclick="openProjectModal()">
+
+            + Tambah Proyek
+
+        </button>
+
+    </div>
+
+
+    <!-- SEARCH & STATUS FILTER -->
+
+    <div class="panel client-toolbar data-filter-toolbar">
+
+        <div class="filter-tabs" id="projectStatusTabs">
+            <button class="filter-tab active" type="button" onclick="setProjectStatusFilter('aktif')">Aktif</button>
+            <button class="filter-tab" type="button" onclick="setProjectStatusFilter('belum')">Belum Berjalan</button>
+            <button class="filter-tab" type="button" onclick="setProjectStatusFilter('all')">Semua</button>
+            <button class="filter-tab" type="button" onclick="setProjectStatusFilter('selesai')">Selesai</button>
+            <button class="filter-tab" type="button" onclick="setProjectStatusFilter('cancel')">Cancel</button>
+        </div>
+
+        <div class="search-box">
+
+            <span>⌕</span>
+
+            <input
+                type="text"
+                id="projectSearch"
+                placeholder="Cari proyek, klien, atau paket..."
+                oninput="handleProjectSearch()">
+
+        </div>
+
+        <div class="project-date-filter" aria-label="Filter rentang tanggal proyek">
+            <label class="project-date-source-filter">
+                <span>Filter Berdasarkan</span>
+                <select id="projectDateFilterField" onchange="handleProjectSearch()">
+                    <option value="event">Tanggal Acara</option>
+                    <option value="created">Tanggal Dibuat</option>
+                </select>
+            </label>
+            <div class="date-range-filter">
+                <label class="date-filter-field">
+                    <span>Dari Tanggal</span>
+                    <input type="date" id="projectDateFrom" onchange="handleProjectSearch()">
+                </label>
+                <label class="date-filter-field">
+                    <span>Sampai Tanggal</span>
+                    <input type="date" id="projectDateTo" onchange="handleProjectSearch()">
+                </label>
+            </div>
+            <button class="filter-reset-button project-reset-filter" type="button" onclick="resetProjectFilters()">Reset Filter</button>
+        </div>
+
+        <div class="project-mobile-sort" aria-label="Urutan data proyek">
+            <span>Urutkan</span>
+            <div>
+                <button type="button" data-project-sort="created" onclick="toggleProjectSort('created')">
+                    Tanggal Dibuat
+                    <span class="project-date-sort-arrows" aria-hidden="true"><b class="sort-asc">&#8593;</b><b class="sort-desc">&#8595;</b></span>
+                </button>
+                <button type="button" data-project-sort="event" onclick="toggleProjectSort('event')">
+                    Tanggal Acara
+                    <span class="project-date-sort-arrows" aria-hidden="true"><b class="sort-asc">&#8593;</b><b class="sort-desc">&#8595;</b></span>
+                </button>
+            </div>
+        </div>
+
+    </div>
+
+
+    <!-- TABLE -->
+
+    <div class="panel project-table-panel">
+
+        <div class="table-wrapper">
+
+            <table class="data-table">
+
+                <thead>
+
+                    <tr>
+
+                        <th>Proyek</th>
+
+                        <th>Klien</th>
+
+                        <th id="projectEventDateHeader" aria-sort="none">
+                            <button class="project-date-sort" type="button" data-project-sort="event" onclick="toggleProjectSort('event')" aria-label="Urutkan berdasarkan tanggal acara">
+                                <span>Tanggal Acara</span>
+                                <span class="project-date-sort-arrows" aria-hidden="true"><b class="sort-asc">&#8593;</b><b class="sort-desc">&#8595;</b></span>
+                            </button>
+                        </th>
+
+                        <th id="projectCreatedDateHeader" aria-sort="descending">
+                            <button class="project-date-sort" type="button" data-project-sort="created" data-direction="desc" onclick="toggleProjectSort('created')" aria-label="Tanggal dibuat terbaru dahulu. Klik untuk terlama dahulu.">
+                                <span>Tanggal Dibuat</span>
+                                <span class="project-date-sort-arrows" aria-hidden="true"><b class="sort-asc">&#8593;</b><b class="sort-desc">&#8595;</b></span>
+                            </button>
+                        </th>
+
+                        <th>Paket</th>
+
+                        <th>Total</th>
+
+                        <th>Terbayar</th>
+
+                        <th>Sisa</th>
+
+                        <th>Status Bayar</th>
+
+                        <th>Status Acara</th>
+
+                        <th>Aksi</th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody id="projectsTableBody"></tbody>
+
+            </table>
+
+        </div>
+
+
+        <div
+            id="projectsEmpty"
+            class="empty-state">
+
+            <div class="empty-icon">
+                ▣
+            </div>
+
+            <strong>
+                Belum ada proyek
+            </strong>
+
+            <span>
+                Tambahkan proyek pertama kamu.
+            </span>
+
+        </div>
+
+        <div class="client-pagination project-pagination" id="projectPagination" hidden>
+            <div class="client-page-size">
+                <span>Tampilkan</span>
+                <div class="client-page-size-dropdown" id="projectPageSizeDropdown">
+                    <button
+                        class="client-page-size-trigger"
+                        id="projectPageSizeTrigger"
+                        type="button"
+                        aria-haspopup="listbox"
+                        aria-expanded="false"
+                        onclick="toggleProjectRowsMenu(event)">
+                        <span id="projectRowsPerPageValue">10</span>
+                        <i aria-hidden="true"></i>
+                    </button>
+                    <div class="client-page-size-options" id="projectPageSizeOptions" role="listbox" aria-label="Jumlah proyek per halaman">
+                        <button type="button" role="option" data-value="5" aria-selected="false" onclick="chooseProjectRowsPerPage(5)">5</button>
+                        <button class="active" type="button" role="option" data-value="10" aria-selected="true" onclick="chooseProjectRowsPerPage(10)">10</button>
+                    </div>
+                </div>
+                <span>baris</span>
+            </div>
+
+            <span class="client-page-summary" id="projectPageSummary">0–0 dari 0 proyek</span>
+
+            <nav class="client-page-nav" aria-label="Pagination data proyek">
+                <button id="projectPrevPage" type="button" onclick="changeProjectPage(-1)" aria-label="Halaman sebelumnya">&lsaquo;</button>
+                <div id="projectPageButtons" class="client-page-buttons"></div>
+                <button id="projectNextPage" type="button" onclick="changeProjectPage(1)" aria-label="Halaman berikutnya">&rsaquo;</button>
+            </nav>
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- =====================
+     PROJECT MODAL
+====================== -->
+
+<div
+    id="projectModal"
+    class="modal-overlay">
+
+    <div class="modal">
+
+        <div class="modal-header">
+
+            <div>
+
+                <h3 id="projectModalTitle">
+                    Tambah Proyek
+                </h3>
+
+                <span>
+                    Masukkan informasi proyek, layanan yang dipilih, dan rincian harganya.
+                </span>
+
+            </div>
+
+            <button
+                class="modal-close"
+                onclick="closeProjectModal()">
+
+                ×
+
+            </button>
+
+        </div>
+
+
+        <form
+            id="projectForm"
+            onsubmit="saveProject(event)">
+
+            <input
+                type="hidden"
+                id="projectId">
+
+
+            <div class="form-grid">
+
+
+                <!-- KLIEN -->
+
+                <div class="form-group full">
+
+                    <label>
+                        Klien *
+                    </label>
+
+                    <select
+                        id="projectClient"
+                        data-searchable="true"
+                        data-search-placeholder="Cari nama klien..."
+                        onchange="onProjectClientChange()"
+                        required>
+
+                        <option value="">
+                            Pilih Klien
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <!-- NAMA PROYEK -->
+
+                <div class="form-group" id="projectNameGroup">
+
+                    <label>
+                        Nama Proyek *
+                    </label>
+
+                    <input
+                        type="text"
+                        id="projectName"
+                        placeholder="Contoh: Wedding Rafi & Aisyah"
+                        required
+                        oninput="clearProjectNameError()">
+
+                    <small class="field-validation" id="projectNameError" hidden></small>
+
+                </div>
+
+
+                <!-- NAMA ACARA -->
+
+                <div class="form-group">
+
+                    <label>
+                        Jenis Acara
+                    </label>
+
+                    <div class="editable-unit-select project-event-combobox" id="projectEventCombobox">
+                        <input type="text" id="projectEvent" placeholder="Pilih atau ketik jenis acara" autocomplete="off"
+                            role="combobox" aria-autocomplete="list" aria-controls="projectEventMenu" aria-expanded="false"
+                            onfocus="openProjectEventMenu()" oninput="filterProjectEventOptions()" onkeydown="handleProjectEventKeydown(event)">
+                        <button class="editable-unit-toggle" type="button" aria-label="Buka pilihan jenis acara" onclick="toggleProjectEventMenu(event)"><i aria-hidden="true"></i></button>
+                        <div class="editable-unit-menu" id="projectEventMenu" role="listbox"></div>
+                    </div>
+
+                </div>
+
+
+                <!-- TANGGAL ACARA -->
+
+                <div class="form-group">
+
+                    <label>
+                        Tanggal Acara
+                    </label>
+
+                    <input
+                        type="date"
+                        id="projectEventDate">
+
+                </div>
+
+
+                <!-- STATUS ACARA -->
+
+                <div class="form-group">
+
+                    <label>
+                        Status Acara
+                    </label>
+
+                    <select id="projectEventStatus" onchange="updateProjectCancellationFields()">
+                        <option value="belum">Belum Berjalan</option>
+                        <option value="aktif">Aktif / Berjalan</option>
+                        <option value="selesai">Selesai Acara</option>
+                        <option value="cancel">Cancel</option>
+                    </select>
+
+                </div>
+
+
+                <!-- LOKASI ACARA -->
+
+                <div class="form-group full">
+
+                    <label>
+                        Lokasi Acara
+                    </label>
+
+                    <div class="project-location-picker-field">
+                        <input
+                            type="text"
+                            id="projectLocation"
+                            placeholder="Contoh: Jl. Raya Bogor No. 17, Depok"
+                            oninput="handleProjectLocationManualInput()">
+                        <button class="secondary-button project-map-picker-button" type="button" onclick="openProjectMapPicker()">
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.1 7-12a7 7 0 1 0-14 0c0 5.9 7 12 7 12Z"/><circle cx="12" cy="9" r="2.5"/></svg>
+                            Pilih dari Peta
+                        </button>
+                    </div>
+                    <input type="hidden" id="projectLocationLatitude">
+                    <input type="hidden" id="projectLocationLongitude">
+                    <input type="hidden" id="projectLocationPlaceId">
+                    <input type="hidden" id="projectLocationMapsUrl">
+
+                    <div class="project-location-result" id="projectLocationResult" hidden>
+                        <span><i aria-hidden="true"></i><b>Titik peta tersimpan</b></span>
+                        <a id="projectLocationMapsLink" href="#" target="_blank" rel="noopener noreferrer">Buka titik lokasi</a>
+                        <button type="button" onclick="clearProjectMapLocation()">Hapus titik</button>
+                    </div>
+
+                    <small>
+                        Isi alamat atau detail lokasi acara. Venue paket tetap ditampilkan terpisah.
+                    </small>
+
+                </div>
+
+
+                <!-- KATEGORI CANCEL -->
+
+                <section class="project-cancellation-section full" id="projectCancellationSection" hidden>
+                    <div class="project-cancellation-heading">
+                        <span>PEMBATALAN ACARA</span>
+                        <strong>Bagaimana pembayaran klien dikembalikan?</strong>
+                    </div>
+
+                    <div class="project-cancellation-grid">
+                        <label class="project-row-field">
+                            <span>Kategori Cancel *</span>
+                            <select id="projectCancellationMode" onchange="updateProjectCancellationFields()">
+                                <option value="">Pilih kategori cancel</option>
+                                <option value="full">Dikembalikan penuh</option>
+                                <option value="custom">Dikembalikan sebagian / custom</option>
+                                <option value="none">Tidak dikembalikan</option>
+                            </select>
+                        </label>
+
+                        <div class="project-refund-full" id="projectRefundFullGroup" hidden>
+                            <span>Nominal yang Dikembalikan</span>
+                            <strong id="projectRefundFullAmount">Rp. 0</strong>
+                            <small>Sesuai seluruh pembayaran yang sudah masuk.</small>
+                        </div>
+
+                        <label class="project-row-field" id="projectRefundCustomAmountGroup" hidden>
+                            <span>Nominal Pengembalian *</span>
+                            <div class="currency-input"><span>Rp</span><input type="text" inputmode="numeric" id="projectRefundCustomAmount" placeholder="0"></div>
+                        </label>
+
+                        <label class="project-row-field" id="projectRefundDateGroup" hidden>
+                            <span>Tanggal Pengembalian *</span>
+                            <input type="date" id="projectRefundDate">
+                        </label>
+                    </div>
+                </section>
+
+
+                <!-- MULTI PAKET -->
+
+                <div class="form-group full">
+                    <div class="section-label-row">
+                        <label>Paket yang Dipilih (Opsional)</label>
+                        <button type="button" class="secondary-button btn-small" onclick="addProjectPackageRow()">+ Tambah Paket</button>
+                    </div>
+                    <div id="projectPackagesContainer" class="additional-container"></div>
+                    <small class="field-hint">Venue atau kategori paket akan muncul sesuai pengaturan paket. Harga dan jumlah porsi tetap dapat disesuaikan.</small>
+                </div>
+
+
+                <!-- DEKORASI -->
+
+                <div class="form-group full">
+                    <div class="section-label-row">
+                        <label>Dekorasi (Opsional)</label>
+                        <button type="button" class="secondary-button btn-small" onclick="addProjectDecorationRow()">+ Tambah Dekorasi</button>
+                    </div>
+                    <div id="projectDecorationsContainer" class="additional-container"></div>
+                    <small class="field-hint">Pilihan diambil dari master dekorasi. Harga dapat disesuaikan untuk proyek ini.</small>
+                </div>
+
+
+                <!-- ADDITIONAL ITEMS -->
+
+                <div class="form-group full">
+
+                    <div class="section-label-row">
+                        <label>Additional / Penambahan Item (Opsional)</label>
+                        <div class="section-label-actions">
+                            <button type="button" class="secondary-button btn-small" onclick="addProjectAdditionalRow()">+ Dari Katalog</button>
+                            <button type="button" class="secondary-button btn-small" onclick="addProjectCustomAdditionalRow()">+ Di Luar Katalog</button>
+                        </div>
+                    </div>
+
+                    <div id="projectAdditionalContainer" class="additional-container"></div>
+
+                    <small class="field-hint">Gunakan katalog untuk mengambil harga dari Setting, atau tulis additional manual khusus proyek ini.</small>
+
+                </div>
+
+
+                <!-- DISKON KESELURUHAN -->
+
+                <div class="form-group full project-discount-group">
+
+                    <label>
+                        Total Diskon / Potongan Keseluruhan
+                    </label>
+
+                    <div class="currency-input">
+                        <span>Rp</span>
+                        <input
+                            type="text"
+                            inputmode="numeric"
+                            id="projectDiscount"
+                            placeholder="0"
+                            oninput="calculateProjectModalTotal()">
+                    </div>
+
+                    <small class="field-hint">Diskon ini mengurangi total seluruh paket, dekorasi, dan additional.</small>
+
+                </div>
+
+
+                <!-- RINGKASAN TOTAL -->
+
+                <div class="form-group full">
+
+                    <div class="price-summary-box">
+                        <div class="summary-line"><span>Harga Paket:</span><strong id="projectSummaryPackage">Rp. 0</strong></div>
+                        <div class="summary-line"><span>Total Dekorasi:</span><strong id="projectSummaryDecoration">+ Rp. 0</strong></div>
+                        <div class="summary-line"><span>Total Additional:</span><strong id="projectSummaryAdditional">+ Rp. 0</strong></div>
+                        <div class="summary-line"><span>Diskon:</span><strong id="projectSummaryDiscount">- Rp. 0</strong></div>
+                            <div class="summary-line total-line"><span>Total Biaya Proyek:</span><strong id="projectSummaryTotal">Rp. 0</strong></div>
+                            <div class="summary-line"><span>Telah Dibayar:</span><strong class="text-success" id="projectSummaryPaid">Rp. 0</strong></div>
+                            <div class="summary-line remaining-line"><span>Sisa Bayar:</span><strong class="text-danger" id="projectSummaryRemaining">Rp. 0</strong></div>
+                    </div>
+
+                    <input type="hidden" id="projectTotal">
+                    <input type="hidden" id="projectPackage">
+                    <input type="hidden" id="projectPackagePrice">
+
+                </div>
+
+
+                <!-- INCLUDE OTOMATIS -->
+
+                <div class="form-group full">
+
+                    <label>
+                        Include / Isi Paket
+                    </label>
+
+                    <textarea
+                        id="projectPackageIncludes"
+                        rows="5"
+                        readonly
+                        placeholder="Fasilitas dari paket yang dipilih akan muncul otomatis di sini."></textarea>
+
+                </div>
+
+                <div class="form-group full">
+
+                    <label>
+                        Include Dekorasi
+                    </label>
+
+                    <textarea
+                        id="projectDecorationIncludes"
+                        rows="4"
+                        readonly
+                        placeholder="Dekorasi yang dipilih beserta itemnya akan muncul otomatis di sini."></textarea>
+
+                </div>
+
+                <div class="form-group full">
+
+                    <label>
+                        Include Additional
+                    </label>
+
+                    <textarea
+                        id="projectAdditionalIncludes"
+                        rows="4"
+                        readonly
+                        placeholder="Additional yang ditambahkan akan muncul otomatis di sini."></textarea>
+
+                </div>
+
+
+                <!-- CATATAN -->
+
+                <div class="form-group full">
+
+                    <label>
+                        Catatan Proyek
+                    </label>
+
+                    <input
+                        type="text"
+                        id="projectNotes"
+                        placeholder="Catatan tambahan proyek">
+
+                </div>
+
+            </div>
+
+
+            <div class="modal-footer">
+
+                <button
+                    type="button"
+                    class="secondary-button"
+                    onclick="closeProjectModal()">
+
+                    Batal
+
+                </button>
+
+                <button
+                    type="submit"
+                    class="primary-button">
+
+                    Simpan Proyek
+
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+<!-- =======================
+     GOOGLE MAPS LOCATION PICKER
+======================= -->
+<div id="projectMapPickerModal" class="modal-overlay project-map-picker-overlay" aria-hidden="true" onclick="if (event.target === this) closeProjectMapPicker()">
+    <div class="modal project-map-picker-modal" role="dialog" aria-modal="true" aria-labelledby="projectMapPickerTitle">
+        <div class="modal-header">
+            <div>
+                <h3 id="projectMapPickerTitle">Pilih Lokasi Acara</h3>
+                <span>Cari tempat atau tentukan titik langsung dari peta OpenStreetMap.</span>
+            </div>
+            <button class="modal-close" type="button" aria-label="Tutup pemilih lokasi" onclick="closeProjectMapPicker()">&times;</button>
+        </div>
+        <div class="project-map-picker-body">
+            <div class="project-map-search-wrap">
+                <label>Cari Lokasi</label>
+                <form class="project-map-search-form" onsubmit="searchProjectMapLocation(event)">
+                    <span aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"></circle><path d="m16 16 4 4"></path></svg></span>
+                    <input id="projectMapSearchInput" type="search" autocomplete="off" placeholder="Nama gedung, venue, jalan, atau daerah...">
+                    <button id="projectMapSearchButton" type="submit">Cari</button>
+                </form>
+                <div id="projectMapSearchResults" class="project-map-search-results" hidden></div>
+                <small>Tekan Cari setelah menulis lokasi. Hasil berasal dari data OpenStreetMap.</small>
+            </div>
+            <div class="project-map-canvas-wrap">
+                <div id="projectMapCanvas" class="project-map-canvas" aria-label="Peta pemilih lokasi"></div>
+                <div id="projectMapLoading" class="project-map-loading"><span></span><b>Memuat peta...</b></div>
+            </div>
+            <div class="project-map-selected" id="projectMapSelected" hidden>
+                <span class="project-map-selected-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 21s7-6.1 7-12a7 7 0 1 0-14 0c0 5.9 7 12 7 12Z"/><circle cx="12" cy="9" r="2.5"/></svg></span>
+                <div><small>Lokasi yang dipilih</small><strong id="projectMapSelectedName">-</strong><span id="projectMapSelectedCoordinates">-</span></div>
+            </div>
+        </div>
+        <div class="modal-footer project-map-picker-footer">
+            <button class="secondary-button" type="button" onclick="closeProjectMapPicker()">Batal</button>
+            <button class="primary-button" id="projectMapUseButton" type="button" onclick="applyProjectMapLocation()" disabled>Gunakan Lokasi</button>
+        </div>
+    </div>
+</div>
+
+<div id="projectVendorListModal" class="modal-overlay">
+    <div class="modal modal-wide project-vendor-list-modal">
+        <div class="modal-header">
+            <div>
+                <h3 id="projectVendorListTitle">Vendor Proyek</h3>
+                <span id="projectVendorListSubtitle">Daftar vendor yang digunakan pada proyek ini.</span>
+            </div>
+            <div class="project-vendor-header-actions">
+                <button class="primary-button btn-small" type="button" onclick="openVendorModalForCurrentProject()">+ Tambah Vendor</button>
+                <button class="modal-close" type="button" onclick="closeProjectVendorList()">×</button>
+            </div>
+        </div>
+        <div class="project-vendor-list-body" id="projectVendorListBody"></div>
+        <div class="empty-state project-vendor-list-empty" id="projectVendorListEmpty">
+            <strong>Belum ada vendor</strong>
+            <span>Vendor yang terhubung dengan proyek ini akan muncul di sini.</span>
+        </div>
+    </div>
+</div>
+<!-- =====================
+     PEMBAYARAN
+====================== -->
+
+<div id="payments" class="page">
+
+    <div class="page-header">
+
+        <div>
+            <h2 id="paymentPageTitle">Pembayaran Klien</h2>
+
+            <p id="paymentPageSubtitle">
+                Catat DP, cicilan, dan pelunasan dari setiap klien.
+            </p>
+        </div>
+
+        <button
+            class="primary-button"
+            id="paymentPageAction"
+            onclick="openPaymentModal()">
+
+            + Tambah Pembayaran
+
+        </button>
+
+    </div>
+
+    <div class="payment-ledger-tabs" role="tablist" aria-label="Jenis pembayaran">
+        <button class="active" id="paymentClientTab" type="button" role="tab" aria-selected="true" onclick="switchPaymentLedger('client')">Klien</button>
+        <button id="paymentVendorTab" type="button" role="tab" aria-selected="false" onclick="switchPaymentLedger('vendor')">Vendor</button>
+    </div>
+
+
+    <!-- SUMMARY -->
+
+    <div class="payment-subsection" id="paymentClientSection">
+
+    <div class="stats-grid payment-stats">
+
+        <div class="stat-card">
+
+            <div class="stat-icon">
+                Rp
+            </div>
+
+            <div>
+
+                <span>Total Pembayaran</span>
+
+                <strong id="paymentTotal">
+                    Rp. 0
+                </strong>
+
+            </div>
+
+        </div>
+
+
+        <div class="stat-card">
+
+            <div class="stat-icon">
+                D
+            </div>
+
+            <div>
+
+                <span>Total DP</span>
+
+                <strong id="paymentDP">
+                    Rp. 0
+                </strong>
+
+            </div>
+
+        </div>
+
+
+        <div class="stat-card">
+
+            <div class="stat-icon">
+                C
+            </div>
+
+            <div>
+
+                <span>Total Cicilan</span>
+
+                <strong id="paymentInstallment">
+                    Rp. 0
+                </strong>
+
+            </div>
+
+        </div>
+
+
+        <div class="stat-card">
+
+            <div class="stat-icon">
+                L
+            </div>
+
+            <div>
+
+                <span>Total Pelunasan</span>
+
+                <strong id="paymentSettlement">
+                    Rp. 0
+                </strong>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- SEARCH & FILTER JENIS -->
+
+    <div class="panel client-toolbar data-filter-toolbar">
+
+        <div class="filter-tabs" id="paymentTypeTabs">
+            <button class="filter-tab active" type="button" data-payment-type="all" onclick="setPaymentTypeFilter('all')">Semua</button>
+            <button class="filter-tab" type="button" data-payment-type="DP" onclick="setPaymentTypeFilter('DP')">DP</button>
+            <button class="filter-tab" type="button" data-payment-type="Cicilan" onclick="setPaymentTypeFilter('Cicilan')">Cicilan</button>
+            <button class="filter-tab" type="button" data-payment-type="Pelunasan" onclick="setPaymentTypeFilter('Pelunasan')">Pelunasan</button>
+        </div>
+
+        <div class="search-box">
+
+            <span>⌕</span>
+
+            <input
+                type="text"
+                id="paymentSearch"
+                placeholder="Cari nama proyek atau klien..."
+                oninput="handlePaymentSearch()">
+
+        </div>
+
+        <label class="date-source-filter">
+            <span>Filter Berdasarkan</span>
+            <select id="paymentDateFilterField" onchange="handlePaymentSearch()">
+                <option value="payment">Tanggal Bayar</option>
+                <option value="created">Tanggal Dibuat</option>
+            </select>
+        </label>
+
+        <div class="date-range-filter" aria-label="Filter tanggal pembayaran">
+            <label class="date-filter-field">
+                <span>Dari Tanggal</span>
+                <input type="date" id="paymentDateFrom" onchange="handlePaymentSearch()">
+            </label>
+            <label class="date-filter-field">
+                <span>Sampai Tanggal</span>
+                <input type="date" id="paymentDateTo" onchange="handlePaymentSearch()">
+            </label>
+            <button class="filter-reset-button" type="button" onclick="resetPaymentFilters()">Reset Filter</button>
+        </div>
+
+        <div class="responsive-sort-controls" aria-label="Urutan data pembayaran klien">
+            <span>Urutkan</span>
+            <div>
+                <button type="button" data-date-sort-group="payment" data-date-sort-field="payment" data-direction="desc" onclick="togglePaymentDateSort('payment')">Tanggal Bayar <span class="table-date-sort-arrows" aria-hidden="true"><b class="sort-asc">&#8593;</b><b class="sort-desc">&#8595;</b></span></button>
+                <button type="button" data-date-sort-group="payment" data-date-sort-field="created" onclick="togglePaymentDateSort('created')">Tanggal Dibuat <span class="table-date-sort-arrows" aria-hidden="true"><b class="sort-asc">&#8593;</b><b class="sort-desc">&#8595;</b></span></button>
+            </div>
+        </div>
+
+    </div>
+
+
+    <!-- TABLE -->
+
+    <div class="panel payment-table-panel">
+
+        <div class="table-wrapper">
+
+            <table class="data-table">
+
+                <thead>
+
+                    <tr>
+
+                        <th id="paymentDateHeader" aria-sort="descending"><button class="table-date-sort" type="button" data-date-sort-group="payment" data-date-sort-field="payment" data-direction="desc" onclick="togglePaymentDateSort('payment')"><span>Tanggal Bayar</span><span class="table-date-sort-arrows" aria-hidden="true"><b class="sort-asc">&#8593;</b><b class="sort-desc">&#8595;</b></span></button></th>
+
+                        <th id="paymentCreatedDateHeader" aria-sort="none"><button class="table-date-sort" type="button" data-date-sort-group="payment" data-date-sort-field="created" onclick="togglePaymentDateSort('created')"><span>Tanggal Dibuat</span><span class="table-date-sort-arrows" aria-hidden="true"><b class="sort-asc">&#8593;</b><b class="sort-desc">&#8595;</b></span></button></th>
+
+                        <th>Proyek</th>
+
+                        <th>Klien</th>
+
+                        <th>Jenis</th>
+
+                        <th>Nominal</th>
+
+                        <th>Metode</th>
+
+                        <th>Bukti</th>
+
+                        <th>Keterangan</th>
+
+                        <th>Aksi</th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody id="paymentsTableBody"></tbody>
+
+            </table>
+
+        </div>
+
+
+        <div
+            id="paymentsEmpty"
+            class="empty-state">
+
+            <div class="empty-icon">
+                Rp
+            </div>
+
+            <strong>
+                Belum ada pembayaran
+            </strong>
+
+            <span>
+                Tambahkan pembayaran pertama.
+            </span>
+
+        </div>
+
+        <div class="client-pagination payment-pagination" id="paymentPagination" hidden>
+            <div class="client-page-size">
+                <span>Tampilkan</span>
+                <div class="client-page-size-dropdown" id="paymentPageSizeDropdown">
+                    <button
+                        class="client-page-size-trigger"
+                        id="paymentPageSizeTrigger"
+                        type="button"
+                        aria-haspopup="listbox"
+                        aria-expanded="false"
+                        onclick="togglePaymentRowsMenu(event)">
+                        <span id="paymentRowsPerPageValue">10</span>
+                        <i aria-hidden="true"></i>
+                    </button>
+                    <div class="client-page-size-options" id="paymentPageSizeOptions" role="listbox" aria-label="Jumlah pembayaran per halaman">
+                        <button type="button" role="option" data-value="5" aria-selected="false" onclick="choosePaymentRowsPerPage(5)">5</button>
+                        <button class="active" type="button" role="option" data-value="10" aria-selected="true" onclick="choosePaymentRowsPerPage(10)">10</button>
+                    </div>
+                </div>
+                <span>baris</span>
+            </div>
+
+            <span class="client-page-summary" id="paymentPageSummary">0–0 dari 0 pembayaran</span>
+
+            <nav class="client-page-nav" aria-label="Pagination rincian pembayaran">
+                <button id="paymentPrevPage" type="button" onclick="changePaymentPage(-1)" aria-label="Halaman sebelumnya">‹</button>
+                <div id="paymentPageButtons" class="client-page-buttons"></div>
+                <button id="paymentNextPage" type="button" onclick="changePaymentPage(1)" aria-label="Halaman berikutnya">›</button>
+            </nav>
+        </div>
+
+    </div>
+    </div>
+
+    <div class="payment-subsection" id="paymentVendorSection" hidden>
+        <div class="stats-grid payment-stats">
+            <div class="stat-card"><div class="stat-icon">Rp</div><div><span>Total Pembayaran Vendor</span><strong id="vendorPaymentPageTotal">Rp. 0</strong></div></div>
+            <div class="stat-card"><div class="stat-icon">D</div><div><span>Total DP Vendor</span><strong id="vendorPaymentPageDP">Rp. 0</strong></div></div>
+            <div class="stat-card"><div class="stat-icon">C</div><div><span>Total Cicilan Vendor</span><strong id="vendorPaymentPageInstallment">Rp. 0</strong></div></div>
+            <div class="stat-card"><div class="stat-icon">L</div><div><span>Total Pelunasan Vendor</span><strong id="vendorPaymentPageSettlement">Rp. 0</strong></div></div>
+        </div>
+
+        <div class="panel client-toolbar data-filter-toolbar">
+            <div class="filter-tabs" id="vendorPaymentTypeTabs">
+                <button class="filter-tab active" type="button" data-vendor-payment-type="all" onclick="setVendorPaymentTypeFilter('all')">Semua</button>
+                <button class="filter-tab" type="button" data-vendor-payment-type="DP" onclick="setVendorPaymentTypeFilter('DP')">DP</button>
+                <button class="filter-tab" type="button" data-vendor-payment-type="Cicilan" onclick="setVendorPaymentTypeFilter('Cicilan')">Cicilan</button>
+                <button class="filter-tab" type="button" data-vendor-payment-type="Pelunasan" onclick="setVendorPaymentTypeFilter('Pelunasan')">Pelunasan</button>
+            </div>
+            <div class="search-box"><span>⌕</span><input type="text" id="vendorPaymentSearch" placeholder="Cari vendor, proyek, atau klien..." oninput="handleVendorPaymentSearch()"></div>
+            <label class="date-source-filter">
+                <span>Filter Berdasarkan</span>
+                <select id="vendorPaymentDateFilterField" onchange="handleVendorPaymentSearch()"><option value="payment">Tanggal Bayar</option><option value="created">Tanggal Dibuat</option></select>
+            </label>
+            <div class="date-range-filter" aria-label="Filter tanggal pembayaran vendor">
+                <label class="date-filter-field"><span>Dari Tanggal</span><input type="date" id="vendorPaymentDateFrom" onchange="handleVendorPaymentSearch()"></label>
+                <label class="date-filter-field"><span>Sampai Tanggal</span><input type="date" id="vendorPaymentDateTo" onchange="handleVendorPaymentSearch()"></label>
+                <button class="filter-reset-button" type="button" onclick="resetVendorPaymentFilters()">Reset Filter</button>
+            </div>
+            <div class="responsive-sort-controls" aria-label="Urutan data pembayaran vendor">
+                <span>Urutkan</span>
+                <div>
+                    <button type="button" data-date-sort-group="vendor-payment" data-date-sort-field="payment" data-direction="desc" onclick="toggleVendorPaymentDateSort('payment')">Tanggal Bayar <span class="table-date-sort-arrows" aria-hidden="true"><b class="sort-asc">&#8593;</b><b class="sort-desc">&#8595;</b></span></button>
+                    <button type="button" data-date-sort-group="vendor-payment" data-date-sort-field="created" onclick="toggleVendorPaymentDateSort('created')">Tanggal Dibuat <span class="table-date-sort-arrows" aria-hidden="true"><b class="sort-asc">&#8593;</b><b class="sort-desc">&#8595;</b></span></button>
+                </div>
+            </div>
+        </div>
+
+        <div class="panel payment-table-panel">
+            <div class="table-wrapper">
+                <table class="data-table">
+                    <thead><tr><th id="vendorPaymentDateHeader" aria-sort="descending"><button class="table-date-sort" type="button" data-date-sort-group="vendor-payment" data-date-sort-field="payment" data-direction="desc" onclick="toggleVendorPaymentDateSort('payment')"><span>Tanggal Bayar</span><span class="table-date-sort-arrows" aria-hidden="true"><b class="sort-asc">&#8593;</b><b class="sort-desc">&#8595;</b></span></button></th><th id="vendorPaymentCreatedDateHeader" aria-sort="none"><button class="table-date-sort" type="button" data-date-sort-group="vendor-payment" data-date-sort-field="created" onclick="toggleVendorPaymentDateSort('created')"><span>Tanggal Dibuat</span><span class="table-date-sort-arrows" aria-hidden="true"><b class="sort-asc">&#8593;</b><b class="sort-desc">&#8595;</b></span></button></th><th>Vendor</th><th>Proyek</th><th>Klien</th><th>Jenis</th><th>Nominal</th><th>Metode</th><th>Bukti</th><th>Keterangan</th><th>Aksi</th></tr></thead>
+                    <tbody id="vendorPaymentsTableBody"></tbody>
+                </table>
+            </div>
+            <div id="vendorPaymentsEmpty" class="empty-state"><div class="empty-icon">Rp</div><strong>Belum ada pembayaran vendor</strong><span>Tambahkan pembayaran vendor pertama.</span></div>
+            <div class="client-pagination payment-pagination" id="vendorPaymentPagination" hidden>
+                <div class="client-page-size"><span>Tampilkan</span><div class="client-page-size-dropdown" id="vendorPaymentPageSizeDropdown"><button class="client-page-size-trigger" id="vendorPaymentPageSizeTrigger" type="button" aria-haspopup="listbox" aria-expanded="false" onclick="toggleVendorPaymentRowsMenu(event)"><span id="vendorPaymentRowsPerPageValue">10</span><i aria-hidden="true"></i></button><div class="client-page-size-options" id="vendorPaymentPageSizeOptions" role="listbox" aria-label="Jumlah pembayaran vendor per halaman"><button type="button" role="option" data-value="5" aria-selected="false" onclick="chooseVendorPaymentRowsPerPage(5)">5</button><button class="active" type="button" role="option" data-value="10" aria-selected="true" onclick="chooseVendorPaymentRowsPerPage(10)">10</button></div></div><span>baris</span></div>
+                <span class="client-page-summary" id="vendorPaymentPageSummary">0–0 dari 0 pembayaran</span>
+                <nav class="client-page-nav" aria-label="Pagination pembayaran vendor"><button id="vendorPaymentPrevPage" type="button" onclick="changeVendorPaymentPage(-1)" aria-label="Halaman sebelumnya">‹</button><div id="vendorPaymentPageButtons" class="client-page-buttons"></div><button id="vendorPaymentNextPage" type="button" onclick="changeVendorPaymentPage(1)" aria-label="Halaman berikutnya">›</button></nav>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+
+<!-- =====================
+     PAYMENT MODAL
+====================== -->
+
+<div
+    id="paymentModal"
+    class="modal-overlay">
+
+    <div class="modal">
+
+        <div class="modal-header">
+
+            <div>
+
+                <h3 id="paymentModalTitle">
+                    Tambah Pembayaran
+                </h3>
+
+                <span>
+                    Catat transaksi pembayaran klien.
+                </span>
+
+            </div>
+
+            <button
+                class="modal-close"
+                onclick="closePaymentModal()">
+
+                ×
+
+            </button>
+
+        </div>
+
+
+        <form
+            id="paymentForm"
+            onsubmit="savePayment(event)">
+
+            <input
+                type="hidden"
+                id="paymentId">
+
+
+            <div class="form-grid">
+
+
+                <!-- PROYEK -->
+
+                <div class="form-group full">
+
+                    <label>
+                        Proyek *
+                    </label>
+
+                    <select
+                        id="paymentProject"
+                        data-searchable="true"
+                        data-search-placeholder="Cari proyek..."
+                        onchange="updatePaymentAmountState()"
+                        required>
+
+                        <option value="">
+                            Pilih Proyek
+                        </option>
+
+                    </select>
+
+                    <small class="field-hint" id="paymentProjectLockedHint" hidden>Proyek otomatis mengikuti tombol Bayar yang dipilih.</small>
+
+                </div>
+
+
+                <!-- TANGGAL -->
+
+                <div class="form-group">
+
+                    <label>
+                        Tanggal Pembayaran *
+                    </label>
+
+                    <input
+                        type="date"
+                        id="paymentDate"
+                        required>
+
+                </div>
+
+
+                <!-- JENIS -->
+
+                <div class="form-group">
+
+                    <label>
+                        Jenis Pembayaran *
+                    </label>
+
+                    <select
+                        id="paymentType"
+                        onchange="updatePaymentAmountState()"
+                        required>
+
+                        <option value="">
+                            Pilih Jenis
+                        </option>
+
+                        <option value="DP">
+                            DP
+                        </option>
+
+                        <option value="Cicilan">
+                            Cicilan
+                        </option>
+
+                        <option value="Pelunasan">
+                            Pelunasan
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <!-- NOMINAL -->
+
+                <div class="form-group">
+
+                    <label>
+                        Nominal *
+                    </label>
+
+                    <div class="currency-input">
+                        <span>Rp</span>
+                        <input
+                            type="text"
+                            inputmode="numeric"
+                            id="paymentAmount"
+                            placeholder="0"
+                            min="0"
+                            required>
+                    </div>
+
+                </div>
+
+
+                <!-- METODE -->
+
+                <div class="form-group">
+
+                    <label>
+                        Metode Pembayaran
+                    </label>
+
+                    <select id="paymentMethod">
+
+                        <option value="">
+                            Pilih Metode
+                        </option>
+
+                        <option value="Transfer">
+                            Transfer
+                        </option>
+
+                        <option value="Cash">
+                            Cash
+                        </option>
+
+                        <option value="QRIS">
+                            QRIS
+                        </option>
+
+                        <option value="Debit">
+                            Debit
+                        </option>
+
+                        <option value="Lainnya">
+                            Lainnya
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <!-- BUKTI -->
+
+                <div class="form-group full">
+                    <label for="paymentProof">Bukti Pembayaran (Opsional)</label>
+                    <input type="file" id="paymentProof" accept="image/*,.pdf">
+                    <small class="field-hint">Foto otomatis dikompres sebelum di-upload. PDF tetap disimpan dalam ukuran asli.</small>
+                </div>
+
+
+                <!-- KETERANGAN -->
+
+                <div class="form-group full">
+
+                    <label>
+                        Keterangan
+                    </label>
+
+                    <textarea
+                        id="paymentNotes"
+                        rows="3"
+                        placeholder="Contoh: DP tahap pertama sesuai invoice INV-001"></textarea>
+
+                </div>
+
+            </div>
+
+
+            <div class="modal-footer">
+
+                <button
+                    type="button"
+                    class="secondary-button"
+                    onclick="closePaymentModal()">
+
+                    Batal
+
+                </button>
+
+                <button
+                    type="submit"
+                    class="primary-button">
+
+                    Simpan Pembayaran
+
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+            <!-- =====================
+                 VENDOR
+            ====================== -->
+
+            <div id="vendors" class="page">
+
+                <div class="page-header">
+
+                    <div>
+                        <h2>Vendor</h2>
+
+                        <p>
+                            Kelola vendor yang terlibat dalam proyek.
+                        </p>
+                    </div>
+
+                    <button class="primary-button" onclick="openVendorModal()">
+                        + Tambah Vendor
+                    </button>
+
+                </div>
+
+                <div class="stats-grid vendor-stats single-balance-stat">
+                    <div class="stat-card">
+                        <span class="stat-label">Sisa Kewajiban Bayar ke Vendor</span>
+                        <strong class="stat-value text-warning" id="totalVendorRemaining">Rp. 0</strong>
+                    </div>
+                </div>
+
+                <div class="panel client-toolbar data-filter-toolbar vendor-filter-toolbar">
+                    <div class="filter-tabs" id="vendorStatusTabs">
+                        <button class="filter-tab active" type="button" onclick="setVendorStatusFilter('all')">Semua</button>
+                        <button class="filter-tab" type="button" onclick="setVendorStatusFilter('belum')">Belum Berjalan</button>
+                        <button class="filter-tab" type="button" onclick="setVendorStatusFilter('aktif')">Aktif / Berjalan</button>
+                        <button class="filter-tab" type="button" onclick="setVendorStatusFilter('cancel')">Cancel</button>
+                        <button class="filter-tab" type="button" onclick="setVendorStatusFilter('selesai')">Selesai</button>
+                    </div>
+                    <div class="vendor-filter-controls">
+                        <div class="vendor-project-filter">
+                            <span>⌕</span>
+                            <select id="vendorProjectFilter" aria-label="Filter proyek vendor" data-searchable="true" data-search-placeholder="Cari klien, proyek, atau tanggal..." onchange="handleVendorFilters()">
+                                <option value="">Semua Proyek</option>
+                            </select>
+                        </div>
+                        <div class="vendor-name-filter">
+                            <select id="vendorNameFilter" aria-label="Filter nama vendor" data-searchable="true" data-search-placeholder="Cari nama vendor..." onchange="handleVendorFilters()">
+                                <option value="">Semua Vendor</option>
+                            </select>
+                        </div>
+                        <button class="filter-reset-button" type="button" onclick="resetVendorFilters()">Reset Filter</button>
+                    </div>
+                    <div class="responsive-sort-controls" aria-label="Urutan data vendor">
+                        <span>Urutkan</span>
+                        <button type="button" data-date-sort-group="vendor" data-date-sort-field="created" data-direction="desc" onclick="toggleVendorDateSort()">Tanggal Dibuat <span class="table-date-sort-arrows" aria-hidden="true"><b class="sort-asc">&#8593;</b><b class="sort-desc">&#8595;</b></span></button>
+                    </div>
+                </div>
+
+                <div class="panel">
+                    <div class="table-wrapper">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Vendor</th>
+                                    <th>Proyek</th>
+                                    <th id="vendorCreatedDateHeader" aria-sort="descending"><button class="table-date-sort" type="button" data-date-sort-group="vendor" data-date-sort-field="created" data-direction="desc" onclick="toggleVendorDateSort()"><span>Tanggal Dibuat</span><span class="table-date-sort-arrows" aria-hidden="true"><b class="sort-asc">&#8593;</b><b class="sort-desc">&#8595;</b></span></button></th>
+                                    <th>Status Proyek</th>
+                                    <th>Total Harga</th>
+                                    <th>Terbayar</th>
+                                    <th>Sisa</th>
+                                    <th>Status Bayar</th>
+                                    <th>Aksi</th>
+                                </tr>
+                            </thead>
+                            <tbody id="vendorsTableBody"></tbody>
+                        </table>
+                    </div>
+
+                    <div id="vendorsEmpty" class="empty-state">
+
+                        <div class="empty-icon">
+                            ◆
+                        </div>
+
+                        <strong>
+                            Belum ada vendor
+                        </strong>
+
+                        <span>
+                            Vendor proyek akan muncul di sini.
+                        </span>
+
+                    </div>
+
+                    <div class="client-pagination vendor-pagination" id="vendorPagination" hidden>
+                        <div class="client-page-size">
+                            <span>Tampilkan</span>
+                            <div class="client-page-size-dropdown" id="vendorPageSizeDropdown">
+                                <button class="client-page-size-trigger" id="vendorPageSizeTrigger" type="button" aria-haspopup="listbox" aria-expanded="false" onclick="toggleVendorRowsMenu(event)">
+                                    <span id="vendorRowsPerPageValue">10</span><i aria-hidden="true"></i>
+                                </button>
+                                <div class="client-page-size-options" id="vendorPageSizeOptions" role="listbox" aria-label="Jumlah vendor per halaman">
+                                    <button type="button" role="option" data-value="5" aria-selected="false" onclick="chooseVendorRowsPerPage(5)">5</button>
+                                    <button class="active" type="button" role="option" data-value="10" aria-selected="true" onclick="chooseVendorRowsPerPage(10)">10</button>
+                                </div>
+                            </div>
+                            <span>baris</span>
+                        </div>
+                        <span class="client-page-summary" id="vendorPageSummary">0&ndash;0 dari 0 vendor</span>
+                        <nav class="client-page-nav" aria-label="Pagination data vendor">
+                            <button id="vendorPrevPage" type="button" onclick="changeVendorPage(-1)" aria-label="Halaman sebelumnya">&lsaquo;</button>
+                            <div id="vendorPageButtons" class="client-page-buttons"></div>
+                            <button id="vendorNextPage" type="button" onclick="changeVendorPage(1)" aria-label="Halaman berikutnya">&rsaquo;</button>
+                        </nav>
+                    </div>
+
+                </div>
+            </div>
+
+
+            <!-- =====================
+                 VENDOR MODAL
+            ====================== -->
+
+            <div id="vendorModal" class="modal-overlay">
+                <div class="modal modal-wide vendor-cost-modal">
+                    <div class="modal-header">
+                        <div>
+                            <h3 id="vendorModalTitle">Tambah Vendor</h3>
+                            <span>Hubungkan vendor dengan proyek dan rincikan seluruh barang atau jasanya.</span>
+                        </div>
+                        <button class="modal-close" type="button" onclick="closeVendorModal()">×</button>
+                    </div>
+
+                    <form id="vendorForm" onsubmit="saveVendor(event)">
+                        <input type="hidden" id="vendorId">
+                        <input type="hidden" id="vendorCost">
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="vendorName">Nama Vendor *</label>
+                                <select id="vendorName" data-searchable="true" data-search-placeholder="Cari nama vendor..." required></select>
+                            </div>
+                            <div class="form-group">
+                                <label for="vendorProject">Proyek *</label>
+                                <select id="vendorProject" data-searchable="true" data-search-placeholder="Cari klien, proyek, atau tanggal..." onchange="updateVendorCancellationSection()" required></select>
+                            </div>
+
+                            <section class="form-group full vendor-cancellation-section" id="vendorCancellationSection" hidden>
+                                <div class="vendor-cancellation-heading">
+                                    <span>PENYELESAIAN PROYEK CANCEL</span>
+                                    <strong>Bagaimana pembayaran dengan vendor diselesaikan?</strong>
+                                    <small>Sisa kewajiban vendor otomatis menjadi Rp. 0 setelah proyek berstatus cancel.</small>
+                                </div>
+                                <div class="vendor-cancellation-fields">
+                                    <label>
+                                        <span>Penyelesaian Vendor *</span>
+                                        <select id="vendorCancellationMode" onchange="updateVendorCancellationAmountState()">
+                                            <option value="">Pilih Penyelesaian</option>
+                                            <option value="vendor_refund">Vendor mengembalikan uang ke WO</option>
+                                            <option value="wo_payment">WO membayar uang ke vendor</option>
+                                            <option value="none">Tidak ada pengembalian atau pembayaran lagi</option>
+                                        </select>
+                                    </label>
+                                    <label id="vendorCancellationAmountGroup" hidden>
+                                        <span id="vendorCancellationAmountLabel">Nominal *</span>
+                                        <div class="currency-input">
+                                            <span>Rp</span>
+                                            <input type="text" inputmode="numeric" id="vendorCancellationAmount" placeholder="0" oninput="formatCurrencyInput(event)">
+                                        </div>
+                                    </label>
+                                    <label id="vendorCancellationDateGroup" hidden>
+                                        <span id="vendorCancellationDateLabel">Tanggal Penyelesaian *</span>
+                                        <input type="date" id="vendorCancellationDate">
+                                    </label>
+                                </div>
+                            </section>
+
+                            <div class="form-group full vendor-items-section">
+                                <div class="vendor-items-heading">
+                                    <div>
+                                        <label>Rincian Barang / Unit *</label>
+                                        <small>Masukkan setiap barang atau jasa yang dipesan dari vendor.</small>
+                                    </div>
+                                    <button type="button" class="secondary-button" onclick="addVendorItemRow()">+ Tambah Data</button>
+                                </div>
+                                <div class="vendor-items-list" id="vendorItemsContainer"></div>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="vendorDiscount">Diskon Keseluruhan</label>
+                                <div class="currency-input">
+                                    <span>Rp</span>
+                                    <input type="text" inputmode="numeric" id="vendorDiscount" value="0" placeholder="0" oninput="formatCurrencyInput(event); calculateVendorCostTotal()">
+                                </div>
+                            </div>
+
+                            <div class="form-group full">
+                                <div class="vendor-cost-summary">
+                                    <div><span>Total Rincian</span><strong id="vendorItemsGross">Rp. 0</strong></div>
+                                    <div><span>Diskon</span><strong id="vendorItemsDiscountSummary">- Rp. 0</strong></div>
+                                    <div class="vendor-cost-total"><span>Total Harga Vendor</span><strong id="vendorItemsTotal">Rp. 0</strong></div>
+                                </div>
+                            </div>
+
+                            <div class="form-group full">
+                                <label for="vendorNotes">Catatan Vendor</label>
+                                <textarea id="vendorNotes" rows="3" placeholder="Catatan pekerjaan, pengiriman, atau informasi lainnya"></textarea>
+                            </div>
+                        </div>
+                        <div class="modal-footer">
+                            <button type="button" class="secondary-button" onclick="closeVendorModal()">Batal</button>
+                            <button type="submit" class="primary-button">Simpan Vendor</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+
+            <div id="vendorPaymentModal" class="modal-overlay">
+                <div class="modal">
+                    <div class="modal-header">
+                        <div>
+                            <h3 id="vendorPaymentModalTitle">Tambah Pembayaran Vendor</h3>
+                            <span>Catat setiap DP, cicilan, atau pelunasan ke vendor.</span>
+                        </div>
+                        <button class="modal-close" type="button" onclick="closeVendorPaymentModal()">×</button>
+                    </div>
+
+                    <form id="vendorPaymentForm" onsubmit="saveVendorPayment(event)">
+                        <input type="hidden" id="vendorPaymentId">
+                        <input type="hidden" id="vendorPaymentVendor">
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="vendorPaymentVendorSelect">Vendor *</label>
+                                <select id="vendorPaymentVendorSelect" data-searchable="true" data-search-placeholder="Cari vendor, proyek, atau klien..." onchange="onVendorPaymentVendorChange()"></select>
+                            </div>
+                            <div class="form-group">
+                                <label for="vendorPaymentClientName">Nama Klien</label>
+                                <input type="text" id="vendorPaymentClientName" readonly>
+                            </div>
+                            <div class="form-group">
+                                <label for="vendorPaymentProjectName">Nama Proyek</label>
+                                <input type="text" id="vendorPaymentProjectName" readonly>
+                            </div>
+                            <div class="form-group">
+                                <label for="vendorPaymentEventDate">Tanggal Acara</label>
+                                <input type="text" id="vendorPaymentEventDate" readonly>
+                            </div>
+                            <div class="form-group">
+                                <label for="vendorPaymentDate">Tanggal Pembayaran *</label>
+                                <input type="date" id="vendorPaymentDate" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="vendorPaymentType">Jenis Pembayaran *</label>
+                                <select id="vendorPaymentType" required>
+                                    <option value="">Pilih Jenis</option>
+                                    <option value="DP">DP</option>
+                                    <option value="Cicilan">Cicilan</option>
+                                    <option value="Pelunasan">Pelunasan</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="vendorPaymentAmount">Nominal *</label>
+                                <div class="currency-input">
+                                    <span>Rp</span>
+                                    <input type="text" inputmode="numeric" id="vendorPaymentAmount" placeholder="0" required>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="vendorPaymentMethod">Metode Pembayaran</label>
+                                <select id="vendorPaymentMethod">
+                                    <option value="">Pilih Metode</option>
+                                    <option value="Transfer">Transfer</option>
+                                    <option value="Cash">Cash</option>
+                                    <option value="QRIS">QRIS</option>
+                                </select>
+                            </div>
+                            <div class="form-group full">
+                                <label for="vendorPaymentProof">Bukti Pembayaran <span class="optional-label">(Opsional)</span></label>
+                                <input class="vendor-proof-input" type="file" id="vendorPaymentProof" accept="image/*,.pdf" onchange="updateVendorPaymentProofLabel(this)">
+                                <label class="vendor-proof-picker" for="vendorPaymentProof">
+                                    <span class="vendor-proof-action">Pilih File</span>
+                                    <span class="vendor-proof-name" id="vendorPaymentProofName">Belum ada file dipilih</span>
+                                </label>
+                                <small class="field-hint vendor-proof-hint">Foto otomatis dikompres sebelum di-upload. PDF tetap disimpan dalam ukuran asli.</small>
+                            </div>
+                            <div class="form-group full">
+                                <label for="vendorPaymentNotes">Keterangan</label>
+                                <textarea id="vendorPaymentNotes" rows="2" placeholder="Contoh: DP tahap pertama"></textarea>
+                            </div>
+                        </div>
+                        <div class="modal-footer">
+                            <button type="button" class="secondary-button" onclick="closeVendorPaymentModal()">Batal</button>
+                            <button type="submit" class="primary-button" id="vendorPaymentSubmitButton">Simpan Pembayaran</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+
+            <div id="vendorHistoryModal" class="modal-overlay">
+                <div class="modal modal-wide vendor-history-modal">
+                    <div class="modal-header">
+                        <div>
+                            <h3 id="vendorHistoryTitle">Riwayat Vendor</h3>
+                            <span>Riwayat pembayaran dan bukti transaksi vendor ini.</span>
+                        </div>
+                        <button class="modal-close" type="button" onclick="closeVendorHistoryModal()">×</button>
+                    </div>
+                    <div class="table-wrapper vendor-history-wrapper">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Tanggal</th>
+                                    <th>Jenis</th>
+                                    <th>Nominal</th>
+                                    <th>Metode</th>
+                                    <th>Bukti</th>
+                                    <th>Aksi</th>
+                                </tr>
+                            </thead>
+                            <tbody id="vendorHistoryTableBody"></tbody>
+                        </table>
+                    </div>
+                    <div id="vendorHistoryEmpty" class="empty-state">
+                        <div class="empty-icon">Rp</div>
+                        <strong>Belum ada riwayat pembayaran</strong>
+                        <span>Tambahkan pembayaran vendor terlebih dahulu.</span>
+                    </div>
+                </div>
+            </div>
+
+
+            <!-- =====================
+                 INVOICE
+            ====================== -->
+
+            <div id="invoices" class="page">
+
+                <div class="page-header">
+
+                    <div>
+                        <h2>Invoice</h2>
+
+                        <p>
+                            Kelola invoice otomatis, rincian pesanan, dan tagihan klien.
+                        </p>
+                    </div>
+
+
+                </div>
+
+                <!-- STATS CARDS -->
+                <div class="stats-grid single-balance-stat">
+                    <div class="stat-card">
+                        <span class="stat-label">Sisa Tagihan</span>
+                        <strong class="stat-value text-warning" id="totalInvoicesRemainingAmount">Rp. 0</strong>
+                    </div>
+                </div>
+
+                <!-- SEARCH & FILTER -->
+                <div class="panel client-toolbar data-filter-toolbar">
+                    <div class="filter-tabs" id="invoiceStatusTabs">
+                        <button class="filter-tab active" type="button" onclick="setInvoiceStatusFilter('all')">Semua</button>
+                        <button class="filter-tab" type="button" onclick="setInvoiceStatusFilter('lunas')">Lunas</button>
+                        <button class="filter-tab" type="button" onclick="setInvoiceStatusFilter('sebagian')">Sebagian</button>
+                        <button class="filter-tab" type="button" onclick="setInvoiceStatusFilter('belum')">Belum Bayar</button>
+                    </div>
+
+                    <div class="search-box">
+                        <span>⌕</span>
+                        <input
+                            type="text"
+                            id="invoiceSearch"
+                            placeholder="Cari nomor invoice, klien, atau proyek..."
+                            oninput="handleInvoiceFilterChange()">
+                    </div>
+
+                    <div class="date-range-filter" aria-label="Filter rentang tanggal jatuh tempo invoice">
+                        <label class="date-filter-field">
+                            <span>Dari Jatuh Tempo</span>
+                            <input type="date" id="invoiceDueDateFrom" onchange="handleInvoiceFilterChange()">
+                        </label>
+                        <label class="date-filter-field">
+                            <span>Sampai Jatuh Tempo</span>
+                            <input type="date" id="invoiceDueDateTo" onchange="handleInvoiceFilterChange()">
+                        </label>
+                        <button class="filter-reset-button" type="button" onclick="resetInvoiceFilters()">Reset Filter</button>
+                    </div>
+                    <div class="responsive-sort-controls" aria-label="Urutan invoice">
+                        <span>Urutkan</span>
+                        <button type="button" data-date-sort-group="invoice" data-date-sort-field="due" data-direction="asc" onclick="toggleInvoiceDueDateSort()">Jatuh Tempo <span class="table-date-sort-arrows" aria-hidden="true"><b class="sort-asc">&#8593;</b><b class="sort-desc">&#8595;</b></span></button>
+                    </div>
+                </div>
+
+                <div class="panel invoice-table-panel">
+                    <div class="table-wrapper">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>No. Invoice</th>
+                                    <th>Proyek</th>
+                                    <th>Klien</th>
+                                    <th>Tanggal Acara</th>
+                                    <th id="invoiceDueDateHeader" aria-sort="ascending"><button class="table-date-sort" type="button" data-date-sort-group="invoice" data-date-sort-field="due" data-direction="asc" onclick="toggleInvoiceDueDateSort()"><span>Jatuh Tempo</span><span class="table-date-sort-arrows" aria-hidden="true"><b class="sort-asc">&#8593;</b><b class="sort-desc">&#8595;</b></span></button></th>
+                                    <th>Sisa Waktu</th>
+                                    <th>Status Proyek</th>
+                                    <th>Total</th>
+                                    <th>Terbayar</th>
+                                    <th>Sisa</th>
+                                    <th>Status Pembayaran</th>
+                                    <th>Aksi</th>
+                                </tr>
+                            </thead>
+                            <tbody id="invoicesTableBody"></tbody>
+                        </table>
+                    </div>
+
+                    <div id="invoicesEmpty" class="empty-state">
+                        <div class="empty-icon">▤</div>
+                        <strong>Belum ada invoice</strong>
+                    <span>Invoice akan muncul otomatis setelah proyek dibuat.</span>
+                    </div>
+
+                    <div class="client-pagination invoice-pagination" id="invoicePagination" hidden>
+                        <div class="client-page-size">
+                            <span>Tampilkan</span>
+                            <div class="client-page-size-dropdown" id="invoicePageSizeDropdown">
+                                <button class="client-page-size-trigger" id="invoicePageSizeTrigger" type="button" aria-haspopup="listbox" aria-expanded="false" onclick="toggleInvoiceRowsMenu(event)">
+                                    <span id="invoiceRowsPerPageValue">10</span>
+                                    <i aria-hidden="true"></i>
+                                </button>
+                                <div class="client-page-size-options" id="invoicePageSizeOptions" role="listbox" aria-label="Jumlah invoice per halaman">
+                                    <button type="button" role="option" data-value="5" aria-selected="false" onclick="chooseInvoiceRowsPerPage(5)">5</button>
+                                    <button class="active" type="button" role="option" data-value="10" aria-selected="true" onclick="chooseInvoiceRowsPerPage(10)">10</button>
+                                </div>
+                            </div>
+                            <span>baris</span>
+                        </div>
+
+                        <span class="client-page-summary" id="invoicePageSummary">0–0 dari 0 invoice</span>
+
+                        <nav class="client-page-nav" aria-label="Pagination data invoice">
+                            <button id="invoicePrevPage" type="button" onclick="changeInvoicePage(-1)" aria-label="Halaman sebelumnya">&lsaquo;</button>
+                            <div id="invoicePageButtons" class="client-page-buttons"></div>
+                            <button id="invoiceNextPage" type="button" onclick="changeInvoicePage(1)" aria-label="Halaman berikutnya">&rsaquo;</button>
+                        </nav>
+                    </div>
+                </div>
+
+            </div>
+
+
+            <!-- =====================
+                 JADWAL (GOOGLE CALENDAR)
+            ====================== -->
+
+            <div id="schedules" class="page">
+
+                <div class="page-header">
+
+                    <div>
+                        <h2>Jadwal & Kalender</h2>
+
+                        <p>
+                            Survey, fitting, technical meeting, loading dekor, dan agenda acara.
+                        </p>
+                    </div>
+
+                    <div class="header-actions">
+                        <div class="view-toggle">
+                            <button class="toggle-btn active" id="btnViewCalendar" onclick="switchScheduleView('calendar')">📅 Kalender</button>
+                            <button class="toggle-btn" id="btnViewList" onclick="switchScheduleView('list')">📋 Daftar</button>
+                        </div>
+                        <button class="primary-button" onclick="openScheduleModal()">
+                            + Tambah Jadwal
+                        </button>
+                    </div>
+
+                </div>
+
+                <div class="panel schedule-search-strip">
+                    <div class="schedule-search-field">
+                        <span class="schedule-search-icon" aria-hidden="true">⌕</span>
+                        <div>
+                            <label for="scheduleSearch">Cari jadwal</label>
+                            <input type="search" id="scheduleSearch" placeholder="Cari kegiatan, proyek, kategori, lokasi, atau catatan..." autocomplete="off" oninput="handleScheduleSearch()">
+                        </div>
+                        <button id="clearScheduleSearch" class="schedule-search-clear" type="button" aria-label="Hapus pencarian jadwal" onclick="clearScheduleSearch()" hidden>×</button>
+                    </div>
+                    <div class="filter-tabs schedule-status-tabs" id="scheduleStatusTabs" aria-label="Filter status jadwal">
+                        <button class="filter-tab active" type="button" onclick="setScheduleStatusFilter('all')">Semua</button>
+                        <button class="filter-tab" type="button" onclick="setScheduleStatusFilter('pending')">Belum Selesai</button>
+                        <button class="filter-tab" type="button" onclick="setScheduleStatusFilter('completed')">Selesai</button>
+                    </div>
+                    <span class="schedule-search-result" id="scheduleSearchResult">0 agenda bulan ini</span>
+                </div>
+
+                <!-- CALENDAR TOOLBAR -->
+                <div class="panel calendar-toolbar">
+                    <div class="calendar-nav">
+                        <button class="secondary-button btn-icon" onclick="prevCalendarMonth()" title="Bulan Sebelumnya">‹</button>
+                        <button class="secondary-button" id="btnCalendarToday" onclick="todayCalendarMonth()">Hari Ini</button>
+                        <button class="secondary-button btn-icon" onclick="nextCalendarMonth()" title="Bulan Selanjutnya">›</button>
+                        <h3 id="calendarMonthTitle" class="calendar-month-title">Bulan Tahun</h3>
+                    </div>
+
+                    <div class="calendar-filter filter-select-group">
+                        <label class="filter-select">
+                            <span>Jenis Agenda</span>
+                            <div class="custom-filter-select" id="scheduleTypeFilterDropdown">
+                                <select id="scheduleTypeFilter" hidden>
+                                    <option value="all">Semua agenda</option>
+                                    <option value="project">Agenda Proyek</option>
+                                    <option value="manual">Agenda Umum</option>
+                                </select>
+                                <button class="custom-filter-trigger" type="button" aria-haspopup="listbox" aria-expanded="false" onclick="toggleScheduleFilterDropdown('scheduleTypeFilterDropdown', event)">
+                                    <span id="scheduleTypeFilterLabel">Semua agenda</span><i aria-hidden="true"></i>
+                                </button>
+                                <div class="custom-filter-menu" id="scheduleTypeFilterMenu" role="listbox" aria-label="Jenis agenda">
+                                    <button class="active" type="button" role="option" aria-selected="true" data-value="all" onclick="chooseScheduleFilter('scheduleTypeFilter', 'all')"><span class="filter-option-icon all">●</span><span><strong>Semua agenda</strong><small>Tampilkan semua jenis agenda</small></span><i>✓</i></button>
+                                    <button type="button" role="option" aria-selected="false" data-value="project" onclick="chooseScheduleFilter('scheduleTypeFilter', 'project')"><span class="filter-option-icon project">P</span><span><strong>Agenda Proyek</strong><small>Kegiatan yang terkait proyek</small></span><i>✓</i></button>
+                                    <button type="button" role="option" aria-selected="false" data-value="manual" onclick="chooseScheduleFilter('scheduleTypeFilter', 'manual')"><span class="filter-option-icon general">U</span><span><strong>Agenda Umum</strong><small>Kegiatan tanpa proyek tertentu</small></span><i>✓</i></button>
+                                </div>
+                            </div>
+                        </label>
+                        <label class="filter-select">
+                            <span>Proyek</span>
+                            <div class="custom-filter-select" id="calendarProjectFilterDropdown">
+                                <select id="calendarProjectFilter" hidden><option value="">Semua proyek</option></select>
+                                <button class="custom-filter-trigger" type="button" aria-haspopup="listbox" aria-expanded="false" onclick="toggleScheduleFilterDropdown('calendarProjectFilterDropdown', event)">
+                                    <span id="calendarProjectFilterLabel">Semua proyek</span><i aria-hidden="true"></i>
+                                </button>
+                                <div class="custom-filter-menu project-filter-menu" id="calendarProjectFilterMenu" role="listbox" aria-label="Filter proyek"></div>
+                            </div>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- CALENDAR GRID VIEW -->
+                <div class="panel calendar-panel" id="calendarView">
+                    <div class="calendar-weekdays">
+                        <div>Sen</div>
+                        <div>Sel</div>
+                        <div>Rab</div>
+                        <div>Kam</div>
+                        <div>Jum</div>
+                        <div>Sab</div>
+                        <div>Min</div>
+                    </div>
+                    <div class="calendar-days" id="calendarDays"></div>
+                </div>
+
+                <!-- SCHEDULE LIST VIEW (ALTERNATIVE) -->
+                <div class="panel" id="scheduleListView" style="display: none;">
+                    <div class="schedule-list-heading">
+                        <div><span>PERIODE</span><strong id="scheduleListPeriod">Bulan Tahun</strong></div>
+                        <small id="scheduleListCount">0 agenda</small>
+                    </div>
+                    <div class="table-wrapper">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Tanggal</th>
+                                    <th>Agenda</th>
+                                    <th>Proyek</th>
+                                    <th>Kategori</th>
+                                    <th>Lokasi / Venue</th>
+                                    <th>Tandai Selesai</th>
+                                    <th>Status</th>
+                                    <th>Aksi</th>
+                                </tr>
+                            </thead>
+                            <tbody id="schedulesTableBody"></tbody>
+                        </table>
+                    </div>
+
+                    <div id="schedulesEmpty" class="empty-state">
+                        <div class="empty-icon">◷</div>
+                        <strong>Belum ada jadwal</strong>
+                        <span>Tambahkan agenda pekerjaan pertama kamu.</span>
+                    </div>
+                </div>
+
+            </div>
+
+
+            <!-- =====================
+                 CHECKLIST
+            ====================== -->
+
+            <div id="checklist" class="page">
+
+                <div class="page-header">
+
+                    <div>
+                        <h2>Checklist Pekerjaan</h2>
+
+                        <p>
+                            Pantau pekerjaan yang harus diselesaikan dan progres setiap agenda.
+                        </p>
+                    </div>
+
+
+                </div>
+
+                <!-- CHECKLIST OVERVIEW PROGRESS -->
+                <div class="panel checklist-overview-panel">
+                    <div class="checklist-overview-header">
+                        <div>
+                            <h3>Progres Pekerjaan Keseluruhan</h3>
+                            <span id="checklistOverviewSubtitle">0 dari 0 tugas selesai</span>
+                        </div>
+                        <span class="checklist-percent-badge" id="checklistOverviewPercent">0%</span>
+                    </div>
+                    <div class="progress-bar-container">
+                        <div class="progress-bar-fill" id="checklistProgressBar" style="width: 0%;"></div>
+                    </div>
+                </div>
+
+                <!-- TOOLBAR FILTER -->
+                <div class="panel client-toolbar">
+                    <div class="schedule-search-field checklist-search-field">
+                        <span class="schedule-search-icon" aria-hidden="true">⌕</span>
+                        <div>
+                            <label for="checklistSearch">Cari checklist</label>
+                            <input type="search" id="checklistSearch" placeholder="Cari kegiatan, proyek, lokasi, atau catatan..." autocomplete="off" oninput="handleChecklistSearch()">
+                        </div>
+                        <button id="clearChecklistSearch" class="schedule-search-clear" type="button" aria-label="Hapus pencarian checklist" onclick="clearChecklistSearch()" hidden>×</button>
+                    </div>
+
+                    <div class="filter-tabs" id="checklistStatusTabs">
+                        <button class="filter-tab active" type="button" onclick="setChecklistStatusFilter('all')">Semua</button>
+                        <button class="filter-tab" type="button" onclick="setChecklistStatusFilter('pending')">Belum Selesai</button>
+                        <button class="filter-tab" type="button" onclick="setChecklistStatusFilter('completed')">Selesai</button>
+                    </div>
+
+                    <div class="calendar-filter filter-select-group checklist-type-filter">
+                        <label class="filter-select">
+                            <span>Jenis Agenda</span>
+                            <div class="custom-filter-select" id="checklistTypeFilterDropdown">
+                                <select id="checklistTypeFilter" hidden>
+                                    <option value="all">Semua agenda</option>
+                                    <option value="project">Agenda Proyek</option>
+                                    <option value="manual">Agenda Umum</option>
+                                </select>
+                                <button class="custom-filter-trigger" type="button" aria-haspopup="listbox" aria-expanded="false" onclick="toggleScheduleFilterDropdown('checklistTypeFilterDropdown', event)">
+                                    <span id="checklistTypeFilterLabel">Semua agenda</span><i aria-hidden="true"></i>
+                                </button>
+                                <div class="custom-filter-menu" id="checklistTypeFilterMenu" role="listbox" aria-label="Jenis agenda checklist">
+                                    <button class="active" type="button" role="option" aria-selected="true" data-value="all" onclick="chooseScheduleFilter('checklistTypeFilter', 'all')"><span class="filter-option-icon all">●</span><span><strong>Semua agenda</strong><small>Tampilkan semua jenis agenda</small></span><i>✓</i></button>
+                                    <button type="button" role="option" aria-selected="false" data-value="project" onclick="chooseScheduleFilter('checklistTypeFilter', 'project')"><span class="filter-option-icon project">P</span><span><strong>Agenda Proyek</strong><small>Kegiatan yang terkait proyek</small></span><i>✓</i></button>
+                                    <button type="button" role="option" aria-selected="false" data-value="manual" onclick="chooseScheduleFilter('checklistTypeFilter', 'manual')"><span class="filter-option-icon general">U</span><span><strong>Agenda Umum</strong><small>Kegiatan tanpa proyek tertentu</small></span><i>✓</i></button>
+                                </div>
+                            </div>
+                        </label>
+                    </div>
+
+                    <div class="calendar-filter filter-select-group">
+                        <label class="filter-select checklist-project-select">
+                            <span>Filter Proyek</span>
+                            <div class="custom-filter-select" id="checklistProjectFilterDropdown">
+                                <select id="checklistProjectFilter" hidden><option value="">Semua proyek</option></select>
+                                <button class="custom-filter-trigger" type="button" aria-haspopup="listbox" aria-expanded="false" onclick="toggleScheduleFilterDropdown('checklistProjectFilterDropdown', event)">
+                                    <span id="checklistProjectFilterLabel">Semua proyek</span><i aria-hidden="true"></i>
+                                </button>
+                                <div class="custom-filter-menu project-filter-menu" id="checklistProjectFilterMenu" role="listbox" aria-label="Filter proyek checklist"></div>
+                            </div>
+                        </label>
+                    </div>
+
+                    <div class="checklist-date-controls" aria-label="Filter dan urutan tanggal checklist">
+                        <label class="date-filter-field">
+                            <span>Dari Tanggal</span>
+                            <input type="date" id="checklistDateFrom" onchange="handleChecklistDateFilterChange()">
+                        </label>
+                        <label class="date-filter-field">
+                            <span>Sampai Tanggal</span>
+                            <input type="date" id="checklistDateTo" onchange="handleChecklistDateFilterChange()">
+                        </label>
+                        <button class="filter-reset-button" type="button" onclick="resetChecklistDateFilters()">Reset Tanggal</button>
+                        <button class="checklist-date-sort-button" id="checklistDateSortButton" type="button" data-date-sort-group="checklist" data-date-sort-field="date" data-direction="asc" onclick="toggleChecklistDateSort()">
+                            <span>Urutkan Tanggal</span>
+                            <span class="table-date-sort-arrows" aria-hidden="true"><b class="sort-asc">&#8593;</b><b class="sort-desc">&#8595;</b></span>
+                        </button>
+                    </div>
+                    <span class="schedule-search-result checklist-search-result" id="checklistSearchResult">0 agenda</span>
+                </div>
+
+                <!-- CHECKLIST CARDS CONTAINER -->
+                <div id="checklistCardsContainer" class="checklist-grid"></div>
+
+                <div id="checklistsEmpty" class="panel empty-state">
+                    <div class="empty-icon">✓</div>
+                    <strong>Belum ada checklist</strong>
+                    <span>Checklist dibuat otomatis dari setiap agenda yang ditambahkan di menu Jadwal.</span>
+                </div>
+
+                <div class="panel client-pagination checklist-pagination" id="checklistPagination" hidden>
+                    <div class="client-page-size">
+                        <span>Tampilkan</span>
+                        <div class="client-page-size-dropdown" id="checklistPageSizeDropdown">
+                            <button class="client-page-size-trigger" id="checklistPageSizeTrigger" type="button" aria-haspopup="listbox" aria-expanded="false" onclick="toggleChecklistRowsMenu(event)">
+                                <span id="checklistRowsPerPageValue">16</span><i aria-hidden="true"></i>
+                            </button>
+                            <div class="client-page-size-options" id="checklistPageSizeOptions" role="listbox" aria-label="Jumlah checklist per halaman">
+                                <button type="button" role="option" data-value="8" aria-selected="false" onclick="chooseChecklistRowsPerPage(8)">8</button>
+                                <button class="active" type="button" role="option" data-value="16" aria-selected="true" onclick="chooseChecklistRowsPerPage(16)">16</button>
+                            </div>
+                        </div>
+                        <span>baris</span>
+                    </div>
+                    <span class="client-page-summary" id="checklistPageSummary">0&ndash;0 dari 0 checklist</span>
+                    <nav class="client-page-nav" aria-label="Pagination checklist pekerjaan">
+                        <button id="checklistPrevPage" type="button" onclick="changeChecklistPage(-1)" aria-label="Halaman sebelumnya">&lsaquo;</button>
+                        <div id="checklistPageButtons" class="client-page-buttons"></div>
+                        <button id="checklistNextPage" type="button" onclick="changeChecklistPage(1)" aria-label="Halaman berikutnya">&rsaquo;</button>
+                    </nav>
+                </div>
+
+            </div>
+
+
+            <!-- =====================
+                 PENGELUARAN
+            ====================== -->
+
+            <div id="expenses" class="page">
+                <div class="page-header">
+                    <div>
+                        <span class="eyebrow">CATATAN BIAYA</span>
+                        <h2>Pengeluaran</h2>
+                        <p>Catat biaya umum maupun biaya yang terkait langsung dengan proyek.</p>
+                    </div>
+                    <button class="primary-button" type="button" onclick="openExpenseModal()">+ Tambah Pengeluaran</button>
+                </div>
+
+                <div class="stats-grid single-balance-stat expense-summary-stat">
+                    <div class="stat-card">
+                        <span class="stat-label">Total Pengeluaran</span>
+                        <strong class="stat-value text-warning" id="totalExpensesAmount">Rp. 0</strong>
+                    </div>
+                </div>
+
+                <div class="panel client-toolbar data-filter-toolbar expense-filter-toolbar">
+                    <div class="search-box">
+                        <span>⌕</span>
+                        <input type="search" id="expenseSearch" placeholder="Cari kategori, deskripsi, proyek, atau klien..." oninput="handleExpenseFilterChange()">
+                    </div>
+                    <label class="expense-filter-field expense-setting-filter-field">
+                        <span>Kategori dari Setting</span>
+                        <select id="expenseSettingCategoryFilter" onchange="handleExpenseCategoryFilterChange()"><option value="__all__">Semua kategori Setting</option><option value="__none__">Tanpa kategori Setting</option></select>
+                    </label>
+                    <label class="expense-filter-field expense-manual-filter-field">
+                        <span>Kategori Manual / Luar Setting</span>
+                        <select id="expenseManualCategoryFilter" onchange="handleExpenseCategoryFilterChange()"><option value="__all__">Semua kategori manual</option><option value="__none__">Tanpa kategori manual</option></select>
+                    </label>
+                    <label class="expense-filter-field expense-date-source-filter">
+                        <span>Filter Berdasarkan</span>
+                        <select id="expenseDateFilterField" onchange="handleExpenseFilterChange()"><option value="expense">Tanggal Pengeluaran</option><option value="created">Tanggal Dibuat</option></select>
+                    </label>
+                    <div class="date-range-filter" aria-label="Filter tanggal pengeluaran">
+                        <label class="date-filter-field"><span>Dari Tanggal</span><input type="date" id="expenseDateFrom" onchange="handleExpenseFilterChange()"></label>
+                        <label class="date-filter-field"><span>Sampai Tanggal</span><input type="date" id="expenseDateTo" onchange="handleExpenseFilterChange()"></label>
+                        <button class="filter-reset-button" type="button" onclick="resetExpenseFilters()">Reset Filter</button>
+                    </div>
+                    <div class="responsive-sort-controls" aria-label="Urutan data pengeluaran">
+                        <span>Urutkan</span>
+                        <div>
+                            <button type="button" data-date-sort-group="expense" data-date-sort-field="expense" data-direction="desc" onclick="toggleExpenseDateSort('expense')">Tanggal Pengeluaran <span class="table-date-sort-arrows" aria-hidden="true"><b class="sort-asc">&#8593;</b><b class="sort-desc">&#8595;</b></span></button>
+                            <button type="button" data-date-sort-group="expense" data-date-sort-field="created" onclick="toggleExpenseDateSort('created')">Tanggal Dibuat <span class="table-date-sort-arrows" aria-hidden="true"><b class="sort-asc">&#8593;</b><b class="sort-desc">&#8595;</b></span></button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="panel expense-table-panel">
+                    <div class="table-wrapper">
+                        <table class="data-table expense-table">
+                            <thead><tr><th id="expenseDateHeader" aria-sort="descending"><button class="table-date-sort" type="button" data-date-sort-group="expense" data-date-sort-field="expense" data-direction="desc" onclick="toggleExpenseDateSort('expense')"><span>Tanggal Pengeluaran</span><span class="table-date-sort-arrows" aria-hidden="true"><b class="sort-asc">&#8593;</b><b class="sort-desc">&#8595;</b></span></button></th><th id="expenseCreatedDateHeader" aria-sort="none"><button class="table-date-sort" type="button" data-date-sort-group="expense" data-date-sort-field="created" onclick="toggleExpenseDateSort('created')"><span>Tanggal Dibuat</span><span class="table-date-sort-arrows" aria-hidden="true"><b class="sort-asc">&#8593;</b><b class="sort-desc">&#8595;</b></span></button></th><th>Kategori</th><th>Deskripsi</th><th>Proyek</th><th>Nominal</th><th>Bukti</th><th>Aksi</th></tr></thead>
+                            <tbody id="expensesTableBody"></tbody>
+                        </table>
+                    </div>
+                    <div id="expensesEmpty" class="empty-state">
+                        <div class="empty-icon">Rp</div><strong>Belum ada pengeluaran</strong><span>Tambahkan pengeluaran pertama untuk mulai mencatat biaya.</span>
+                    </div>
+                    <div class="client-pagination expense-pagination" id="expensePagination" hidden>
+                        <div class="client-page-size">
+                            <span>Tampilkan</span>
+                            <div class="client-page-size-dropdown" id="expensePageSizeDropdown">
+                                <button class="client-page-size-trigger" id="expensePageSizeTrigger" type="button" aria-haspopup="listbox" aria-expanded="false" onclick="toggleExpenseRowsMenu(event)"><span id="expenseRowsPerPageValue">10</span><i aria-hidden="true"></i></button>
+                                <div class="client-page-size-options" id="expensePageSizeOptions" role="listbox" aria-label="Jumlah pengeluaran per halaman">
+                                    <button type="button" role="option" data-value="5" aria-selected="false" onclick="chooseExpenseRowsPerPage(5)">5</button>
+                                    <button class="active" type="button" role="option" data-value="10" aria-selected="true" onclick="chooseExpenseRowsPerPage(10)">10</button>
+                                </div>
+                            </div>
+                            <span>baris</span>
+                        </div>
+                        <span class="client-page-summary" id="expensePageSummary">0–0 dari 0 pengeluaran</span>
+                        <nav class="client-page-nav" aria-label="Pagination data pengeluaran">
+                            <button id="expensePrevPage" type="button" onclick="changeExpensePage(-1)" aria-label="Halaman sebelumnya">&lsaquo;</button>
+                            <div id="expensePageButtons" class="client-page-buttons"></div>
+                            <button id="expenseNextPage" type="button" onclick="changeExpensePage(1)" aria-label="Halaman berikutnya">&rsaquo;</button>
+                        </nav>
+                    </div>
+                </div>
+            </div>
+
+
+            <!-- =====================
+                 SETTING
+            ====================== -->
+
+            <div id="settings" class="page">
+                <div class="page-header settings-page-header">
+                    <div>
+                        <span class="eyebrow">PENGATURAN LAYANAN & PEMBAYARAN</span>
+                        <h2>Setting Layanan</h2>
+                        <p id="settingsPageDescription">Atur paket yang ditawarkan kepada klien.</p>
+                    </div>
+                    <button class="primary-button" id="settingsPrimaryAction" type="button" onclick="handleSettingsPrimaryAction()">+ Tambah Paket</button>
+                </div>
+
+                <div class="settings-tabs" role="tablist" aria-label="Pengaturan layanan">
+                    <button class="settings-tab active" data-settings-tab="packages" type="button" role="tab" aria-selected="true" onclick="switchSettingsTab('packages')">Paket</button>
+                    <button class="settings-tab" data-settings-tab="decorations" type="button" role="tab" aria-selected="false" onclick="switchSettingsTab('decorations')">Dekorasi</button>
+                    <button class="settings-tab" data-settings-tab="additionals" type="button" role="tab" aria-selected="false" onclick="switchSettingsTab('additionals')">Additional</button>
+                    <button class="settings-tab" data-settings-tab="vendors" type="button" role="tab" aria-selected="false" onclick="switchSettingsTab('vendors')">Vendor</button>
+                    <button class="settings-tab" data-settings-tab="bankAccounts" type="button" role="tab" aria-selected="false" onclick="switchSettingsTab('bankAccounts')">Rekening</button>
+                    <button class="settings-tab" data-settings-tab="documentSettings" type="button" role="tab" aria-selected="false" onclick="switchSettingsTab('documentSettings')">Invoice &amp; Kwitansi</button>
+                    <button class="settings-tab" data-settings-tab="expenseCategories" type="button" role="tab" aria-selected="false" onclick="switchSettingsTab('expenseCategories')">Kategori Pengeluaran</button>
+                </div>
+
+                <section class="settings-panel active" id="settingsPanelPackages" data-settings-panel="packages">
+                    <div class="settings-explainer"><div class="settings-explainer-icon">P</div><div><strong>Semua pilihan paket diatur langsung di sini.</strong><span>Tentukan jenis paket, pilihan venue, jumlah porsi catering, opsi dekorasi, dan harganya dalam satu form.</span></div></div>
+                    <div class="settings-toolbar"><div class="search-box"><span>⌕</span><input type="search" id="packageSearch" placeholder="Cari paket, tipe, atau fasilitas..." oninput="scheduleListRender('settings-packages', renderPackages)"></div><span class="package-count" id="packageCount">0 paket</span></div>
+                    <div id="packagesGrid" class="packages-grid"></div>
+                    <div id="packagesEmpty" class="panel empty-state"><div class="empty-icon">P</div><strong>Belum ada paket</strong><span>Tambahkan produk final yang ingin ditawarkan kepada klien.</span></div>
+                </section>
+
+                <section class="settings-panel" id="settingsPanelDecorations" data-settings-panel="decorations" hidden>
+                    <div class="settings-explainer"><div class="settings-explainer-icon">D</div><div><strong>Master dekorasi tetap dikelola di sini.</strong><span>Simpan nama, harga, ukuran, dan rincian dekorasi agar katalog selalu rapi.</span></div></div>
+                    <div class="settings-toolbar"><div class="search-box"><span>⌕</span><input type="search" id="decorationSearch" placeholder="Cari dekorasi atau item dekor..." oninput="scheduleListRender('settings-decorations', renderDecorations)"></div><span class="package-count" id="decorationCount">0 dekorasi</span></div>
+                    <div id="decorationsGrid" class="packages-grid decoration-grid"></div>
+                    <div id="decorationsEmpty" class="panel empty-state"><div class="empty-icon">D</div><strong>Belum ada dekorasi</strong><span>Tambahkan master dekorasi pertama.</span></div>
+                </section>
+
+                <section class="settings-panel" id="settingsPanelAdditionals" data-settings-panel="additionals" hidden>
+                    <div class="settings-explainer"><div class="settings-explainer-icon">+</div><div><strong>Additional adalah item di luar paket.</strong><span>Subtotal otomatis dihitung dari harga satuan dikali jumlah pesanan.</span></div></div>
+                    <div class="settings-toolbar settings-toolbar-wrap">
+                        <div class="search-box"><span>⌕</span><input type="search" id="additionalCatalogSearch" placeholder="Cari additional..." oninput="scheduleListRender('settings-additional', renderAdditionalCatalog)"></div>
+                        <select id="additionalCategoryFilter" aria-label="Filter kategori additional" onchange="renderAdditionalCatalog()"><option value="all">Semua kategori</option><option value="Alat Pesta">Alat Pesta</option><option value="Dekorasi">Dekorasi</option><option value="MUA & Busana">MUA & Busana</option><option value="Entertainment">Entertainment</option><option value="Lainnya">Lainnya</option></select>
+                        <span class="package-count" id="additionalCatalogCount">0 item</span>
+                    </div>
+                    <div class="panel settings-table-panel">
+                        <div class="table-wrapper"><table class="data-table settings-catalog-table"><thead><tr><th>Item</th><th>Kategori</th><th>Harga</th><th>Satuan</th><th>Status</th><th>Aksi</th></tr></thead><tbody id="additionalCatalogBody"></tbody></table></div>
+                        <div id="additionalCatalogEmpty" class="empty-state"><div class="empty-icon">+</div><strong>Belum ada additional</strong><span>Tambahkan item tambahan pertama.</span></div>
+                    </div>
+                </section>
+
+                <section class="settings-panel" id="settingsPanelVendors" data-settings-panel="vendors" hidden>
+                    <div class="settings-explainer"><div class="settings-explainer-icon">V</div><div><strong>Vendor adalah daftar rekanan.</strong><span>Nama di sini akan tersedia sebagai pilihan pada menu Vendor dan biaya proyek.</span></div></div>
+                    <div class="panel vendor-master-panel"><div class="panel-header"><div><h3>Daftar Nama Vendor</h3><span>Pilih tombol tambah untuk menyimpan vendor langganan.</span></div></div><div id="vendorMasterList" class="vendor-master-list"></div><div id="vendorMasterEmpty" class="empty-state"><strong>Belum ada nama vendor</strong><span>Tambahkan vendor langganan terlebih dahulu.</span></div></div>
+                </section>
+
+                <section class="settings-panel" id="settingsPanelBankAccounts" data-settings-panel="bankAccounts" hidden>
+                    <div class="settings-explainer"><div class="settings-explainer-icon">Rp</div><div><strong>Rekening aktif otomatis tampil di invoice.</strong><span>Simpan nama bank, nomor rekening, dan nama pemilik. Rekening nonaktif tidak akan dimasukkan ke preview maupun PDF.</span></div></div>
+                    <div class="panel bank-account-panel">
+                        <div class="panel-header"><div><h3>Daftar Rekening Pembayaran</h3><span>Aktifkan hanya rekening yang boleh dipakai untuk menerima pembayaran klien.</span></div></div>
+                        <div id="bankAccountList" class="bank-account-list"></div>
+                        <div id="bankAccountEmpty" class="empty-state"><div class="empty-icon">Rp</div><strong>Belum ada rekening</strong><span>Tambahkan rekening pembayaran pertama.</span></div>
+                    </div>
+                </section>
+
+                <section class="settings-panel" id="settingsPanelDocumentSettings" data-settings-panel="documentSettings" hidden>
+                    <div class="settings-explainer"><div class="settings-explainer-icon">D</div><div><strong>Identitas untuk Invoice &amp; Kwitansi.</strong><span>Alamat dan kontak tampil di invoice. Nama lengkap serta tanda tangan digunakan sebagai penerima pada invoice dan kwitansi.</span></div></div>
+                    <form class="panel document-settings-form" id="documentSettingsForm" onsubmit="saveDocumentSettings(event)">
+                        <div class="panel-header"><div><h3>Informasi Dokumen</h3><span>Data ini berlaku untuk seluruh preview, PDF invoice, dan kwitansi.</span></div></div>
+                        <div class="document-settings-grid">
+                            <label class="form-group full"><span>Alamat</span><textarea id="documentCompanyAddress" rows="2" placeholder="Alamat lengkap perusahaan"></textarea></label>
+                            <label class="form-group"><span>Nomor Telepon</span><input id="documentCompanyPhone" type="tel" placeholder="Contoh: 0812 3456 7890"></label>
+                            <label class="form-group"><span>Email</span><input id="documentCompanyEmail" type="email" placeholder="Contoh: halo@onedecoration.com"></label>
+                            <label class="form-group full"><span>Nama Lengkap Penandatangan</span><input id="documentSignerName" type="text" placeholder="Nama penerima invoice dan kwitansi"></label>
+                            <div class="form-group full document-signature-field">
+                                <span>Gambar Tanda Tangan</span>
+                                <input class="document-signature-input" id="documentSignatureFile" type="file" accept="image/png,image/jpeg,image/webp" onchange="updateDocumentSignatureSelection(this)">
+                                <label class="document-signature-picker" for="documentSignatureFile"><strong>Pilih Gambar</strong><span id="documentSignatureFileName">Belum ada gambar dipilih</span></label>
+                                <div class="document-signature-preview" id="documentSignaturePreview" hidden><img id="documentSignaturePreviewImage" alt="Preview tanda tangan"><button type="button" onclick="removeDocumentSignature()">Hapus tanda tangan</button></div>
+                                <small class="field-hint">PNG, JPG, atau WebP. Gambar otomatis dikompres sebelum disimpan dan dipakai pada invoice serta kwitansi.</small>
+                            </div>
+                            <label class="form-group full"><span>Keterangan Bawah Dokumen</span><textarea id="documentFooterNote" rows="3" placeholder="Contoh: Terima kasih telah mempercayakan acara Anda kepada kami."></textarea><small class="field-hint">Keterangan ini terpisah dari catatan setiap invoice.</small></label>
+                        </div>
+                        <div class="document-settings-actions"><button class="primary-button" type="submit">Simpan Pengaturan</button></div>
+                    </form>
+                </section>
+
+                <section class="settings-panel" id="settingsPanelExpenseCategories" data-settings-panel="expenseCategories" hidden>
+                    <div class="settings-explainer"><div class="settings-explainer-icon">Rp</div><div><strong>Kelola kategori pengeluaran yang sering dipakai.</strong><span>Kategori aktif akan tersedia saat mencatat pengeluaran. Kategori manual tetap bisa ditulis langsung dari menu Pengeluaran.</span></div></div>
+                    <div class="settings-toolbar"><div class="search-box"><span>⌕</span><input type="search" id="expenseCategorySearch" placeholder="Cari kategori pengeluaran..." oninput="scheduleListRender('settings-expense-categories', renderExpenseCategories)"></div><span class="package-count" id="expenseCategoryCount">0 kategori</span></div>
+                    <div class="panel expense-category-panel">
+                        <div id="expenseCategoryList" class="expense-category-list"></div>
+                        <div id="expenseCategoryEmpty" class="empty-state"><div class="empty-icon">Rp</div><strong>Belum ada kategori pengeluaran</strong><span>Tambahkan kategori pertama untuk dipakai saat mencatat biaya.</span></div>
+                    </div>
+                </section>
+            </div>
+
+
+            <!-- =====================
+                 EXPENSE MODALS
+            ====================== -->
+
+            <div id="expenseModal" class="modal-overlay">
+                <div class="modal modal-wide expense-editor-modal">
+                    <div class="modal-header">
+                        <div><h3 id="expenseModalTitle">Tambah Pengeluaran</h3><span>Satu tanggal dapat berisi beberapa transaksi pengeluaran.</span></div>
+                        <button class="modal-close" type="button" onclick="closeExpenseModal()">×</button>
+                    </div>
+                    <form id="expenseForm" onsubmit="saveExpense(event)">
+                        <input type="hidden" id="expenseId">
+                        <div class="expense-locked-project" id="expenseLockedProject" hidden>
+                            <span>PENGELUARAN UNTUK PROYEK</span>
+                            <div><strong id="expenseLockedProjectName">Nama proyek</strong><small id="expenseLockedProjectMeta">Klien · tanggal acara</small></div>
+                        </div>
+                        <div class="expense-date-section">
+                            <label class="form-group"><span>Tanggal Pengeluaran *</span><input type="date" id="expenseDate" required></label>
+                            <div class="expense-batch-copy"><strong id="expenseBatchHeading">Rincian pengeluaran</strong><small>Setiap rincian akan tersimpan sebagai satu data dan satu baris tersendiri.</small></div>
+                        </div>
+                        <div id="expenseRowsContainer" class="expense-entry-list"></div>
+                        <button class="secondary-button expense-add-row" id="expenseAddRowButton" type="button" onclick="addExpenseRow()">+ Tambah Pengeluaran Lagi</button>
+                        <div class="expense-form-total"><span>Total pengeluaran pada tanggal ini</span><strong id="expenseFormTotal">Rp. 0</strong></div>
+                        <div class="modal-footer">
+                            <button class="secondary-button" type="button" onclick="closeExpenseModal()">Batal</button>
+                            <button class="primary-button" type="submit">Simpan Pengeluaran</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <div id="expenseCategoryModal" class="modal-overlay">
+                <div class="modal settings-editor-modal">
+                    <div class="modal-header">
+                        <div><h3 id="expenseCategoryModalTitle">Tambah Kategori Pengeluaran</h3><span>Simpan kategori agar dapat dipilih saat mencatat biaya.</span></div>
+                        <button class="modal-close" type="button" onclick="closeExpenseCategoryModal()">×</button>
+                    </div>
+                    <form id="expenseCategoryForm" onsubmit="saveExpenseCategory(event)">
+                        <input type="hidden" id="expenseCategoryId">
+                        <div class="form-grid">
+                            <div class="form-group full"><label for="expenseCategoryName">Nama Kategori *</label><input id="expenseCategoryName" type="text" required placeholder="Contoh: Transportasi"></div>
+                            <label class="settings-active-toggle full"><input type="checkbox" id="expenseCategoryActive" checked><span><strong>Kategori aktif</strong><small>Tampilkan kategori ini pada form pengeluaran.</small></span></label>
+                        </div>
+                        <div class="modal-footer">
+                            <button class="secondary-button" type="button" onclick="closeExpenseCategoryModal()">Batal</button>
+                            <button class="primary-button" type="submit">Simpan Kategori</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+
+            <!-- =====================
+                 PACKAGE MODAL
+            ====================== -->
+
+            <div id="packageModal" class="modal-overlay">
+                <div class="modal modal-wide settings-editor-modal">
+                    <div class="modal-header">
+                        <div>
+                            <h3 id="packageModalTitle">Tambah Paket</h3>
+                            <span>Isi harga dan pilihan layanan yang diterima klien.</span>
+                        </div>
+                        <button class="modal-close" type="button" onclick="closePackageModal()">×</button>
+                    </div>
+
+                    <form id="packageForm" onsubmit="savePackage(event)">
+                        <input type="hidden" id="packageId">
+                        <div class="form-grid package-form-grid">
+                            <div class="form-group full" id="packageNameGroup"><label for="packageName">Nama Paket *</label><input type="text" id="packageName" placeholder="Contoh: Paket Wedding Signature" required oninput="clearPackageNameError()"><small class="field-validation" id="packageNameError" hidden></small><small class="field-hint">Langsung gunakan nama paket yang akan dilihat klien.</small></div>
+                            <div class="form-group"><label for="packageType">Jenis Paket *</label><div class="package-custom-select" id="packageTypeDropdown"><select id="packageType" required hidden><option value="all_inclusive">All Inclusive</option><option value="without_venue">Tanpa Venue</option><option value="without_venue_catering">Tanpa Venue & Catering</option></select><button class="package-select-trigger" type="button" aria-haspopup="listbox" aria-expanded="false" onclick="togglePackageSelect('packageType', event)"><span id="packageTypeLabel">All Inclusive</span><i aria-hidden="true"></i></button><div class="package-select-menu" id="packageTypeMenu" role="listbox"><button class="active" type="button" data-value="all_inclusive" onclick="choosePackageSelect('packageType', 'all_inclusive')">All Inclusive</button><button type="button" data-value="without_venue" onclick="choosePackageSelect('packageType', 'without_venue')">Tanpa Venue</button><button type="button" data-value="without_venue_catering" onclick="choosePackageSelect('packageType', 'without_venue_catering')">Tanpa Venue & Catering</button></div></div><small class="field-hint">Pilihan venue otomatis disembunyikan untuk paket tanpa venue.</small></div>
+                            <div class="form-group" id="packageCateringGroup"><label for="packageCateringPortions">Jumlah Porsi Catering *</label><input type="number" id="packageCateringPortions" min="1" step="1" placeholder="Contoh: 100"><small class="field-hint">Hanya muncul jika paket menyertakan catering.</small></div>
+
+                            <section class="package-config-section full" id="packageVenueSection">
+                                <div class="package-config-heading"><div><span>PILIHAN VENUE · OPSIONAL</span><strong>Bagaimana venue dan harganya ditawarkan?</strong></div></div>
+                                <div class="form-group package-config-mode"><label for="packageVenueMode">Model Harga Venue</label><div class="package-custom-select" id="packageVenueModeDropdown"><select id="packageVenueMode" hidden><option value="multiple_same_price">Pilihan venue, satu harga paket</option><option value="multiple_priced">Setiap venue punya harga berbeda</option></select><button class="package-select-trigger" type="button" aria-haspopup="listbox" aria-expanded="false" onclick="togglePackageSelect('packageVenueMode', event)"><span id="packageVenueModeLabel">Pilihan venue, satu harga paket</span><i aria-hidden="true"></i></button><div class="package-select-menu" id="packageVenueModeMenu" role="listbox"><button class="active" type="button" data-value="multiple_same_price" onclick="choosePackageSelect('packageVenueMode', 'multiple_same_price')">Pilihan venue, satu harga paket</button><button type="button" data-value="multiple_priced" onclick="choosePackageSelect('packageVenueMode', 'multiple_priced')">Setiap venue punya harga berbeda</button></div></div><small class="field-hint" id="packageVenueModeHint">Klien memilih salah satu venue dengan harga paket yang sama.</small></div>
+                                <div class="form-group package-context-price" id="packageVenueSharedPriceGroup"><label for="packageVenueSharedPrice">Harga Paket untuk Semua Venue *</label><div class="currency-input"><span>Rp</span><input type="text" inputmode="numeric" id="packageVenueSharedPrice" placeholder="28.000.000"></div><small class="field-hint">Satu harga yang berlaku untuk semua pilihan venue.</small></div>
+                                <div class="package-option-list" id="packageVenuesList"></div>
+                                <button class="package-add-option" id="addPackageVenueButton" type="button" onclick="addPackageVenueRow()">+ Tambah Venue</button>
+                            </section>
+
+                            <section class="package-config-section full" id="packageCategorySection" hidden>
+                                <div class="package-config-heading"><div><span>KATEGORI PAKET · OPSIONAL</span><strong>Apakah paket ini mempunyai beberapa kategori?</strong></div></div>
+                                <div class="form-group package-config-mode"><label for="packageCategoryMode">Model Paket</label><div class="package-custom-select" id="packageCategoryModeDropdown"><select id="packageCategoryMode" hidden><option value="none">Tanpa kategori paket</option><option value="categorized">Pakai kategori paket</option></select><button class="package-select-trigger" type="button" aria-haspopup="listbox" aria-expanded="false" onclick="togglePackageSelect('packageCategoryMode', event)"><span id="packageCategoryModeLabel">Tanpa kategori paket</span><i aria-hidden="true"></i></button><div class="package-select-menu" id="packageCategoryModeMenu" role="listbox"><button class="active" type="button" data-value="none" onclick="choosePackageSelect('packageCategoryMode', 'none')">Tanpa kategori paket</button><button type="button" data-value="categorized" onclick="choosePackageSelect('packageCategoryMode', 'categorized')">Pakai kategori paket</button></div></div><small class="field-hint">Gunakan kategori jika satu nama paket memiliki beberapa pilihan harga.</small></div>
+                                <div class="form-group package-context-price" id="packageCategorySinglePriceGroup"><label for="packageCategorySinglePrice">Harga Paket *</label><div class="currency-input"><span>Rp</span><input type="text" inputmode="numeric" id="packageCategorySinglePrice" placeholder="28.000.000"></div></div>
+                                <div class="package-option-list" id="packageCategoriesList" hidden></div>
+                                <button class="package-add-option" id="addPackageCategoryButton" type="button" onclick="addPackageCategoryRow()" hidden>+ Tambah Kategori Paket</button>
+                            </section>
+
+                            <div class="form-group full"><label for="packageDescription">Deskripsi</label><textarea id="packageDescription" rows="2" placeholder="Contoh: Paket intimate lengkap untuk acara maksimal 4 jam."></textarea></div>
+
+                            <div class="form-group full">
+                                <label for="packageServices">Isi Paket *</label>
+                                <textarea id="packageServices" rows="7" placeholder="Makeup & busana&#10;Dokumentasi&#10;Entertainment&#10;Dessert" required></textarea>
+                                <small class="field-hint">Tulis satu fasilitas per baris. Baris ini otomatis masuk ke detail proyek.</small>
+                            </div>
+                            <div class="form-group full"><label for="packageExclusions">Belum Termasuk / Catatan</label><textarea id="packageExclusions" rows="3" placeholder="Contoh: Belum termasuk tenda dan alat pesta."></textarea></div>
+                            <label class="settings-active-toggle full"><input type="checkbox" id="packageActive" checked><span><strong>Paket aktif</strong><small>Tampilkan paket ini saat membuat proyek baru.</small></span></label>
+                        </div>
+
+                        <div class="settings-form-tip"><strong>Catatan harga</strong><span>Tidak ada harga dasar global. Harga diambil dari pilihan venue, harga paket tunggal, atau setiap kategori paket yang dibuat.</span></div>
+
+                        <div class="modal-footer">
+                            <button type="button" class="secondary-button" onclick="closePackageModal()">Batal</button>
+                            <button type="submit" class="primary-button">Simpan Paket</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <div id="decorationModal" class="modal-overlay">
+                <div class="modal modal-wide settings-editor-modal">
+                    <div class="modal-header">
+                        <div><h3 id="decorationModalTitle">Tambah Dekorasi</h3><span>Simpan master dekorasi dan seluruh item yang termasuk.</span></div>
+                        <button class="modal-close" type="button" onclick="closeDecorationModal()">×</button>
+                    </div>
+                    <form id="decorationForm" onsubmit="saveDecoration(event)">
+                        <input type="hidden" id="decorationId">
+                        <div class="form-grid">
+                            <div class="form-group"><label for="decorationName">Nama Dekorasi *</label><input id="decorationName" type="text" required placeholder="Contoh: Peony"></div>
+                            <div class="form-group"><label for="decorationPrice">Harga Jika Dijual Terpisah *</label><div class="currency-input"><span>Rp</span><input id="decorationPrice" type="text" inputmode="numeric" required placeholder="9.000.000"></div></div>
+                            <div class="form-group full"><label for="decorationWidth">Ukuran Pelaminan</label><input id="decorationWidth" type="text" placeholder="Contoh: 6 m atau 10–12 m"></div>
+                            <div class="form-group full"><label for="decorationDescription">Deskripsi Singkat</label><textarea id="decorationDescription" rows="2" placeholder="Contoh: Dekorasi wedding indoor atau outdoor."></textarea></div>
+                            <div class="form-group full"><label for="decorationItems">Item yang Termasuk *</label><textarea id="decorationItems" rows="8" required placeholder="Pelaminan 6 m&#10;Sofa pelaminan&#10;Set akad&#10;Standing bunga 4 pcs&#10;Dekorasi pintu masuk"></textarea><small class="field-hint">Tulis satu item per baris.</small></div>
+                            <label class="settings-active-toggle full"><input type="checkbox" id="decorationActive" checked><span><strong>Dekorasi aktif</strong><small>Tampilkan dekorasi ini di katalog.</small></span></label>
+                        </div>
+                        <div class="modal-footer"><button type="button" class="secondary-button" onclick="closeDecorationModal()">Batal</button><button type="submit" class="primary-button">Simpan Dekorasi</button></div>
+                    </form>
+                </div>
+            </div>
+
+            <div id="additionalCatalogModal" class="modal-overlay">
+                <div class="modal settings-editor-modal">
+                    <div class="modal-header"><div><h3 id="additionalCatalogModalTitle">Tambah Additional</h3><span>Atur harga dan cara menghitung item tambahan.</span></div><button class="modal-close" type="button" onclick="closeAdditionalCatalogModal()">×</button></div>
+                    <form id="additionalCatalogForm" onsubmit="saveAdditionalCatalog(event)">
+                        <input type="hidden" id="additionalCatalogId">
+                        <div class="form-grid">
+                            <div class="form-group full"><label for="additionalCatalogName">Nama Item *</label><input id="additionalCatalogName" type="text" required placeholder="Contoh: Kursi Futura"></div>
+                            <div class="form-group"><label for="additionalCatalogCategory">Kategori *</label><select id="additionalCatalogCategory" required><option value="Alat Pesta">Alat Pesta</option><option value="Dekorasi">Dekorasi</option><option value="MUA & Busana">MUA & Busana</option><option value="Entertainment">Entertainment</option><option value="Lainnya">Lainnya</option></select></div>
+                            <div class="form-group"><label for="additionalCatalogUnit">Satuan *</label><div class="editable-unit-select" id="additionalCatalogUnitCombobox"><input id="additionalCatalogUnit" type="text" required autocomplete="off" role="combobox" aria-autocomplete="list" aria-controls="additionalCatalogUnitMenu" aria-expanded="false" placeholder="Pilih atau ketik satuan" onfocus="openAdditionalUnitMenu()" oninput="filterAdditionalUnitOptions()" onkeydown="handleAdditionalUnitKeydown(event)"><button class="editable-unit-toggle" type="button" aria-label="Buka pilihan satuan" onclick="toggleAdditionalUnitMenu(event)"><i aria-hidden="true"></i></button><div class="editable-unit-menu" id="additionalCatalogUnitMenu" role="listbox"></div></div></div>
+                            <div class="form-group full"><label for="additionalCatalogPrice">Harga Satuan *</label><div class="currency-input"><span>Rp</span><input id="additionalCatalogPrice" type="text" inputmode="numeric" required placeholder="15.000"></div><small class="field-hint">Subtotal di proyek otomatis dihitung dari harga satuan × jumlah.</small></div>
+                            <div class="form-group full"><label for="additionalCatalogNotes">Deskripsi</label><textarea id="additionalCatalogNotes" rows="3" placeholder="Tuliskan rincian atau isi additional yang akan tampil pada invoice."></textarea></div>
+                            <label class="settings-active-toggle full"><input type="checkbox" id="additionalCatalogActive" checked><span><strong>Item aktif</strong><small>Tampilkan additional ini saat membuat proyek.</small></span></label>
+                        </div>
+                        <div class="settings-form-tip"><strong>Contoh pengisian</strong><span>Kursi Futura · Alat Pesta · Rp15.000 · per pcs. Di proyek, 100 pcs otomatis menjadi Rp1.500.000.</span></div>
+                        <div class="modal-footer"><button type="button" class="secondary-button" onclick="closeAdditionalCatalogModal()">Batal</button><button type="submit" class="primary-button">Simpan Additional</button></div>
+                    </form>
+                </div>
+            </div>
+
+            <div id="vendorMasterModal" class="modal-overlay">
+                <div class="modal">
+                    <div class="modal-header">
+                        <div><h3 id="vendorMasterModalTitle">Tambah Nama Vendor</h3><span>Simpan vendor agar dapat dipilih tanpa mengetik ulang.</span></div>
+                        <button class="modal-close" type="button" onclick="closeVendorMasterModal()">×</button>
+                    </div>
+                    <form id="vendorMasterForm" onsubmit="saveVendorMaster(event)">
+                        <input type="hidden" id="vendorMasterId">
+                        <div class="form-grid">
+                            <div class="form-group full"><label for="vendorMasterName">Nama Vendor *</label><input id="vendorMasterName" type="text" required placeholder="Contoh: Dekorasi Mawar"></div>
+                            <div class="form-group full"><label for="vendorMasterContact">Kontak</label><input id="vendorMasterContact" type="text" placeholder="Nomor WhatsApp"></div>
+                        </div>
+                        <div class="modal-footer"><button type="button" class="secondary-button" onclick="closeVendorMasterModal()">Batal</button><button type="submit" class="primary-button">Simpan Vendor</button></div>
+                    </form>
+                </div>
+            </div>
+
+            <div id="bankAccountModal" class="modal-overlay">
+                <div class="modal settings-editor-modal">
+                    <div class="modal-header">
+                        <div><h3 id="bankAccountModalTitle">Tambah Rekening</h3><span>Rekening aktif otomatis dicantumkan pada invoice.</span></div>
+                        <button class="modal-close" type="button" onclick="closeBankAccountModal()">×</button>
+                    </div>
+                    <form id="bankAccountForm" onsubmit="saveBankAccount(event)">
+                        <input type="hidden" id="bankAccountId">
+                        <div class="form-grid">
+                            <div class="form-group full"><label for="bankAccountBankName">Nama Bank *</label><input id="bankAccountBankName" type="text" required placeholder="Contoh: BCA"></div>
+                            <div class="form-group"><label for="bankAccountNumber">Nomor Rekening *</label><input id="bankAccountNumber" type="text" inputmode="numeric" required placeholder="Contoh: 1234567890"></div>
+                            <div class="form-group"><label for="bankAccountHolder">Atas Nama *</label><input id="bankAccountHolder" type="text" required placeholder="Contoh: One Decoration"></div>
+                            <label class="settings-active-toggle full"><input type="checkbox" id="bankAccountActive" checked><span><strong>Rekening aktif</strong><small>Tampilkan rekening ini pada preview dan PDF invoice.</small></span></label>
+                        </div>
+                        <div class="modal-footer"><button type="button" class="secondary-button" onclick="closeBankAccountModal()">Batal</button><button type="submit" class="primary-button">Simpan Rekening</button></div>
+                    </form>
+                </div>
+            </div>
+
+            <footer class="app-footer">
+                Copyright © 2026 <strong>Daysheet</strong>
+            </footer>
+
+        </section>
+
+    </main>
+
+
+    <div id="projectPaymentHistoryModal" class="modal-overlay">
+        <div class="modal modal-wide project-history-modal">
+            <div class="modal-header">
+                <div><h3 id="projectPaymentHistoryTitle">Riwayat Proyek</h3><span id="projectHistorySubtitle">Pengeluaran dan pembayaran untuk proyek ini.</span></div>
+                <button class="modal-close" type="button" onclick="closeProjectPaymentHistory()">×</button>
+            </div>
+            <div class="project-history-tabs" role="tablist" aria-label="Jenis riwayat proyek">
+                <button class="project-history-tab active" id="projectExpenseHistoryTab" type="button" role="tab" aria-selected="true" onclick="switchProjectHistoryTab('expenses')">Riwayat Pengeluaran</button>
+                <button class="project-history-tab" id="projectPaymentHistoryTab" type="button" role="tab" aria-selected="false" onclick="switchProjectHistoryTab('payments')">Riwayat Bayar Klien</button>
+                <button class="project-history-tab" id="projectVendorPaymentHistoryTab" type="button" role="tab" aria-selected="false" onclick="switchProjectHistoryTab('vendorPayments')">Riwayat Pembayaran Vendor</button>
+            </div>
+            <section class="project-history-panel active" id="projectExpenseHistoryPanel">
+                <div class="table-wrapper"><table class="data-table"><thead><tr><th>Tanggal</th><th>Kategori</th><th>Deskripsi</th><th>Nominal</th><th>Bukti</th><th>Aksi</th></tr></thead><tbody id="projectExpenseHistoryBody"></tbody></table></div>
+                <div id="projectExpenseHistoryEmpty" class="empty-state"><strong>Belum ada pengeluaran proyek</strong><span>Tambahkan pengeluaran dari tombol pada menu Proyek.</span></div>
+            </section>
+            <section class="project-history-panel" id="projectPaymentHistoryPanel" hidden>
+                <div class="table-wrapper"><table class="data-table"><thead><tr><th>Tanggal</th><th>Jenis</th><th>Nominal</th><th>Bukti</th><th>Keterangan</th><th>Aksi</th></tr></thead><tbody id="projectPaymentHistoryBody"></tbody></table></div>
+                <div id="projectPaymentHistoryEmpty" class="empty-state"><strong>Belum ada pembayaran customer</strong></div>
+            </section>
+            <section class="project-history-panel" id="projectVendorPaymentHistoryPanel" hidden>
+                <div class="table-wrapper"><table class="data-table"><thead><tr><th>Tanggal</th><th>Vendor</th><th>Jenis</th><th>Nominal</th><th>Metode</th><th>Bukti</th><th>Keterangan</th><th>Aksi</th></tr></thead><tbody id="projectVendorPaymentHistoryBody"></tbody></table></div>
+                <div id="projectVendorPaymentHistoryEmpty" class="empty-state"><strong>Belum ada pembayaran vendor</strong><span>Pembayaran vendor yang terkait proyek ini akan muncul di sini.</span></div>
+            </section>
+        </div>
+    </div>
+
+
+    <!-- =====================
+         INVOICE MODAL (FORM)
+    ====================== -->
+    <div id="invoiceModal" class="modal-overlay">
+        <div class="modal modal-wide">
+            <div class="modal-header">
+                <div>
+                    <h3 id="invoiceModalTitle">Edit Invoice</h3>
+                    <span>Atur jatuh tempo dan informasi pembayaran invoice.</span>
+                </div>
+                <button class="modal-close" type="button" onclick="closeInvoiceModal()">×</button>
+            </div>
+
+            <form id="invoiceForm" onsubmit="saveInvoice(event)">
+                <input type="hidden" id="invoiceId">
+
+                <div class="form-grid">
+                    <!-- PILIH PROYEK -->
+                    <div class="form-group full">
+                        <label for="invoiceProject">Pilih Proyek / Acara *</label>
+                        <select id="invoiceProject" onchange="onInvoiceProjectChange()" required>
+                            <option value="">Pilih Proyek</option>
+                        </select>
+                    </div>
+
+                    <!-- NO INVOICE -->
+                    <div class="form-group">
+                        <label for="invoiceNumber">Nomor Invoice *</label>
+                        <input type="text" id="invoiceNumber" placeholder="INV-202608-001" required>
+                    </div>
+
+                    <!-- TANGGAL ACARA -->
+                    <div class="form-group">
+                        <label for="invoiceEventDate">Tanggal Acara</label>
+                        <input type="date" id="invoiceEventDate" readonly>
+                    </div>
+
+                    <!-- JATUH TEMPO -->
+                    <div class="form-group">
+                        <label for="invoiceDueDate">Jatuh Tempo</label>
+                        <input type="date" id="invoiceDueDate" onchange="updateInvoiceDueStatus()">
+                    </div>
+
+                    <div class="form-group" id="invoiceDueDistanceGroup" hidden>
+                        <label for="invoiceDueDistance">Sisa Waktu Jatuh Tempo</label>
+                        <input type="text" id="invoiceDueDistance" readonly>
+                    </div>
+
+                    <div class="form-group" id="invoiceProjectStatusGroup">
+                        <label for="invoiceProjectStatus">Status Proyek</label>
+                        <input type="text" id="invoiceProjectStatus" readonly>
+                    </div>
+
+                    <!-- INFO KLIEN OTOMATIS -->
+                    <div class="form-group full">
+                        <div class="invoice-client-preview" id="invoiceClientPreview">
+                            <span>Pilih proyek untuk memuat data klien, paket, dan rincian pesanan.</span>
+                        </div>
+                    </div>
+
+                    <!-- RINCIAN HARGA OTOMATIS -->
+                    <div class="form-group full">
+                        <div class="price-summary-box" id="invoicePricePreview">
+                            <div class="summary-line"><span>Harga Paket:</span><strong id="invSummaryPackage">Rp. 0</strong></div>
+                            <div class="summary-line"><span>Total Dekorasi:</span><strong id="invSummaryDecoration">+ Rp. 0</strong></div>
+                            <div class="summary-line"><span>Total Additional:</span><strong id="invSummaryAdditional">+ Rp. 0</strong></div>
+                            <div class="summary-line"><span>Diskon:</span><strong id="invSummaryDiscount">- Rp. 0</strong></div>
+                            <div class="summary-line total-line"><span>Total Tagihan:</span><strong id="invSummaryTotal">Rp. 0</strong></div>
+                            <div class="summary-line"><span>Telah Dibayar:</span><strong class="text-success" id="invSummaryPaid">Rp. 0</strong></div>
+                            <div class="summary-line remaining-line"><span>Sisa Tagihan:</span><strong class="text-danger" id="invSummaryRemaining">Rp. 0</strong></div>
+                        </div>
+                    </div>
+
+                    <!-- REKENING & PEMBAYARAN -->
+                    <div class="form-group full">
+                        <label>Rekening Pembayaran Aktif</label>
+                        <div class="invoice-account-preview" id="invoiceBankAccountsPreview">
+                            <span>Rekening aktif akan diambil otomatis dari menu Setting.</span>
+                        </div>
+                        <small class="field-hint">Hanya rekening berstatus aktif yang akan tampil di preview dan PDF invoice.</small>
+                    </div>
+
+                    <!-- CATATAN INVOICE -->
+                    <div class="form-group full">
+                        <label for="invoiceNotes">Catatan / Syarat Ketentuan</label>
+                        <textarea id="invoiceNotes" rows="2" placeholder="Harap melakukan konfirmasi setelah melakukan transfer."></textarea>
+                    </div>
+                </div>
+
+                <div class="modal-footer">
+                    <button type="button" class="secondary-button" onclick="closeInvoiceModal()">Batal</button>
+                    <button type="submit" class="primary-button">Simpan Invoice</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+
+    <!-- =====================
+         INVOICE VIEW / PRINT MODAL
+    ====================== -->
+    <div id="invoiceViewModal" class="modal-overlay">
+        <div class="modal modal-sheet">
+            <div class="modal-header modal-no-print">
+                <div>
+                    <h3>Preview Invoice</h3>
+                    <span>Tampilan dokumen invoice siap cetak / PDF.</span>
+                </div>
+                <div class="modal-header-actions">
+                    <button type="button" class="secondary-button" onclick="shareInvoicePDF('', this)">Kirim WhatsApp</button>
+                    <button type="button" class="primary-button" onclick="downloadInvoicePDF()">Download PDF</button>
+                    <button class="modal-close" type="button" onclick="closeInvoiceViewModal()">×</button>
+                </div>
+            </div>
+
+            <!-- PRINTABLE SHEET -->
+            <div class="invoice-sheet" id="invoicePrintArea">
+                <!-- DYNAMICALLY POPULATED -->
+            </div>
+        </div>
+    </div>
+
+
+    <!-- =====================
+         SCHEDULE MODAL (FORM)
+    ====================== -->
+    <div id="scheduleModal" class="modal-overlay">
+        <div class="modal">
+            <div class="modal-header">
+                <div>
+                    <h3 id="scheduleModalTitle">Tambah Jadwal</h3>
+                    <span>Atur agenda, survey, fitting, atau meeting proyek.</span>
+                </div>
+                <button class="modal-close" type="button" onclick="closeScheduleModal()">×</button>
+            </div>
+
+            <form id="scheduleForm" onsubmit="saveSchedule(event)">
+                <input type="hidden" id="scheduleId">
+
+                <div class="form-grid">
+                    <div class="form-group full">
+                        <label for="scheduleTitle">Judul Agenda / Pekerjaan *</label>
+                        <input type="text" id="scheduleTitle" placeholder="Contoh: Technical Meeting Vendor Dekorasi" required>
+                    </div>
+
+                    <div class="form-group full">
+                        <label for="scheduleProject">Proyek Terkait (Opsional)</label>
+                        <select id="scheduleProject" data-searchable="true" data-search-placeholder="Cari nama proyek atau klien...">
+                            <option value="">Tanpa proyek / agenda umum</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group full">
+                        <label for="scheduleDate">Tanggal *</label>
+                        <input type="date" id="scheduleDate" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="scheduleCategory">Kategori</label>
+                        <select id="scheduleCategory">
+                            <option value="Survey">Survey Lokasi</option>
+                            <option value="Fitting">Fitting Baju</option>
+                            <option value="Meeting">Technical Meeting</option>
+                            <option value="Vendor">Koordinasi Vendor</option>
+                            <option value="Dekorasi">Loading / Dekorasi</option>
+                            <option value="Acara">Hari H / Resepsi</option>
+                            <option value="Lainnya">Lainnya</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group full">
+                        <label for="scheduleLocation">Lokasi</label>
+                        <div class="project-location-picker-field">
+                            <input type="text" id="scheduleLocation" placeholder="Contoh: Grand Ballroom / Butik MUA" oninput="handleScheduleLocationManualInput()">
+                            <button class="secondary-button project-map-picker-button" type="button" onclick="openScheduleMapPicker()">
+                                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.1 7-12a7 7 0 1 0-14 0c0 5.9 7 12 7 12Z"/><circle cx="12" cy="9" r="2.5"/></svg>
+                                Pilih dari Peta
+                            </button>
+                        </div>
+                        <input type="hidden" id="scheduleLocationLatitude">
+                        <input type="hidden" id="scheduleLocationLongitude">
+                        <input type="hidden" id="scheduleLocationPlaceId">
+                        <input type="hidden" id="scheduleLocationMapsUrl">
+                        <div class="project-location-result" id="scheduleLocationResult" hidden>
+                            <span><i aria-hidden="true"></i><b>Titik peta tersimpan</b></span>
+                            <a id="scheduleLocationMapsLink" href="#" target="_blank" rel="noopener noreferrer">Buka titik lokasi</a>
+                            <button type="button" onclick="clearScheduleMapLocation()">Hapus titik</button>
+                        </div>
+                    </div>
+
+                    <div class="form-group full">
+                        <label for="scheduleNotes">Catatan Tambahan</label>
+                        <textarea id="scheduleNotes" rows="3" placeholder="Catatan, PIC, perlengkapan, atau instruksi khusus"></textarea>
+                    </div>
+                </div>
+
+                <div class="modal-footer">
+                    <button type="button" class="secondary-button" onclick="closeScheduleModal()">Batal</button>
+                    <button type="submit" class="primary-button">Simpan Jadwal</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div id="scheduleDayModal" class="modal-overlay" onclick="if (event.target === this) closeScheduleDay()">
+        <div class="modal modal-wide schedule-day-modal">
+            <div class="modal-header schedule-day-header">
+                <div>
+                    <span class="eyebrow" id="scheduleDayEyebrow">AGENDA HARIAN</span>
+                    <h3 id="scheduleDayTitle">Agenda Hari Ini</h3>
+                    <span id="scheduleDaySubtitle">0 agenda</span>
+                </div>
+                <div class="schedule-day-header-actions">
+                    <button class="primary-button" id="scheduleDayAddButton" type="button" onclick="openScheduleForSelectedDay()">+ Tambah Agenda</button>
+                    <button class="modal-close" type="button" onclick="closeScheduleDay()">×</button>
+                </div>
+            </div>
+            <div class="schedule-status-legend" aria-label="Keterangan status agenda">
+                <span><i class="pending"></i> Belum selesai</span>
+                <span><i class="completed"></i> Sudah selesai</span>
+            </div>
+            <div id="scheduleDayContent" class="schedule-day-content"></div>
+            <div id="scheduleDayEmpty" class="empty-state schedule-day-empty">
+                <div class="empty-icon">◷</div>
+                <strong>Belum ada agenda di tanggal ini</strong>
+                <span>Klik “Tambah Agenda” untuk membuat jadwal baru.</span>
+            </div>
+        </div>
+    </div>
+
+    <div id="dashboardDetailModal" class="modal-overlay" onclick="if (event.target === this) closeDashboardDetail()">
+        <div class="modal modal-wide">
+            <div class="modal-header">
+                <div>
+                    <h3 id="dashboardDetailTitle">Detail Dashboard</h3>
+                    <span id="dashboardDetailSubtitle">Rincian data</span>
+                </div>
+                <button class="modal-close" type="button" onclick="closeDashboardDetail()">×</button>
+            </div>
+            <div id="dashboardDetailContent" class="dashboard-detail-content"></div>
+        </div>
+    </div>
+
+    <div class="daysheet-confirm-overlay" id="daysheetMessageOverlay" aria-hidden="true" onclick="if (event.target === this) closeDaysheetMessage()">
+        <div class="daysheet-confirm-dialog daysheet-message-dialog" role="alertdialog" aria-modal="true" aria-labelledby="daysheetMessageTitle" aria-describedby="daysheetMessageText">
+            <div class="daysheet-confirm-icon daysheet-message-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M12 7.5v5.5M12 16.5h.01"></path></svg>
+            </div>
+            <span class="daysheet-confirm-eyebrow">INFORMASI</span>
+            <h3 id="daysheetMessageTitle">Rincian belum lengkap</h3>
+            <p id="daysheetMessageText">Lengkapi data yang masih kosong.</p>
+            <div class="daysheet-confirm-actions daysheet-message-actions">
+                <button class="daysheet-message-close" id="daysheetMessageClose" type="button" onclick="closeDaysheetMessage()">Oke</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="daysheet-confirm-overlay" id="daysheetConfirmOverlay" aria-hidden="true" onclick="if (event.target === this) resolveDeleteConfirmation(false)">
+        <div class="daysheet-confirm-dialog" role="alertdialog" aria-modal="true" aria-labelledby="daysheetConfirmTitle" aria-describedby="daysheetConfirmMessage">
+            <div class="daysheet-confirm-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3m-8 0 1 13h8l1-13M10 11v5m4-5v5"/></svg>
+            </div>
+            <span class="daysheet-confirm-eyebrow">KONFIRMASI</span>
+            <h3 id="daysheetConfirmTitle">Hapus data ini?</h3>
+            <p id="daysheetConfirmMessage">Data yang dihapus tidak dapat dikembalikan.</p>
+            <div class="daysheet-confirm-actions">
+                <button class="secondary-button" id="daysheetConfirmCancel" type="button" onclick="resolveDeleteConfirmation(false)">Batal</button>
+                <button class="daysheet-confirm-delete" id="daysheetConfirmDelete" type="button" onclick="resolveDeleteConfirmation(true)">Ya, Hapus</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="operation-indicator show" id="operationIndicator" role="status" aria-live="polite" aria-hidden="false">
+        <div class="operation-loader-card">
+            <div class="operation-logo-loader" aria-hidden="true">
+                <span class="operation-logo-frame"><img src="logo-daysheet.png" alt="" width="1182" height="1182" decoding="async"></span>
+            </div>
+            <strong id="operationText">Memuat data...</strong>
+            <span class="operation-loader-hint">Mohon tunggu sebentar</span>
+        </div>
+    </div>
+
+    <div class="toast-region" id="toastRegion" aria-live="polite" aria-atomic="true"></div>
+
+    <script>
+        (() => {
+            const pages = {
+                dashboard: ["Dashboard", "Ringkasan seluruh proyek kamu"],
+                clients: ["Data Klien", "Kelola seluruh data klien dan pelanggan"],
+                projects: ["Proyek", "Kelola proyek dan pekerjaan klien"],
+                payments: ["Pembayaran", "Kelola DP, cicilan, dan pelunasan klien"],
+                vendors: ["Vendor", "Kelola vendor yang terlibat dalam proyek"],
+                expenses: ["Pengeluaran", "Catat biaya umum dan biaya setiap proyek"],
+                invoices: ["Invoice", "Kelola invoice dan tagihan klien"],
+                schedules: ["Jadwal", "Survey, fitting, technical meeting, dan agenda lainnya"],
+                checklist: ["Checklist", "Pantau pekerjaan yang harus diselesaikan"],
+                settings: ["Setting", "Kelola layanan, vendor, dan rekening pembayaran"]
+            };
+            const requested = location.hash.replace("#", "").trim();
+            const pageId = pages[requested] ? requested : "dashboard";
+            document.querySelectorAll(".page").forEach(page => page.classList.toggle("active", page.id === pageId));
+            document.querySelectorAll(".sidebar-menu .menu-item").forEach(item => {
+                item.classList.toggle("active", item.getAttribute("onclick")?.includes(`showPage('${pageId}')`));
+            });
+            document.getElementById("pageTitle").textContent = pages[pageId][0];
+            document.getElementById("pageSubtitle").textContent = pages[pageId][1];
+        })();
+    </script>
+
+    <script src="local-supabase-shim.js"></script>
+    <script src="database.js?v=20260914-additional-description-r1"></script>
+    <script src="app.js?v=20260914-invoice-description-wrap-r1"></script>
+
+</body>
+</html>

@@ -551,6 +551,13 @@ button {
   margin-bottom: 7px;
 }
 
+.account-note {
+  margin: 0;
+  font-size: 12.5px;
+  color: var(--ink-secondary);
+  line-height: 1.5;
+}
+
 .account-fields {
   display: flex;
   flex-direction: column;

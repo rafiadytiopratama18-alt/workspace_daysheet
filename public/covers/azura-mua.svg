@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" fill="none">
+  <defs>
+    <linearGradient id="az-bg" x1="0" y1="0" x2="960" y2="540" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFF1F2"/>
+      <stop offset="55%" stop-color="#FAF5FF"/>
+      <stop offset="100%" stop-color="#FCE7F3"/>
+    </linearGradient>
+    <filter id="az-shadow" x="-10%" y="-10%" width="120%" height="128%">
+      <feDropShadow dx="0" dy="14" stdDeviation="18" flood-color="#4C1D95" flood-opacity="0.09"/>
+    </filter>
+    <clipPath id="az-win">
+      <rect x="72" y="48" width="816" height="444" rx="18"/>
+    </clipPath>
+  </defs>
+  <rect width="960" height="540" fill="url(#az-bg)"/>
+  <g stroke="#E9D5FF" stroke-opacity="0.55" stroke-width="1">
+    <path d="M0 108 H960 M0 216 H960 M0 324 H960 M0 432 H960"/>
+    <path d="M160 0 V540 M320 0 V540 M480 0 V540 M640 0 V540 M800 0 V540"/>
+  </g>
+  <g filter="url(#az-shadow)">
+    <rect x="72" y="48" width="816" height="444" rx="18" fill="#FFFFFF" stroke="#F3E8FF" stroke-width="1.5"/>
+  </g>
+  <g clip-path="url(#az-win)">
+    <rect x="72" y="48" width="184" height="444" fill="#FFFFFF"/>
+    <line x1="256" y1="48" x2="256" y2="492" stroke="#F1F5F9"/>
+    <rect x="94" y="72" width="32" height="32" rx="10" fill="#DB2777"/>
+    <circle cx="110" cy="88" r="7" fill="#FCE7F3"/>
+    <rect x="136" y="79" width="76" height="8" rx="4" fill="#0F172A"/>
+    <rect x="136" y="93" width="50" height="6" rx="3" fill="#94A3B8"/>
+
+    <rect x="90" y="132" width="148" height="34" rx="9" fill="#FDF2F8" stroke="#FBCFE8"/>
+    <circle cx="108" cy="149" r="5" fill="#DB2777"/>
+    <rect x="122" y="145" width="78" height="8" rx="4" fill="#9D174D"/>
+    <circle cx="108" cy="186" r="5" fill="#CBD5E1"/>
+    <rect x="122" y="182" width="86" height="7" rx="3.5" fill="#64748B"/>
+    <circle cx="108" cy="220" r="5" fill="#CBD5E1"/>
+    <rect x="122" y="216" width="68" height="7" rx="3.5" fill="#64748B"/>
+    <circle cx="108" cy="254" r="5" fill="#CBD5E1"/>
+    <rect x="122" y="250" width="92" height="7" rx="3.5" fill="#64748B"/>
+    <circle cx="108" cy="288" r="5" fill="#CBD5E1"/>
+    <rect x="122" y="284" width="74" height="7" rx="3.5" fill="#64748B"/>
+
+    <rect x="256" y="48" width="632" height="56" fill="#FFFFFF"/>
+    <line x1="256" y1="104" x2="888" y2="104" stroke="#F1F5F9"/>
+    <rect x="280" y="68" width="136" height="14" rx="5" fill="#0F172A"/>
+    <rect x="756" y="62" width="108" height="28" rx="9" fill="#DB2777"/>
+    <rect x="774" y="72" width="72" height="8" rx="4" fill="#FFFFFF"/>
+
+    <rect x="256" y="104" width="632" height="388" fill="#FAF9FC"/>
+
+    <!-- Top Cards -->
+    <rect x="280" y="122" width="184" height="74" rx="12" fill="#FFFFFF" stroke="#F1E8F5"/>
+    <rect x="296" y="138" width="66" height="6" rx="3" fill="#94A3B8"/>
+    <rect x="296" y="156" width="60" height="18" rx="5" fill="#DB2777"/>
+
+    <rect x="480" y="122" width="184" height="74" rx="12" fill="#FFFFFF" stroke="#F1E8F5"/>
+    <rect x="496" y="138" width="78" height="6" rx="3" fill="#94A3B8"/>
+    <rect x="496" y="156" width="54" height="18" rx="5" fill="#7C3AED"/>
+
+    <rect x="680" y="122" width="184" height="74" rx="12" fill="#FFFFFF" stroke="#F1E8F5"/>
+    <rect x="696" y="138" width="70" height="6" rx="3" fill="#94A3B8"/>
+    <rect x="696" y="156" width="68" height="18" rx="5" fill="#0F172A"/>
+
+    <!-- Attire & Fitting Gallery Cards -->
+    <rect x="280" y="212" width="356" height="256" rx="12" fill="#FFFFFF" stroke="#F1E8F5"/>
+    <rect x="298" y="228" width="116" height="10" rx="4" fill="#0F172A"/>
+    <rect x="298" y="252" width="152" height="92" rx="10" fill="#FDF2F8"/>
+    <circle cx="374" cy="292" r="22" fill="#F472B6" fill-opacity="0.35"/>
+    <rect x="314" y="324" width="76" height="7" rx="3.5" fill="#9D174D"/>
+    <rect x="466" y="252" width="152" height="92" rx="10" fill="#F5F3FF"/>
+    <circle cx="542" cy="292" r="22" fill="#A78BFA" fill-opacity="0.35"/>
+    <rect x="482" y="324" width="84" height="7" rx="3.5" fill="#5B21B6"/>
+
+    <rect x="298" y="358" width="152" height="92" rx="10" fill="#FFF1F2"/>
+    <circle cx="374" cy="398" r="22" fill="#FB7185" fill-opacity="0.35"/>
+    <rect x="314" y="430" width="82" height="7" rx="3.5" fill="#9F1239"/>
+    <rect x="466" y="358" width="152" height="92" rx="10" fill="#FAF5FF"/>
+    <circle cx="542" cy="398" r="22" fill="#C084FC" fill-opacity="0.35"/>
+    <rect x="482" y="430" width="68" height="7" rx="3.5" fill="#6B21A8"/>
+
+    <!-- Bookings & Payments Sidebar Card -->
+    <rect x="652" y="212" width="212" height="256" rx="12" fill="#FFFFFF" stroke="#F1E8F5"/>
+    <rect x="668" y="228" width="102" height="10" rx="4" fill="#0F172A"/>
+    <rect x="668" y="256" width="180" height="48" rx="9" fill="#FDF2F8"/>
+    <rect x="682" y="268" width="96" height="7" rx="3.5" fill="#9D174D"/>
+    <rect x="682" y="282" width="136" height="6" rx="3" fill="#F472B6"/>
+
+    <rect x="668" y="316" width="180" height="48" rx="9" fill="#F8FAFC" stroke="#E2E8F0"/>
+    <rect x="682" y="328" width="88" height="7" rx="3.5" fill="#334155"/>
+    <rect x="682" y="342" width="118" height="6" rx="3" fill="#94A3B8"/>
+
+    <rect x="668" y="376" width="180" height="48" rx="9" fill="#F8FAFC" stroke="#E2E8F0"/>
+    <rect x="682" y="388" width="104" height="7" rx="3.5" fill="#334155"/>
+    <rect x="682" y="402" width="124" height="6" rx="3" fill="#94A3B8"/>
+  </g>
+</svg>

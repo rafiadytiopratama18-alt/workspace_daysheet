@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" fill="none">
+  <defs>
+    <linearGradient id="in-bg" x1="0" y1="0" x2="960" y2="540" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#EEF2FF"/>
+      <stop offset="55%" stop-color="#F8FAFC"/>
+      <stop offset="100%" stop-color="#E2E8F0"/>
+    </linearGradient>
+    <linearGradient id="in-area" x1="0" y1="220" x2="0" y2="350" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#4F46E5" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#4F46E5" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="in-shadow" x="-10%" y="-10%" width="120%" height="128%">
+      <feDropShadow dx="0" dy="14" stdDeviation="18" flood-color="#0F172A" flood-opacity="0.1"/>
+    </filter>
+    <clipPath id="in-win">
+      <rect x="72" y="48" width="816" height="444" rx="18"/>
+    </clipPath>
+  </defs>
+  <rect width="960" height="540" fill="url(#in-bg)"/>
+  <g stroke="#CBD5E1" stroke-opacity="0.35" stroke-width="1">
+    <path d="M0 108 H960 M0 216 H960 M0 324 H960 M0 432 H960"/>
+    <path d="M160 0 V540 M320 0 V540 M480 0 V540 M640 0 V540 M800 0 V540"/>
+  </g>
+  <g filter="url(#in-shadow)">
+    <rect x="72" y="48" width="816" height="444" rx="18" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5"/>
+  </g>
+  <g clip-path="url(#in-win)">
+    <rect x="72" y="48" width="184" height="444" fill="#0F172A"/>
+    <rect x="94" y="72" width="32" height="32" rx="9" fill="#4F46E5"/>
+    <rect x="104" y="79" width="12" height="18" rx="3" stroke="#FFFFFF" stroke-width="2"/>
+    <rect x="136" y="79" width="76" height="8" rx="4" fill="#F8FAFC"/>
+    <rect x="136" y="93" width="52" height="6" rx="3" fill="#64748B"/>
+
+    <rect x="90" y="132" width="148" height="34" rx="8" fill="#312E81"/>
+    <circle cx="108" cy="149" r="5" fill="#A5B4FC"/>
+    <rect x="122" y="145" width="76" height="8" rx="4" fill="#FFFFFF"/>
+    <circle cx="108" cy="186" r="5" fill="#475569"/>
+    <rect x="122" y="182" width="88" height="7" rx="3.5" fill="#94A3B8"/>
+    <circle cx="108" cy="220" r="5" fill="#475569"/>
+    <rect x="122" y="216" width="74" height="7" rx="3.5" fill="#94A3B8"/>
+    <circle cx="108" cy="254" r="5" fill="#475569"/>
+    <rect x="122" y="250" width="90" height="7" rx="3.5" fill="#94A3B8"/>
+    <circle cx="108" cy="288" r="5" fill="#475569"/>
+    <rect x="122" y="284" width="68" height="7" rx="3.5" fill="#94A3B8"/>
+
+    <rect x="256" y="48" width="632" height="56" fill="#FFFFFF"/>
+    <line x1="256" y1="104" x2="888" y2="104" stroke="#E2E8F0"/>
+    <rect x="280" y="68" width="142" height="14" rx="5" fill="#0F172A"/>
+    <rect x="752" y="63" width="112" height="26" rx="8" fill="#4F46E5"/>
+    <rect x="772" y="72" width="72" height="8" rx="4" fill="#FFFFFF"/>
+
+    <rect x="256" y="104" width="632" height="388" fill="#F8FAFC"/>
+    <rect x="280" y="122" width="184" height="74" rx="12" fill="#FFFFFF" stroke="#E2E8F0"/>
+    <rect x="296" y="138" width="68" height="6" rx="3" fill="#94A3B8"/>
+    <rect x="296" y="156" width="64" height="18" rx="5" fill="#4F46E5"/>
+
+    <rect x="480" y="122" width="184" height="74" rx="12" fill="#FFFFFF" stroke="#E2E8F0"/>
+    <rect x="496" y="138" width="76" height="6" rx="3" fill="#94A3B8"/>
+    <rect x="496" y="156" width="58" height="18" rx="5" fill="#0F172A"/>
+
+    <rect x="680" y="122" width="184" height="74" rx="12" fill="#FFFFFF" stroke="#E2E8F0"/>
+    <rect x="696" y="138" width="70" height="6" rx="3" fill="#94A3B8"/>
+    <rect x="696" y="156" width="62" height="18" rx="5" fill="#059669"/>
+
+    <!-- Sales & Settlement Curve -->
+    <rect x="280" y="212" width="584" height="134" rx="12" fill="#FFFFFF" stroke="#E2E8F0"/>
+    <rect x="298" y="226" width="124" height="9" rx="4" fill="#0F172A"/>
+    <path d="M298 320 C360 310, 412 266, 476 280 C540 294, 594 248, 660 260 C726 272, 780 236, 846 244 L846 332 L298 332 Z" fill="url(#in-area)"/>
+    <path d="M298 320 C360 310, 412 266, 476 280 C540 294, 594 248, 660 260 C726 272, 780 236, 846 244" stroke="#4F46E5" stroke-width="3" stroke-linecap="round" fill="none"/>
+    <circle cx="476" cy="280" r="5" fill="#FFFFFF" stroke="#4F46E5" stroke-width="2.5"/>
+    <circle cx="660" cy="260" r="5" fill="#FFFFFF" stroke="#4F46E5" stroke-width="2.5"/>
+
+    <!-- IMEI Unit Rows -->
+    <rect x="280" y="360" width="584" height="110" rx="12" fill="#FFFFFF" stroke="#E2E8F0"/>
+    <rect x="298" y="378" width="84" height="7" rx="3.5" fill="#94A3B8"/>
+    <rect x="466" y="378" width="72" height="7" rx="3.5" fill="#94A3B8"/>
+    <rect x="630" y="378" width="66" height="7" rx="3.5" fill="#94A3B8"/>
+    <rect x="764" y="378" width="64" height="7" rx="3.5" fill="#94A3B8"/>
+    <line x1="280" y1="396" x2="864" y2="396" stroke="#F1F5F9"/>
+
+    <rect x="298" y="410" width="128" height="8" rx="4" fill="#0F172A"/>
+    <rect x="466" y="410" width="86" height="8" rx="4" fill="#64748B"/>
+    <rect x="630" y="410" width="52" height="8" rx="4" fill="#4F46E5"/>
+    <rect x="764" y="405" width="68" height="18" rx="9" fill="#DCFCE7"/>
+
+    <line x1="280" y1="434" x2="864" y2="434" stroke="#F1F5F9"/>
+
+    <rect x="298" y="446" width="118" height="8" rx="4" fill="#0F172A"/>
+    <rect x="466" y="446" width="94" height="8" rx="4" fill="#64748B"/>
+    <rect x="630" y="446" width="56" height="8" rx="4" fill="#4F46E5"/>
+    <rect x="764" y="441" width="68" height="18" rx="9" fill="#E0E7FF"/>
+  </g>
+</svg>

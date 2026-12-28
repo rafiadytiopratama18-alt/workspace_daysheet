@@ -156,27 +156,37 @@ export function WorkspaceView({
             </div>
 
             <div className="panel-list">
-              {activeProject.demoAccounts.map((acc) => (
-                <div key={acc.username} className="account-item">
-                  <div className="account-role">{acc.role}</div>
-                  <div className="account-fields">
-                    <button
-                      type="button"
-                      onClick={() => handleCopy(acc.username, `${acc.username}-u`, "Username")}
-                    >
-                      <span>{acc.username}</span>
-                      {copiedKey === `${acc.username}-u` ? <Check size={13} /> : <Copy size={13} />}
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => handleCopy(acc.password, `${acc.username}-p`, "Password")}
-                    >
-                      <span>{acc.password}</span>
-                      {copiedKey === `${acc.username}-p` ? <Check size={13} /> : <Copy size={13} />}
-                    </button>
+              {activeProject.demoAccounts.length > 0 ? (
+                activeProject.demoAccounts.map((acc) => (
+                  <div key={acc.username} className="account-item">
+                    <div className="account-role">{acc.role}</div>
+                    <div className="account-fields">
+                      <button
+                        type="button"
+                        onClick={() => handleCopy(acc.username, `${acc.username}-u`, "Username")}
+                      >
+                        <span>{acc.username}</span>
+                        {copiedKey === `${acc.username}-u` ? <Check size={13} /> : <Copy size={13} />}
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => handleCopy(acc.password, `${acc.username}-p`, "Password")}
+                      >
+                        <span>{acc.password}</span>
+                        {copiedKey === `${acc.username}-p` ? <Check size={13} /> : <Copy size={13} />}
+                      </button>
+                    </div>
                   </div>
+                ))
+              ) : (
+                <div className="account-item">
+                  <div className="account-role">Akses Langsung</div>
+                  <p className="account-note">
+                    Aplikasi ini langsung terbuka tanpa perlu login. Anda dapat langsung mencoba
+                    seluruh fiturnya.
+                  </p>
                 </div>
-              ))}
+              )}
             </div>
 
             <div className="panel-footer">

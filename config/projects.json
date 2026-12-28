@@ -1,14 +1,11 @@
 {
   "brand": {
-    "name": "Daysheet Portofolio",
-    "tagline": "Pure-Local Showcase & Live GitHub Sync Hub",
-    "owner": "Daysheet"
+    "name": "Daysheet Portofolio"
   },
   "projects": [
     {
       "id": "fieldforce-hub",
       "name": "FieldForce Hub",
-      "subtitle": "Field Operations, Manpower & Presensi Terpadu",
       "repoOwner": "gabisaexcel-ui",
       "repoName": "FieldForceHub",
       "repoUrl": "https://github.com/gabisaexcel-ui/FieldForceHub",
@@ -16,33 +13,12 @@
       "branch": "main",
       "repoDir": "repos/FieldForceHub",
       "appPath": "/apps/fieldforce-hub/index.html",
-      "storagePrefix": "daysheet_localdb__fieldforce_hub__",
-      "extraStoragePrefixes": ["fieldforce:", "ff_media:"],
-      "indexedDbNames": ["fieldforce_hub_media", "daysheet_local_media_fieldforce"],
-      "accent": "#2563eb",
-      "category": "Field Force & HR Operations",
-      "stack": ["React 19", "TypeScript", "Vite 7", "MapLibre GL", "TanStack Query", "jsPDF & XLSX"],
-      "highlights": [
-        "7 peran operasional (Administrator, FC, MD, MDPS, Salesman, TS, KAM)",
-        "Presensi check-in GPS + rekap bulanan, cuti/SKD, & jadwal libur",
-        "SKP otomatis, Program Tracker foto, klaim biaya (expenses), & pelanggaran",
-        "Peta sebaran manpower MapLibre GL + ekspor laporan PDF & Excel",
-        "Berjalan 100% lokal di browser tanpa server Supabase"
-      ],
-      "demoAccounts": [
-        { "role": "Administrator", "username": "administrator", "password": "123", "badge": "Full Access" },
-        { "role": "Field Coordinator", "username": "fc", "password": "123", "badge": "Approval & Review" },
-        { "role": "Merchandiser", "username": "md", "password": "123", "badge": "Lapangan" },
-        { "role": "MD Product Specialist", "username": "mdps", "password": "123", "badge": "Display" },
-        { "role": "Sales Representative", "username": "salesman", "password": "123", "badge": "Sales & SKP" },
-        { "role": "Territory Sales", "username": "ts", "password": "123", "badge": "Negosiasi" },
-        { "role": "Key Account Manager", "username": "kam", "password": "123", "badge": "Nasional" }
-      ]
+      "buildMode": "vite",
+      "viteConfig": "adapters/fieldforce/vite.config.local.mjs"
     },
     {
       "id": "inventory-plat",
-      "name": "StokRuang — Inventory Plat",
-      "subtitle": "Sistem Inventori Gudang, PO, Surat Jalan & Faktur Penjualan",
+      "name": "StokRuang",
       "repoOwner": "pratamarafiadytio-star",
       "repoName": "inventory_plat",
       "repoUrl": "https://github.com/pratamarafiadytio-star/inventory_plat",
@@ -50,23 +26,84 @@
       "branch": "main",
       "repoDir": "repos/inventory_plat",
       "appPath": "/apps/inventory-plat/index.html",
-      "storagePrefix": "daysheet_localdb__inventory_plat__",
-      "extraStoragePrefixes": ["stokruang_", "daysheet_inv_"],
-      "indexedDbNames": ["daysheet_local_media_inventory"],
-      "accent": "#0d9488",
-      "category": "Warehouse & Supply Chain ERP",
-      "stack": ["Vue 3", "TypeScript", "Vite 6", "Hono (In-Browser)", "Leaflet Maps", "jsPDF"],
-      "highlights": [
-        "Manajemen data barang multi-ukuran, pencarian cepat, & resep barang",
-        "Alur lengkap: Barang Masuk/Keluar, PO multi-invoice, Surat Jalan, & Retur",
-        "Faktur penjualan, pencatatan pembayaran pelanggan bertahap, & kwitansi PDF",
-        "Stok Opname fisik otomatis hitung selisih + riwayat aktivitas lengkap",
-        "Backend Hono + database berjalan 100% lokal di browser tanpa Supabase"
-      ],
-      "demoAccounts": [
-        { "role": "Master Atasan", "username": "master@stokruang.id", "password": "master123", "badge": "Full Access" },
-        { "role": "Administrator Gudang", "username": "admin@stokruang.id", "password": "admin123", "badge": "Operasional" }
-      ]
+      "buildMode": "vite",
+      "viteConfig": "adapters/inventory-plat/vite.config.local.mjs"
+    },
+    {
+      "id": "wedding",
+      "name": "1.7 One Decoration",
+      "repoOwner": "gabisaexcel-ui",
+      "repoName": "wedding",
+      "repoUrl": "https://github.com/gabisaexcel-ui/wedding",
+      "gitUrl": "https://github.com/gabisaexcel-ui/wedding.git",
+      "branch": "main",
+      "repoDir": "repos/wedding",
+      "appPath": "/apps/wedding/index.html",
+      "buildMode": "static-wedding"
+    },
+    {
+      "id": "azura-mua",
+      "name": "Azura MUA",
+      "repoOwner": "laptopasoy123-jpg",
+      "repoName": "azura_mua",
+      "repoUrl": "https://github.com/laptopasoy123-jpg/azura_mua",
+      "gitUrl": "https://github.com/laptopasoy123-jpg/azura_mua.git",
+      "branch": "main",
+      "repoDir": "repos/azura_mua",
+      "appPath": "/apps/azura-mua/index.html",
+      "buildMode": "vite",
+      "viteConfig": "adapters/azura-mua/vite.config.local.mjs"
+    },
+    {
+      "id": "inventory-ria",
+      "name": "Inventaris APD & Aset",
+      "repoOwner": "laptopasoy123-jpg",
+      "repoName": "inventory_ria",
+      "repoUrl": "https://github.com/laptopasoy123-jpg/inventory_ria",
+      "gitUrl": "https://github.com/laptopasoy123-jpg/inventory_ria.git",
+      "branch": "main",
+      "repoDir": "repos/inventory_ria",
+      "appPath": "/apps/inventory-ria/index.html",
+      "buildMode": "vite",
+      "viteConfig": "adapters/inventory-ria/vite.config.local.mjs"
+    },
+    {
+      "id": "putri-sayur",
+      "name": "Putri Sayur",
+      "repoOwner": "ratnaayucantika3-creator",
+      "repoName": "Putri-sayur",
+      "repoUrl": "https://github.com/ratnaayucantika3-creator/Putri-sayur",
+      "gitUrl": "https://github.com/ratnaayucantika3-creator/Putri-sayur.git",
+      "branch": "main",
+      "repoDir": "repos/Putri-sayur",
+      "appPath": "/apps/putri-sayur/index.html",
+      "buildMode": "vite",
+      "viteConfig": "adapters/putri-sayur/vite.config.local.mjs"
+    },
+    {
+      "id": "dakar-andi",
+      "name": "One BSM HRIS & PKWT",
+      "repoOwner": "ratnaayucantika3-creator",
+      "repoName": "dakar-andi",
+      "repoUrl": "https://github.com/ratnaayucantika3-creator/dakar-andi",
+      "gitUrl": "https://github.com/ratnaayucantika3-creator/dakar-andi.git",
+      "branch": "main",
+      "repoDir": "repos/dakar-andi",
+      "appPath": "/apps/dakar-andi/index.html",
+      "buildMode": "vite",
+      "viteConfig": "adapters/dakar-andi/vite.config.local.mjs"
+    },
+    {
+      "id": "inv-nando",
+      "name": "iStock",
+      "repoOwner": "siapabangku576-sketch",
+      "repoName": "Inv_nando",
+      "repoUrl": "https://github.com/siapabangku576-sketch/Inv_nando",
+      "gitUrl": "https://github.com/siapabangku576-sketch/Inv_nando.git",
+      "branch": "main",
+      "repoDir": "repos/Inv_nando",
+      "appPath": "/apps/inv-nando/index.html",
+      "buildMode": "static-inv-nando"
     }
   ]
 }
