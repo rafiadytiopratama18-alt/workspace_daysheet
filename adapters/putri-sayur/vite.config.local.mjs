@@ -52,6 +52,17 @@ export default async function () {
       outDir,
       emptyOutDir: true,
       sourcemap: false,
+      rollupOptions: {
+        output: {
+          manualChunks(id) {
+            if (!id.includes("node_modules")) return undefined;
+            if (id.includes("recharts") || id.includes("d3-") || id.includes("chart.js")) return "vendor-charts";
+            if (id.includes("xlsx") || id.includes("jspdf") || id.includes("html2canvas")) return "vendor-export";
+            if (id.includes("lucide-react")) return "vendor-icons";
+            return undefined;
+          },
+        },
+      },
     },
   };
 }

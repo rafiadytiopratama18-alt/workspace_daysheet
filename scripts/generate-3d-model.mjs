@@ -2,7 +2,7 @@ import fs from "node:fs";
 import path from "node:path";
 import * as THREE from "three";
 import { GLTFExporter } from "three/examples/jsm/exporters/GLTFExporter.js";
-import { mergeVertices } from "three/examples/jsm/utils/BufferGeometryUtils.js";
+import { mergeGeometries, mergeVertices } from "three/examples/jsm/utils/BufferGeometryUtils.js";
 
 if (typeof globalThis.FileReader === "undefined") {
   globalThis.FileReader = class NodeFileReader {
@@ -478,7 +478,58 @@ function buildTripleMonitorDeskScene() {
   notebookGroup.add(pen);
   root.add(notebookGroup);
 
-  return scene;
+  // Optimize for ultra-low draw calls: merge all static non-screen meshes sharing the same material
+  // while keeping LeftScreen, CenterScreen, and RightScreen intact for live textures!
+  scene.updateMatrixWorld(true);
+  const keepNames = new Set(["LeftScreen", "CenterScreen", "RightScreen"]);
+  const buckets = new Map();
+  const keptScreens = [];
+
+  root.traverse((obj) => {
+    if (!(obj instanceof THREE.Mesh)) return;
+    if (keepNames.has(obj.name)) {
+      const worldGeom = obj.geometry.clone();
+      worldGeom.applyMatrix4(obj.matrixWorld);
+      const screenMesh = new THREE.Mesh(worldGeom, obj.material);
+      screenMesh.name = obj.name;
+      keptScreens.push(screenMesh);
+      return;
+    }
+
+    const mat = obj.material;
+    const matKey = mat.name || mat.uuid;
+    if (!buckets.has(matKey)) {
+      buckets.set(matKey, { material: mat, geometries: [] });
+    }
+    let g = obj.geometry.clone();
+    g.applyMatrix4(obj.matrixWorld);
+    if (g.index) g = g.toNonIndexed();
+    g.deleteAttribute("uv");
+    if (!g.getAttribute("normal")) g.computeVertexNormals();
+    buckets.get(matKey).geometries.push(g);
+  });
+
+  const optimizedScene = new THREE.Scene();
+  optimizedScene.name = "DaysheetTripleMonitorDeskScene";
+  const optRoot = new THREE.Group();
+  optRoot.name = "WorkstationRoot";
+  optimizedScene.add(optRoot);
+
+  for (const [matKey, entry] of buckets.entries()) {
+    const mergedRaw = mergeGeometries(entry.geometries, false);
+    if (!mergedRaw) continue;
+    const merged = mergeVertices(mergedRaw, 1e-4);
+    merged.computeVertexNormals();
+    const mesh = new THREE.Mesh(merged, entry.material);
+    mesh.name = `Merged_${matKey}`;
+    optRoot.add(mesh);
+  }
+
+  for (const scr of keptScreens) {
+    optRoot.add(scr);
+  }
+
+  return optimizedScene;
 }
 
 async function main() {

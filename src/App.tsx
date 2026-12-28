@@ -2,6 +2,7 @@ import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } fro
 import { CheckCircle2, Play, X } from "lucide-react";
 import { PORTFOLIO_PROJECTS } from "./data/portfolioProjects";
 import { resetProjectLocalData } from "./lib/localStorageTools";
+import { warmAppEntry } from "./lib/appPreloader";
 import {
   applyProjectOverrides,
   fetchRemotePortfolioSettings,
@@ -11,25 +12,17 @@ import {
   resolveHeroMonitors,
   savePortfolioSettings,
 } from "./lib/portfolioSettings";
-import { WorkspaceView } from "./components/WorkspaceView";
-import { AdminPanel } from "./components/AdminPanel";
 import type { PortfolioProject, PortfolioSettings } from "./types";
 
 const ThreeHeroTour = lazy(() =>
   import("./components/ThreeHeroTour").then((m) => ({ default: m.ThreeHeroTour })),
 );
-
-const prefetchedCards = new Set<string>();
-
-function warmAppEntry(url: string) {
-  if (typeof document === "undefined" || !url || prefetchedCards.has(url)) return;
-  prefetchedCards.add(url);
-  const link = document.createElement("link");
-  link.rel = "prefetch";
-  link.as = "document";
-  link.href = url;
-  document.head.appendChild(link);
-}
+const WorkspaceView = lazy(() =>
+  import("./components/WorkspaceView").then((m) => ({ default: m.WorkspaceView })),
+);
+const AdminPanel = lazy(() =>
+  import("./components/AdminPanel").then((m) => ({ default: m.AdminPanel })),
+);
 
 function getUrlMode(): { workspaceId: string | null; isAdmin: boolean } {
   if (typeof window === "undefined") return { workspaceId: null, isAdmin: false };
@@ -101,19 +94,30 @@ export default function App() {
     };
   }, []);
 
-  // Hydrate latest online settings from Supabase (/api/settings) for all visitors
+  // Hydrate latest online settings from Supabase (/api/settings) for all visitors.
+  // When opening a workspace directly, defer this fetch so it never competes with app boot.
   useEffect(() => {
     let active = true;
-    fetchRemotePortfolioSettings().then((res) => {
-      if (!active) return;
-      if (res.settings) {
-        setSettings(res.settings);
-      }
-    });
+    const run = () => {
+      fetchRemotePortfolioSettings().then((res) => {
+        if (!active) return;
+        if (res.settings) {
+          setSettings(res.settings);
+        }
+      });
+    };
+    if (urlState.workspaceId) {
+      const timer = window.setTimeout(run, 1400);
+      return () => {
+        active = false;
+        window.clearTimeout(timer);
+      };
+    }
+    run();
     return () => {
       active = false;
     };
-  }, []);
+  }, [urlState.workspaceId]);
 
   useEffect(() => {
     if (urlState.isAdmin) {
@@ -205,13 +209,15 @@ export default function App() {
   if (urlState.isAdmin) {
     return (
       <>
-        <AdminPanel
-          baseProjects={PORTFOLIO_PROJECTS}
-          settings={settings}
-          onSaveSettings={handleSaveSettings}
-          onClose={handleCloseAdmin}
-          onNotify={showToast}
-        />
+        <Suspense fallback={<div className="admin-auth-page" />}>
+          <AdminPanel
+            baseProjects={PORTFOLIO_PROJECTS}
+            settings={settings}
+            onSaveSettings={handleSaveSettings}
+            onClose={handleCloseAdmin}
+            onNotify={showToast}
+          />
+        </Suspense>
         {toast && (
           <div className="toast" role="status">
             <CheckCircle2 size={15} />
@@ -228,13 +234,28 @@ export default function App() {
   if (workspaceProject) {
     return (
       <>
-        <WorkspaceView
-          projects={visibleProjects.length > 0 ? visibleProjects : allProjects}
-          activeProject={workspaceProject}
-          onSelectProject={handleSelectWorkspaceProject}
-          onResetData={handleResetData}
-          onNotify={showToast}
-        />
+        <Suspense
+          fallback={
+            <div className="workspace-page">
+              <div className="workspace-loader" role="status">
+                <div
+                  className="workspace-spinner"
+                  style={{ borderTopColor: workspaceProject.accent }}
+                />
+                <strong>Memuat {workspaceProject.name}...</strong>
+                <span>Menyiapkan ruang kerja</span>
+              </div>
+            </div>
+          }
+        >
+          <WorkspaceView
+            projects={visibleProjects.length > 0 ? visibleProjects : allProjects}
+            activeProject={workspaceProject}
+            onSelectProject={handleSelectWorkspaceProject}
+            onResetData={handleResetData}
+            onNotify={showToast}
+          />
+        </Suspense>
         {toast && (
           <div className="toast" role="status">
             <CheckCircle2 size={15} />
@@ -341,8 +362,9 @@ export default function App() {
                           rel="noopener noreferrer"
                           className="btn-workspace"
                           style={{ "--btn-accent": project.accent } as React.CSSProperties}
-                          onMouseEnter={() => warmAppEntry(project.appPath)}
-                          onFocus={() => warmAppEntry(project.appPath)}
+                          onMouseEnter={() => warmAppEntry(project.id, project.appPath)}
+                          onFocus={() => warmAppEntry(project.id, project.appPath)}
+                          onPointerDown={() => warmAppEntry(project.id, project.appPath)}
                         >
                           <Play size={15} fill="currentColor" />
                           <span>Jalankan Workspace</span>

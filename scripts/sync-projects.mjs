@@ -25,6 +25,7 @@ const publicDir = path.join(rootDir, "public");
 const args = new Set(process.argv.slice(2));
 const skipInstall = args.has("--skip-install");
 const skipPull = args.has("--skip-pull");
+const optimizeOnly = args.has("--optimize-html-only");
 const onlyArg = process.argv.find((a) => a.startsWith("--only="));
 const onlyId = onlyArg ? onlyArg.split("=")[1] : null;
 
@@ -228,6 +229,12 @@ function buildStaticInvNandoApp(project, repoPath) {
   const bootstrapSrc = path.join(rootDir, "adapters", "inv-nando", "local-bootstrap.js");
   fs.copyFileSync(bootstrapSrc, path.join(outDir, "local-bootstrap.js"));
 
+  // Remove unused 2.6MB banner PNG from copied output to keep deployments lean
+  const unusedBanner = path.join(outDir, "assets", "img", "banner-iphones.png");
+  if (fs.existsSync(unusedBanner)) {
+    fs.unlinkSync(unusedBanner);
+  }
+
   let html = fs.readFileSync(path.join(repoPath, "index.html"), "utf8");
   html = html.replace(
     /(<script\s+type="module"\s+src="\.\/src\/app\.js[^"]*"><\/script>)/i,
@@ -235,6 +242,42 @@ function buildStaticInvNandoApp(project, repoPath) {
   );
   fs.writeFileSync(path.join(outDir, "index.html"), html, "utf8");
   log(`Berhasil membangun ${project.name} (static pure-local) ke public/apps/${project.id}`);
+}
+
+/**
+ * Post-processes built app index.html (inside public/apps/<id>/ only, never repos/):
+ * 1. Converts render-blocking Google Fonts <link rel="stylesheet"> into async preload
+ * 2. Strips dead/unused preconnect hints (workers.dev / cdn.jsdelivr.net)
+ */
+function optimizeBuiltAppHtml(appDir) {
+  const htmlPath = path.join(appDir, "index.html");
+  if (!fs.existsSync(htmlPath)) return;
+  let html = fs.readFileSync(htmlPath, "utf8");
+  const original = html;
+
+  // Remove dead external preconnect / dns-prefetch tags
+  html = html.replace(
+    /[ \t]*<link[^>]+href=["'](?:https?:)?\/\/(?:inventory-ria\.laptopasoy123\.workers\.dev|cdn\.jsdelivr\.net)[^"']*["'][^>]*>\r?\n?/gi,
+    "",
+  );
+
+  // Convert render-blocking Google Fonts stylesheets to non-blocking preload + noscript fallback
+  html = html.replace(
+    /<link\b([^>]*href=["']https:\/\/fonts\.googleapis\.com\/css2[^"']*["'][^>]*)>/gi,
+    (fullMatch, attrs) => {
+      if (/onload=/i.test(attrs) || !/rel=["']stylesheet["']/i.test(attrs)) {
+        return fullMatch;
+      }
+      const hrefMatch = attrs.match(/href=["']([^"']+)["']/i);
+      if (!hrefMatch) return fullMatch;
+      const href = hrefMatch[1];
+      return `<link rel="preload" as="style" href="${href}" onload="this.onload=null;this.rel='stylesheet'" /><noscript><link rel="stylesheet" href="${href}" /></noscript>`;
+    },
+  );
+
+  if (html !== original) {
+    fs.writeFileSync(htmlPath, html, "utf8");
+  }
 }
 
 function findViteBin(repoPath) {
@@ -302,6 +345,19 @@ function loadExistingManifest() {
 }
 
 async function main() {
+  if (optimizeOnly) {
+    for (const base of [path.join(publicDir, "apps"), path.join(rootDir, "prebuilt-apps")]) {
+      if (!fs.existsSync(base)) continue;
+      for (const entry of fs.readdirSync(base, { withFileTypes: true })) {
+        if (entry.isDirectory()) {
+          optimizeBuiltAppHtml(path.join(base, entry.name));
+        }
+      }
+    }
+    log("Optimasi HTML seluruh aplikasi selesai.");
+    return;
+  }
+
   const startedAt = Date.now();
   const config = JSON.parse(fs.readFileSync(configPath, "utf8"));
   const existingManifest = loadExistingManifest();
@@ -321,6 +377,7 @@ async function main() {
       const { repoPath, latestCommit, recentCommits } = syncGitRepo(project);
       ensureDependencies(project, repoPath);
       buildPureLocalApp(project, repoPath);
+      optimizeBuiltAppHtml(path.join(publicDir, "apps", project.id));
 
       projectsManifest[project.id] = {
         id: project.id,
@@ -342,6 +399,7 @@ async function main() {
         const outDir = path.join(publicDir, "apps", project.id);
         fs.rmSync(outDir, { recursive: true, force: true });
         copyRecursive(fallbackDir, outDir);
+        optimizeBuiltAppHtml(outDir);
       } else {
         throw err;
       }

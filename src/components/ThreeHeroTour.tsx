@@ -306,11 +306,12 @@ export function ThreeHeroTour({ projectCount, monitors, isDark }: ThreeHeroTourP
       return;
     }
 
-    // Cap DPR at 1.25 -> cuts fragment workload up to 3x on high-DPI laptops while staying crisp
+    // Cap DPR at 1.0 on desktop (with MSAA antialias) -> cuts pixel shader load up to 4x while staying sharp
     const applySize = () => {
       const w = host.clientWidth || window.innerWidth;
       const h = Math.max(1, host.clientHeight || window.innerHeight);
-      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.25));
+      const maxDpr = w >= 1024 ? 1.0 : 1.25;
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, maxDpr));
       renderer.setSize(w, h, false);
       return { w, h };
     };
@@ -331,21 +332,17 @@ export function ThreeHeroTour({ projectCount, monitors, isDark }: ThreeHeroTourP
     );
     camera.position.set(0, 1.52, 5.95);
 
-    // Fast 3-light studio rig (ZERO heavy PMREM cubemap / PointLight per-pixel loops)
+    // Ultra-fast 2-light studio rig
     const hemiLight = new THREE.HemisphereLight(0xf8fafc, 0x1e293b, 1.35);
     scene.add(hemiLight);
 
-    const keyLight = new THREE.DirectionalLight(0xffffff, 1.65);
+    const keyLight = new THREE.DirectionalLight(0xffffff, 1.45);
     keyLight.position.set(3.2, 5.8, 5.2);
     scene.add(keyLight);
 
-    const rimLight = new THREE.DirectionalLight(0x60a5fa, 0.85);
+    const rimLight = new THREE.DirectionalLight(0x93c5fd, 0.55);
     rimLight.position.set(-4.5, 2.4, -3.5);
     scene.add(rimLight);
-
-    const warmFill = new THREE.DirectionalLight(0xfde68a, 0.45);
-    warmFill.position.set(4.5, 1.8, -2.5);
-    scene.add(warmFill);
 
     let rafId = 0;
     let inViewport = true;
@@ -487,6 +484,16 @@ export function ThreeHeroTour({ projectCount, monitors, isDark }: ThreeHeroTourP
             const mat = new THREE.MeshBasicMaterial({ map: rightTex.texture, color: "#eef2f6" });
             obj.material = mat;
             screenMaterials.right = mat;
+          } else if (obj.material instanceof THREE.MeshStandardMaterial) {
+            // Replace expensive PBR Cook-Torrance shader with fast Lambert shader (4x lower GPU cost)
+            const std = obj.material;
+            const fastMat = new THREE.MeshLambertMaterial({
+              color: std.color.clone(),
+              emissive: std.emissive ? std.emissive.clone() : new THREE.Color(0x000000),
+              emissiveIntensity: std.emissiveIntensity || 1,
+            });
+            std.dispose();
+            obj.material = fastMat;
           }
         });
 
@@ -553,6 +560,9 @@ export function ThreeHeroTour({ projectCount, monitors, isDark }: ThreeHeroTourP
     const rect = e.currentTarget.getBoundingClientRect();
     const nx = ((e.clientX - rect.left) / Math.max(1, rect.width)) * 2 - 1;
     const ny = ((e.clientY - rect.top) / Math.max(1, rect.height)) * 2 - 1;
+    if (Math.abs(nx - pointerRef.current.x) < 0.015 && Math.abs(ny - pointerRef.current.y) < 0.015) {
+      return;
+    }
     pointerRef.current.x = nx;
     pointerRef.current.y = ny;
     wakeRenderRef.current?.();

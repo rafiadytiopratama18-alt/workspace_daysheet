@@ -140,6 +140,7 @@ button {
   flex-direction: column;
   justify-content: flex-start;
   background: var(--hero-bg);
+  contain: layout style paint;
 }
 
 .hero-canvas-host {
@@ -236,11 +237,11 @@ button {
   content: "";
   position: absolute;
   top: -30%;
-  left: -70%;
+  left: 0;
   width: 45%;
   height: 160%;
   background: linear-gradient(110deg, transparent 0%, rgba(255, 255, 255, 0.65) 50%, transparent 100%);
-  transform: skewX(-20deg);
+  transform: translate3d(-190%, 0, 0) skewX(-20deg);
   animation: mirrorSweepOnce 1.1s cubic-bezier(0.22, 1, 0.36, 1) 0.72s both;
   pointer-events: none;
 }
@@ -337,7 +338,7 @@ button {
   content: "";
   position: absolute;
   top: -35%;
-  left: -85%;
+  left: 0;
   width: 52%;
   height: 170%;
   background: linear-gradient(
@@ -348,7 +349,7 @@ button {
     rgba(255, 255, 255, 0.1) 72%,
     transparent 100%
   );
-  transform: skewX(-22deg);
+  transform: translate3d(-180%, 0, 0) skewX(-22deg);
   opacity: 0;
   pointer-events: none;
 }
@@ -488,6 +489,7 @@ button {
   border-radius: var(--radius-lg);
   overflow: hidden;
   box-shadow: var(--shadow-card);
+  contain: layout style paint;
   transition:
     border-color 0.25s ease,
     box-shadow 0.28s cubic-bezier(0.22, 1, 0.36, 1),
@@ -497,6 +499,9 @@ button {
 /* Alternating Scroll Entrance: Left -> Right, then Right -> Left */
 .card-reveal {
   opacity: 0;
+}
+
+.card-reveal:not(.is-visible) {
   will-change: transform, opacity;
 }
 
@@ -533,12 +538,12 @@ button {
   z-index: 4;
 }
 
-/* Mirror-glass specular sheen sweeping across the entire card right after slide-in finishes */
+/* Mirror-glass specular sheen sweeping across the entire card right after slide-in finishes (100% GPU transform) */
 .card::after {
   content: "";
   position: absolute;
   top: -35%;
-  left: -85%;
+  left: 0;
   width: 52%;
   height: 170%;
   background: linear-gradient(
@@ -549,7 +554,7 @@ button {
     rgba(255, 255, 255, 0.08) 72%,
     transparent 100%
   );
-  transform: skewX(-22deg);
+  transform: translate3d(-180%, 0, 0) skewX(-22deg);
   pointer-events: none;
   opacity: 0;
   z-index: 3;
@@ -764,7 +769,7 @@ button {
 
 @keyframes mirrorSweepOnce {
   0% {
-    left: -85%;
+    transform: translate3d(-180%, 0, 0) skewX(-22deg);
     opacity: 0;
   }
   16% {
@@ -774,21 +779,21 @@ button {
     opacity: 0.95;
   }
   100% {
-    left: 145%;
+    transform: translate3d(290%, 0, 0) skewX(-22deg);
     opacity: 0;
   }
 }
 
 @keyframes mirrorSweepHover {
   0% {
-    left: -85%;
+    transform: translate3d(-180%, 0, 0) skewX(-22deg);
     opacity: 0;
   }
   18% {
     opacity: 0.95;
   }
   100% {
-    left: 145%;
+    transform: translate3d(290%, 0, 0) skewX(-22deg);
     opacity: 0;
   }
 }

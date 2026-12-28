@@ -4,6 +4,33 @@
 /apps/*/assets/*
   Cache-Control: public, max-age=31536000, immutable
 
+/apps/*/src/*
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+
+/apps/*/*.js
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+
+/apps/*/*.mjs
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+
+/apps/*/*.css
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+
+/apps/*/*.png
+  Cache-Control: public, max-age=604800, immutable
+
+/apps/*/*.jpg
+  Cache-Control: public, max-age=604800, immutable
+
+/apps/*/*.jpeg
+  Cache-Control: public, max-age=604800, immutable
+
+/apps/*/*.webp
+  Cache-Control: public, max-age=604800, immutable
+
+/apps/*/*.svg
+  Cache-Control: public, max-age=604800, immutable
+
 /covers/*
   Cache-Control: public, max-age=86400
 

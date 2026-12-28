@@ -106,6 +106,18 @@ export default async function () {
       emptyOutDir: true,
       target: "esnext",
       sourcemap: false,
+      rollupOptions: {
+        output: {
+          manualChunks(id) {
+            if (!id.includes("node_modules")) return undefined;
+            if (id.includes("maplibre-gl")) return "vendor-map";
+            if (id.includes("recharts") || id.includes("d3-")) return "vendor-charts";
+            if (id.includes("xlsx") || id.includes("jspdf") || id.includes("html2canvas")) return "vendor-export";
+            if (id.includes("lucide-react")) return "vendor-icons";
+            return undefined;
+          },
+        },
+      },
     },
   };
 }
