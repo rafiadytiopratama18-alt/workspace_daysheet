@@ -7,7 +7,7 @@
 import app from "@inventory-ria-api/index";
 
 const R2_PREFIX = "daysheet_localdb__inventory_ria__r2__";
-const SEED_FLAG = "daysheet_localdb__inventory_ria____seeded_v3";
+const SEED_FLAG = "daysheet_localdb__inventory_ria____seeded_v4";
 const INVENTORY_STATE_KEY = "__local_inventory_db_clean_v1.json";
 
 interface StoredR2Entry {
@@ -566,58 +566,56 @@ async function ensureSeeded(): Promise<void> {
   if (typeof window === "undefined" || !window.localStorage) return;
   if (window.localStorage.getItem(SEED_FLAG)) return;
 
-  const existingAuth = readR2Entry("_auth/users.json");
-  if (!existingAuth) {
-    const now = new Date().toISOString();
-    const adminSalt = "daysheet_admin_salt_v1";
-    const staffSalt = "daysheet_staff_salt_v1";
-    const [adminHash, staffHash] = await Promise.all([
-      sha256Hex(`${adminSalt}:admin123`),
-      sha256Hex(`${staffSalt}:staff123`),
-    ]);
+  // Always refresh demo auth users on seed version bump (new demo credentials)
+  const now = new Date().toISOString();
+  const adminSalt = "daysheet_admin_salt_v4";
+  const staffSalt = "daysheet_staff_salt_v4";
+  const [adminHash, staffHash] = await Promise.all([
+    sha256Hex(`${adminSalt}:apddemo26`),
+    sha256Hex(`${staffSalt}:logdemo26`),
+  ]);
 
-    const authStore = {
-      users: [
-        {
-          id: "77777777-7777-4777-8777-777777777701",
-          email: "admin@inventaris.id",
-          full_name: "Master Inventaris",
-          role: "admin",
-          avatar_url: null,
-          password_salt: adminSalt,
-          password_hash: adminHash,
-          active: true,
-          approval_status: "approved",
-          can_view_inventory: true,
-          can_view_assets: true,
-          approved_at: now,
-          created_at: now,
-          updated_at: now,
-        },
-        {
-          id: "77777777-7777-4777-8777-777777777702",
-          email: "staff@inventaris.id",
-          full_name: "Petugas Gudang APD",
-          role: "officer",
-          avatar_url: null,
-          password_salt: staffSalt,
-          password_hash: staffHash,
-          active: true,
-          approval_status: "approved",
-          can_view_inventory: true,
-          can_view_assets: true,
-          approved_at: now,
-          created_at: now,
-          updated_at: now,
-        },
-      ],
-      sessions: {},
-    };
+  const authStore = {
+    users: [
+      {
+        id: "77777777-7777-4777-8777-777777777701",
+        email: "demo.hse@apdaset.local",
+        full_name: "Master Inventaris",
+        role: "admin",
+        avatar_url: null,
+        password_salt: adminSalt,
+        password_hash: adminHash,
+        active: true,
+        approval_status: "approved",
+        can_view_inventory: true,
+        can_view_assets: true,
+        approved_at: now,
+        created_at: now,
+        updated_at: now,
+      },
+      {
+        id: "77777777-7777-4777-8777-777777777702",
+        email: "demo.logistik@apdaset.local",
+        full_name: "Petugas Gudang APD",
+        role: "officer",
+        avatar_url: null,
+        password_salt: staffSalt,
+        password_hash: staffHash,
+        active: true,
+        approval_status: "approved",
+        can_view_inventory: true,
+        can_view_assets: true,
+        approved_at: now,
+        created_at: now,
+        updated_at: now,
+      },
+    ],
+    sessions: {},
+  };
 
-    await localBucket.put("_auth/users.json", JSON.stringify(authStore), {
-      httpMetadata: { contentType: "application/json" },
-    });
-  }
+  await localBucket.put("_auth/users.json", JSON.stringify(authStore), {
+    httpMetadata: { contentType: "application/json" },
+  });
 
   // Seed rich APD inventory & company assets into virtual R2 state
   const demoInventoryState = buildDemoInventoryState();

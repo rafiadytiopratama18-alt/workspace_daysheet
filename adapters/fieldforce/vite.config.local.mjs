@@ -76,6 +76,86 @@ function anonymizeFieldForceNames(code) {
   return out;
 }
 
+const FIELDFORCE_DEMO_ACCOUNTS = `export const hierarchyAccounts = [
+  {
+    username: "ff.admin",
+    aliases: [],
+    altCode: "master.all",
+    pass: "ffdemo26",
+    role: "ALL" as OperationalRole,
+    level: "master" as AccountLevel,
+    name: "Administrator",
+    area: "Nasional",
+    position: "Administrator",
+  },
+  {
+    username: "ff.koordinator",
+    aliases: [],
+    altCode: "field.coordinator",
+    pass: "ffdemo26",
+    role: "FC" as OperationalRole,
+    level: "user" as AccountLevel,
+    name: "Rina Kartika",
+    area: "East Java Bali Nusra",
+    position: "Field Coordinator",
+  },
+  {
+    username: "ff.merchandiser",
+    aliases: [],
+    altCode: "GSKMD320",
+    pass: "ffdemo26",
+    role: "MD" as OperationalRole,
+    level: "user" as AccountLevel,
+    name: "Raka Pratama Putra",
+    area: "Denpasar",
+    position: "Merchandiser",
+  },
+  {
+    username: "ff.spesialis",
+    aliases: [],
+    altCode: "GSKMD342",
+    pass: "ffdemo26",
+    role: "MDPS" as OperationalRole,
+    level: "user" as AccountLevel,
+    name: "Nadia Puspita Sari",
+    area: "Surabaya",
+    position: "MD Product Specialist",
+  },
+  {
+    username: "ff.sales",
+    aliases: [],
+    altCode: "34Q4001",
+    pass: "ffdemo26",
+    role: "Salesman" as OperationalRole,
+    level: "user" as AccountLevel,
+    name: "Dewa Nugroho",
+    area: "Surabaya",
+    position: "Sales Representative",
+  },
+  {
+    username: "ff.teritori",
+    aliases: [],
+    altCode: "TS1",
+    pass: "ffdemo26",
+    role: "TS" as OperationalRole,
+    level: "user" as AccountLevel,
+    name: "Arif Budiman",
+    area: "Surabaya",
+    position: "Territory Sales",
+  },
+  {
+    username: "ff.manager",
+    aliases: [],
+    altCode: "KAM1",
+    pass: "ffdemo26",
+    role: "KAM" as OperationalRole,
+    level: "user" as AccountLevel,
+    name: "Bayu Mahendra",
+    area: "Nasional",
+    position: "Key Account Manager",
+  },
+];`;
+
 function pureLocalFieldForcePlugin() {
   return {
     name: "daysheet-fieldforce-pure-local",
@@ -88,6 +168,21 @@ function pureLocalFieldForcePlugin() {
       if (normalized.endsWith("/FieldForceHub/src/main.tsx")) {
         next = `import ${JSON.stringify(bootstrapPath)};\n` + next;
         next = next.replace(/\bBrowserRouter\b/g, "HashRouter");
+      }
+      if (normalized.endsWith("/FieldForceHub/src/lib/authService.ts")) {
+        next = next.replace(
+          /export const hierarchyAccounts = \[[\s\S]*?\];/,
+          () => FIELDFORCE_DEMO_ACCOUNTS,
+        );
+      }
+      if (normalized.endsWith("/FieldForceHub/src/components/LoginPage.tsx")) {
+        next = next
+          .replace(/useState\("administrator"\)/g, 'useState("ff.admin")')
+          .replace(/useState\("123"\)/g, 'useState("ffdemo26")')
+          .replace(
+            /Contoh: administrator, fc, md, salesman/g,
+            "Contoh: ff.admin, ff.koordinator, ff.merchandiser",
+          );
       }
       if (next !== code) {
         return { code: next, map: null };

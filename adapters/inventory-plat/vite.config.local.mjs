@@ -51,6 +51,20 @@ function pureLocalInventoryPlugin() {
         );
         return { code: next, map: null };
       }
+      // 5. Replace default login accounts with dedicated portfolio demo credentials
+      if (
+        normalized.endsWith("/inventory_plat/src/server/store.ts") ||
+        normalized.endsWith("/inventory_plat/src/client/views/LoginView.vue")
+      ) {
+        let next = code
+          .replace(/master@stokruang\.id/g, "demo.owner@ruangstok.local")
+          .replace(/admin@stokruang\.id/g, "demo.gudang@ruangstok.local")
+          .replace(/'master123'/g, "'stokdemo26'")
+          .replace(/"master123"/g, '"stokdemo26"')
+          .replace(/'admin123'/g, "'gudangdemo26'")
+          .replace(/"admin123"/g, '"gudangdemo26"');
+        return { code: next, map: null };
+      }
       return null;
     },
   };

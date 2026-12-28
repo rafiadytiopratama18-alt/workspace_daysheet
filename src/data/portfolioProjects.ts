@@ -13,13 +13,13 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     extraStoragePrefixes: ["fieldforce:", "ff_media:"],
     indexedDbNames: ["fieldforce_hub_media", "daysheet_local_media_fieldforce"],
     demoAccounts: [
-      { role: "Administrator", username: "administrator", password: "123" },
-      { role: "Field Coordinator", username: "fc", password: "123" },
-      { role: "Merchandiser", username: "md", password: "123" },
-      { role: "MD Product Specialist", username: "mdps", password: "123" },
-      { role: "Sales Representative", username: "salesman", password: "123" },
-      { role: "Territory Sales", username: "ts", password: "123" },
-      { role: "Key Account Manager", username: "kam", password: "123" },
+      { role: "Administrator", username: "ff.admin", password: "ffdemo26" },
+      { role: "Field Coordinator", username: "ff.koordinator", password: "ffdemo26" },
+      { role: "Merchandiser", username: "ff.merchandiser", password: "ffdemo26" },
+      { role: "MD Product Specialist", username: "ff.spesialis", password: "ffdemo26" },
+      { role: "Sales Representative", username: "ff.sales", password: "ffdemo26" },
+      { role: "Territory Sales", username: "ff.teritori", password: "ffdemo26" },
+      { role: "Key Account Manager", username: "ff.manager", password: "ffdemo26" },
     ],
   },
   {
@@ -34,8 +34,8 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     extraStoragePrefixes: ["stokruang_", "daysheet_inv_"],
     indexedDbNames: ["daysheet_local_media_inventory"],
     demoAccounts: [
-      { role: "Master", username: "master@stokruang.id", password: "master123" },
-      { role: "Administrator", username: "admin@stokruang.id", password: "admin123" },
+      { role: "Master", username: "demo.owner@ruangstok.local", password: "stokdemo26" },
+      { role: "Administrator", username: "demo.gudang@ruangstok.local", password: "gudangdemo26" },
     ],
   },
   {
@@ -76,8 +76,8 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     extraStoragePrefixes: ["inventaris_"],
     indexedDbNames: [],
     demoAccounts: [
-      { role: "Master", username: "admin@inventaris.id", password: "admin123" },
-      { role: "Petugas Gudang", username: "staff@inventaris.id", password: "staff123" },
+      { role: "Master", username: "demo.hse@apdaset.local", password: "apddemo26" },
+      { role: "Petugas Gudang", username: "demo.logistik@apdaset.local", password: "logdemo26" },
     ],
   },
   {
@@ -92,8 +92,8 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     extraStoragePrefixes: ["segarledger_"],
     indexedDbNames: [],
     demoAccounts: [
-      { role: "Master", username: "master", password: "master123" },
-      { role: "Admin", username: "admin", password: "admin123" },
+      { role: "Master", username: "parama.owner", password: "paramademo26" },
+      { role: "Admin", username: "parama.staff", password: "sayurdemo26" },
     ],
   },
   {
@@ -108,7 +108,7 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     extraStoragePrefixes: ["bsm_"],
     indexedDbNames: [],
     demoAccounts: [
-      { role: "Master", username: "developer", password: "developer" },
+      { role: "Master", username: "hris.demo", password: "hrisdemo26" },
     ],
   },
   {
@@ -123,9 +123,9 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     extraStoragePrefixes: ["istock_"],
     indexedDbNames: [],
     demoAccounts: [
-      { role: "Master", username: "master@istock.id", password: "master123" },
-      { role: "Admin Jaksel", username: "jaksel@istock.id", password: "karyawan123" },
-      { role: "Admin Bandung", username: "bandung@istock.id", password: "karyawan123" },
+      { role: "Master", username: "demo.owner@ponsel.local", password: "istockdemo26" },
+      { role: "Admin Jaksel", username: "demo.jaksel@ponsel.local", password: "cabangdemo26" },
+      { role: "Admin Bandung", username: "demo.bandung@ponsel.local", password: "cabangdemo26" },
     ],
   },
   {
@@ -140,9 +140,9 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     extraStoragePrefixes: ["daysheet_sb_", "daysheet_auth_"],
     indexedDbNames: [],
     demoAccounts: [
-      { role: "Master", username: "master", password: "master123" },
-      { role: "Developer", username: "developer", password: "dev123" },
-      { role: "Content Creator", username: "creator", password: "creator123" },
+      { role: "Master", username: "ws.owner", password: "wsdemo26" },
+      { role: "Developer", username: "ws.dev", password: "devdemo26" },
+      { role: "Content Creator", username: "ws.konten", password: "kontendemo26" },
     ],
   },
   {
@@ -157,7 +157,7 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     extraStoragePrefixes: ["daysheet_order_", "daysheet_admin_session"],
     indexedDbNames: [],
     demoAccounts: [
-      { role: "Admin (Mode Admin)", username: "admin", password: "admin123" },
+      { role: "Admin (Mode Admin)", username: "order.demo", password: "orderdemo26" },
     ],
   },
 ];

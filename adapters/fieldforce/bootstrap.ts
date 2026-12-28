@@ -6,7 +6,7 @@
  */
 
 const DB_PREFIX = "daysheet_localdb__fieldforce_hub__";
-const SEED_FLAG = "daysheet_localdb__fieldforce_hub____seeded_v4";
+const SEED_FLAG = "daysheet_localdb__fieldforce_hub____seeded_v5";
 
 function daysOffset(offsetDays: number): string {
   const d = new Date(Date.now() + offsetDays * 86_400_000);
@@ -20,6 +20,15 @@ function isoAt(dateStr: string, timeStr: string): string {
 function seedFieldForceLocalDb() {
   if (typeof window === "undefined" || !window.localStorage) return;
   if (localStorage.getItem(SEED_FLAG)) return;
+
+  try {
+    for (let i = localStorage.length - 1; i >= 0; i--) {
+      const k = localStorage.key(i);
+      if (k && k.startsWith("fieldforce:")) localStorage.removeItem(k);
+    }
+  } catch {
+    // ignore
+  }
 
   const now = new Date().toISOString();
   const today = daysOffset(0);
@@ -39,8 +48,8 @@ function seedFieldForceLocalDb() {
     {
       id: "11111111-1111-4111-8111-111111111101",
       user_code: "master.all",
-      username: "administrator",
-      password: "123",
+      username: "ff.admin",
+      password: "ffdemo26",
       full_name: "Administrator",
       account_level: "master",
       operational_role: "FC",
@@ -59,8 +68,8 @@ function seedFieldForceLocalDb() {
     {
       id: "11111111-1111-4111-8111-111111111102",
       user_code: "field.coordinator",
-      username: "fc",
-      password: "123",
+      username: "ff.koordinator",
+      password: "ffdemo26",
       full_name: "Rina Kartika",
       account_level: "user",
       operational_role: "FC",
@@ -79,8 +88,8 @@ function seedFieldForceLocalDb() {
     {
       id: "11111111-1111-4111-8111-111111111103",
       user_code: "GSKMD320",
-      username: "md",
-      password: "123",
+      username: "ff.merchandiser",
+      password: "ffdemo26",
       full_name: "Raka Pratama Putra",
       account_level: "user",
       operational_role: "MD",
@@ -99,8 +108,8 @@ function seedFieldForceLocalDb() {
     {
       id: "11111111-1111-4111-8111-111111111104",
       user_code: "GSKMD342",
-      username: "mdps",
-      password: "123",
+      username: "ff.spesialis",
+      password: "ffdemo26",
       full_name: "Nadia Puspita Sari",
       account_level: "user",
       operational_role: "MDPS",
@@ -119,8 +128,8 @@ function seedFieldForceLocalDb() {
     {
       id: "11111111-1111-4111-8111-111111111105",
       user_code: "34Q4001",
-      username: "salesman",
-      password: "123",
+      username: "ff.sales",
+      password: "ffdemo26",
       full_name: "Dewa Nugroho",
       account_level: "user",
       operational_role: "Salesman",
@@ -139,8 +148,8 @@ function seedFieldForceLocalDb() {
     {
       id: "11111111-1111-4111-8111-111111111106",
       user_code: "TS1",
-      username: "ts",
-      password: "123",
+      username: "ff.teritori",
+      password: "ffdemo26",
       full_name: "Arif Budiman",
       account_level: "user",
       operational_role: "TS",
@@ -159,8 +168,8 @@ function seedFieldForceLocalDb() {
     {
       id: "11111111-1111-4111-8111-111111111107",
       user_code: "KAM1",
-      username: "kam",
-      password: "123",
+      username: "ff.manager",
+      password: "ffdemo26",
       full_name: "Bayu Mahendra",
       account_level: "user",
       operational_role: "KAM",
@@ -180,7 +189,7 @@ function seedFieldForceLocalDb() {
       id: "11111111-1111-4111-8111-111111111108",
       user_code: "GSKMD355",
       username: "md.malang",
-      password: "123",
+      password: "ffdemo26",
       full_name: "Dimas Anggara Putra",
       account_level: "user",
       operational_role: "MD",
@@ -200,7 +209,7 @@ function seedFieldForceLocalDb() {
       id: "11111111-1111-4111-8111-111111111109",
       user_code: "GSKMD361",
       username: "md.sidoarjo",
-      password: "123",
+      password: "ffdemo26",
       full_name: "Rina Wulandari",
       account_level: "user",
       operational_role: "MD",
@@ -220,7 +229,7 @@ function seedFieldForceLocalDb() {
       id: "11111111-1111-4111-8111-111111111110",
       user_code: "GSKMD378",
       username: "mdps.bali",
-      password: "123",
+      password: "ffdemo26",
       full_name: "Ni Putu Wulandari",
       account_level: "user",
       operational_role: "MDPS",
@@ -240,7 +249,7 @@ function seedFieldForceLocalDb() {
       id: "11111111-1111-4111-8111-111111111111",
       user_code: "34Q4014",
       username: "sales.kediri",
-      password: "123",
+      password: "ffdemo26",
       full_name: "Bagus Setiawan",
       account_level: "user",
       operational_role: "Salesman",
@@ -260,7 +269,7 @@ function seedFieldForceLocalDb() {
       id: "11111111-1111-4111-8111-111111111112",
       user_code: "34Q4021",
       username: "sales.jember",
-      password: "123",
+      password: "ffdemo26",
       full_name: "Hendra Kusuma",
       account_level: "user",
       operational_role: "Salesman",

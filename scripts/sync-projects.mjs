@@ -203,6 +203,28 @@ function buildStaticInvNandoApp(project, repoPath) {
   copyRecursive(path.join(repoPath, "assets"), path.join(outDir, "assets"));
   copyRecursive(path.join(repoPath, "src"), path.join(outDir, "src"));
 
+  // Replace original demo credentials in copied JS files (without modifying upstream repo)
+  const rewriteInvNandoCreds = (dir) => {
+    for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+      const full = path.join(dir, entry.name);
+      if (entry.isDirectory()) {
+        rewriteInvNandoCreds(full);
+      } else if (entry.name.endsWith(".js")) {
+        const raw = fs.readFileSync(full, "utf8");
+        const next = raw
+          .replace(/master@istock\.id/g, "demo.owner@ponsel.local")
+          .replace(/jaksel@istock\.id/g, "demo.jaksel@ponsel.local")
+          .replace(/bandung@istock\.id/g, "demo.bandung@ponsel.local")
+          .replace(/'master123'/g, "'istockdemo26'")
+          .replace(/"master123"/g, '"istockdemo26"')
+          .replace(/'karyawan123'/g, "'cabangdemo26'")
+          .replace(/"karyawan123"/g, '"cabangdemo26"');
+        if (next !== raw) fs.writeFileSync(full, next, "utf8");
+      }
+    }
+  };
+  rewriteInvNandoCreds(path.join(outDir, "src"));
+
   const bootstrapSrc = path.join(rootDir, "adapters", "inv-nando", "local-bootstrap.js");
   fs.copyFileSync(bootstrapSrc, path.join(outDir, "local-bootstrap.js"));
 

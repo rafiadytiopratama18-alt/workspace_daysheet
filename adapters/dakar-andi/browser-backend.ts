@@ -8,13 +8,13 @@ import { createApp } from "@dakar-cf/app.js";
 const app = createApp();
 
 const DB_PREFIX = "daysheet_localdb__dakar_andi__";
-const SEED_FLAG = "daysheet_localdb__dakar_andi____seeded_v2";
+const SEED_FLAG = "daysheet_localdb__dakar_andi____seeded_v3";
 
 const LOCAL_ENV: any = {
   SUPABASE_URL: "https://local.daysheet.invalid/dakar-andi",
   SUPABASE_SECRET_KEY: "daysheet-pure-local-dakar-key",
-  INITIAL_MASTER_USER: "developer",
-  INITIAL_MASTER_PASS: "developer",
+  INITIAL_MASTER_USER: "hris.demo",
+  INITIAL_MASTER_PASS: "hrisdemo26",
 };
 
 function dateOffset(offsetDays: number): string {
@@ -24,6 +24,10 @@ function dateOffset(offsetDays: number): string {
 function seedDakarLocalDb() {
   if (typeof window === "undefined" || !window.localStorage) return;
   if (window.localStorage.getItem(SEED_FLAG)) return;
+
+  // Reset old auth users & sessions so the new demo master account is seeded cleanly
+  window.localStorage.removeItem(`${DB_PREFIX}users`);
+  window.localStorage.removeItem(`${DB_PREFIX}sessions`);
 
   const now = new Date().toISOString();
   const year = now.slice(0, 4);

@@ -7,7 +7,7 @@ type Row = Record<string, any>;
 
 const PREFIX = "daysheet_localdb__system_daysheet__";
 const FILE_PREFIX = "daysheet_localdb__system_daysheet__file__";
-const SEED_FLAG = "daysheet_localdb__system_daysheet____seeded_v3";
+const SEED_FLAG = "daysheet_localdb__system_daysheet____seeded_v4";
 
 const memTables = new Map<string, Row[]>();
 const memFiles = new Map<string, { dataUrl: string; mime: string }>();
@@ -105,16 +105,23 @@ function seedSystemDaysheetIfEmpty() {
   const devId = "99999999-9999-4999-8999-999999999902";
   const creatorId = "99999999-9999-4999-8999-999999999903";
 
+  try {
+    window.localStorage.removeItem("daysheet_sb_user");
+    window.localStorage.removeItem("daysheet_auth_token");
+  } catch {
+    // ignore
+  }
+
   writeTable("app_users", [
-    { id: masterId, username: "master", email: "master@daysheet.id", display_name: "Master Daysheet", role: "master", password_plain: "master123", created_at: now, updated_at: now },
-    { id: devId, username: "developer", email: "dev@daysheet.id", display_name: "Tim Developer", role: "developer", password_plain: "dev123", created_at: now, updated_at: now },
-    { id: creatorId, username: "creator", email: "creator@daysheet.id", display_name: "Tim Content Creator", role: "content_creator", password_plain: "creator123", created_at: now, updated_at: now },
+    { id: masterId, username: "ws.owner", email: "owner@dayworkspace.local", display_name: "Master Daysheet", role: "master", password_plain: "wsdemo26", created_at: now, updated_at: now },
+    { id: devId, username: "ws.dev", email: "dev@dayworkspace.local", display_name: "Tim Developer", role: "developer", password_plain: "devdemo26", created_at: now, updated_at: now },
+    { id: creatorId, username: "ws.konten", email: "konten@dayworkspace.local", display_name: "Tim Content Creator", role: "content_creator", password_plain: "kontendemo26", created_at: now, updated_at: now },
   ]);
 
   writeTable("profiles", [
-    { id: masterId, user_id: masterId, username: "master", email: "master@daysheet.id", display_name: "Master Daysheet", role: "master", timezone: "Asia/Jakarta", created_at: now, updated_at: now },
-    { id: devId, user_id: devId, username: "developer", email: "dev@daysheet.id", display_name: "Tim Developer", role: "developer", timezone: "Asia/Jakarta", created_at: now, updated_at: now },
-    { id: creatorId, user_id: creatorId, username: "creator", email: "creator@daysheet.id", display_name: "Tim Content Creator", role: "content_creator", timezone: "Asia/Jakarta", created_at: now, updated_at: now },
+    { id: masterId, user_id: masterId, username: "ws.owner", email: "owner@dayworkspace.local", display_name: "Master Daysheet", role: "master", timezone: "Asia/Jakarta", created_at: now, updated_at: now },
+    { id: devId, user_id: devId, username: "ws.dev", email: "dev@dayworkspace.local", display_name: "Tim Developer", role: "developer", timezone: "Asia/Jakarta", created_at: now, updated_at: now },
+    { id: creatorId, user_id: creatorId, username: "ws.konten", email: "konten@dayworkspace.local", display_name: "Tim Content Creator", role: "content_creator", timezone: "Asia/Jakarta", created_at: now, updated_at: now },
   ]);
 
   const bizSetting = {

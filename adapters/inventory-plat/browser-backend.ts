@@ -7,7 +7,7 @@
 import app from "@inventory-server/index";
 
 const DB_PREFIX = "daysheet_localdb__inventory_plat__";
-const SEED_FLAG = "daysheet_localdb__inventory_plat____seeded_v4";
+const SEED_FLAG = "daysheet_localdb__inventory_plat____seeded_v5";
 const TOKEN_STORAGE_KEY = "daysheet_inv_session_jwt";
 
 const LOCAL_ENV: any = {
@@ -77,6 +77,10 @@ function dateOffset(offsetDays: number): string {
 function seedInventoryLocalDb() {
   if (typeof window === "undefined" || !window.localStorage) return;
   if (localStorage.getItem(SEED_FLAG)) return;
+
+  // Clear old auth users & session so new demo credentials are seeded automatically
+  localStorage.removeItem(`${DB_PREFIX}users`);
+  setStoredToken("");
 
   const now = new Date().toISOString();
   const today = dateOffset(0);

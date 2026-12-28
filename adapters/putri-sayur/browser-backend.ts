@@ -5,7 +5,7 @@
  */
 
 const STATE_KEY = "daysheet_localdb__putri_sayur__state";
-const SEED_FLAG = "daysheet_localdb__putri_sayur____seeded_v3";
+const SEED_FLAG = "daysheet_localdb__putri_sayur____seeded_v4";
 const TX_KEY = "daysheet_localdb__putri_sayur__tx";
 const BACKUPS_KEY = "daysheet_localdb__putri_sayur__backups";
 
@@ -367,8 +367,8 @@ function createDemoState() {
       initialCapitalDate: d15,
     },
     users: [
-      { id: "ps-user-master", username: "master", password: "master123", fullName: "Master Bfor Parama Goods", role: "Master", isActive: true },
-      { id: "ps-user-admin", username: "admin", password: "admin123", fullName: "Admin Operasional", role: "Admin", isActive: true },
+      { id: "ps-user-master", username: "parama.owner", password: "paramademo26", fullName: "Master Bfor Parama Goods", role: "Master", isActive: true },
+      { id: "ps-user-admin", username: "parama.staff", password: "sayurdemo26", fullName: "Admin Operasional", role: "Admin", isActive: true },
     ],
     units: [
       { id: "u-kg", name: "kg", description: "Kilogram" },

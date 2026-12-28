@@ -7,7 +7,7 @@
 import app from "@order-worker/index";
 
 const R2_PREFIX = "daysheet_localdb__order_daysheet__r2__";
-const SEED_FLAG = "daysheet_localdb__order_daysheet____seeded_v2";
+const SEED_FLAG = "daysheet_localdb__order_daysheet____seeded_v3";
 const COOKIE_KEY = "daysheet_order_session_token";
 
 interface StoredR2Entry {
@@ -364,28 +364,27 @@ async function ensureSeeded(): Promise<void> {
   if (typeof window === "undefined" || !window.localStorage) return;
   if (window.localStorage.getItem(SEED_FLAG)) return;
 
-  const existing = readR2Entry("_local_db/admin_users.json");
-  if (!existing) {
-    const now = new Date().toISOString();
-    const adminHash = await hashPbkdf2("admin123");
-    const users = [
-      {
-        id: "00000000-0000-4000-8000-000000000098",
-        username: "admin",
-        display_name: "Admin Daysheet",
-        role: "owner",
-        avatar_url: "",
-        password_hash: adminHash,
-        is_active: true,
-        last_login_at: null,
-        created_at: now,
-        updated_at: now,
-      },
-    ];
-    await localBucket.put("_local_db/admin_users.json", JSON.stringify(users), {
-      httpMetadata: { contentType: "application/json" },
-    });
-  }
+  // Always refresh demo admin user & clear stale session cookie on seed version bump
+  setStoredCookie("");
+  const now = new Date().toISOString();
+  const adminHash = await hashPbkdf2("orderdemo26");
+  const users = [
+    {
+      id: "00000000-0000-4000-8000-000000000098",
+      username: "order.demo",
+      display_name: "Admin Daysheet",
+      role: "owner",
+      avatar_url: "",
+      password_hash: adminHash,
+      is_active: true,
+      last_login_at: null,
+      created_at: now,
+      updated_at: now,
+    },
+  ];
+  await localBucket.put("_local_db/admin_users.json", JSON.stringify(users), {
+    httpMetadata: { contentType: "application/json" },
+  });
 
   // Seed realistic customer orders & 14-day analytics for Admin Dashboard
   await localBucket.put("_local_db/orders.json", JSON.stringify(buildDemoOrders()), {

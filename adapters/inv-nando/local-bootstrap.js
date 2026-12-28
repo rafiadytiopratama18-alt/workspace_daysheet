@@ -14,6 +14,16 @@
 
   try {
     if (global.localStorage) {
+      var CREDS_FLAG = "daysheet_localdb__inv_nando____creds_v2";
+      if (!global.localStorage.getItem(CREDS_FLAG)) {
+        for (var i = global.localStorage.length - 1; i >= 0; i--) {
+          var k = global.localStorage.key(i);
+          if (k && k.indexOf("istock_") === 0) {
+            global.localStorage.removeItem(k);
+          }
+        }
+        global.localStorage.setItem(CREDS_FLAG, "done");
+      }
       var saved = global.localStorage.getItem("istock_env_config_v1");
       if (saved) {
         var parsed = JSON.parse(saved);
