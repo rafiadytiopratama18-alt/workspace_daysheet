@@ -22,5 +22,8 @@
 /admin/*
   Cache-Control: no-store
 
+/api/*
+  Cache-Control: no-store
+
 /apps/*/index.html
   Cache-Control: no-cache

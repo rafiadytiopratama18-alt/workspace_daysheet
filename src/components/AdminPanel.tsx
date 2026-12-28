@@ -27,9 +27,14 @@ import {
   compressCoverImage,
   createDefaultSettings,
   DEFAULT_THEME,
+  fetchRemotePortfolioSettings,
   getDefaultHeroMonitorSlots,
+  loginAdminRemote,
   resolveHeroMonitors,
+  saveRemotePortfolioSettings,
+  setAdminToken,
   THEME_PRESETS,
+  uploadCoverRemote,
 } from "../lib/portfolioSettings";
 
 const ADMIN_PASSCODE = (import.meta.env.VITE_ADMIN_PASSWORD || "admin123").trim();
@@ -79,6 +84,9 @@ export function AdminPanel({
   const [selectedCardId, setSelectedCardId] = useState<string>(baseProjects[0]?.id || "");
   const [selectedMonitorIdx, setSelectedMonitorIdx] = useState<0 | 1 | 2>(1);
   const [uploading, setUploading] = useState(false);
+  const [saving, setSaving] = useState(false);
+  const [loggingIn, setLoggingIn] = useState(false);
+  const [onlineReady, setOnlineReady] = useState<boolean | null>(null);
   const [coverMeta, setCoverMeta] = useState<{ width: number; height: number } | null>(null);
   const [monitorCoverMeta, setMonitorCoverMeta] = useState<{ width: number; height: number } | null>(
     null,
@@ -131,40 +139,93 @@ export function AdminPanel({
     setMonitorCoverMeta(null);
   }, [activeResolvedMonitor.cover, selectedMonitorIdx]);
 
-  const handleLogin = (e: React.FormEvent) => {
+  useEffect(() => {
+    let active = true;
+    fetchRemotePortfolioSettings().then((res) => {
+      if (!active) return;
+      setOnlineReady(res.canWrite);
+      if (res.settings) {
+        setDraft(JSON.parse(JSON.stringify(res.settings)) as PortfolioSettings);
+      }
+    });
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (password.trim() !== ADMIN_PASSCODE) {
-      setAuthError("Kata sandi salah.");
+    const entered = password.trim();
+    if (!entered) return;
+    setLoggingIn(true);
+    setAuthError("");
+
+    const remote = await loginAdminRemote(entered);
+    setLoggingIn(false);
+
+    if (remote.ok) {
+      setUnlocked(true);
+      if (typeof remote.onlineStorage === "boolean") {
+        setOnlineReady(remote.onlineStorage);
+      }
+      onNotify(
+        remote.onlineStorage
+          ? "Masuk ke Panel Admin (Database Online Aktif)"
+          : "Masuk ke Panel Admin (Mode Lokal)",
+      );
       return;
     }
-    setAuthError("");
-    setUnlocked(true);
-    try {
-      window.sessionStorage.setItem(ADMIN_SESSION_KEY, "1");
-    } catch {
-      // ignore
+
+    if (remote.fallbackLocal) {
+      if (entered !== ADMIN_PASSCODE) {
+        setAuthError("Kata sandi salah.");
+        return;
+      }
+      setUnlocked(true);
+      setOnlineReady(false);
+      try {
+        window.sessionStorage.setItem(ADMIN_SESSION_KEY, "1");
+      } catch {
+        // ignore
+      }
+      onNotify("Masuk ke Panel Admin (Mode Lokal)");
+      return;
     }
-    onNotify("Masuk ke Panel Admin");
+
+    setAuthError(remote.error || "Kata sandi salah.");
   };
 
   const handleLogout = () => {
     setUnlocked(false);
     setPassword("");
-    try {
-      window.sessionStorage.removeItem(ADMIN_SESSION_KEY);
-    } catch {
-      // ignore
-    }
+    setAdminToken(null);
     onClose();
   };
 
-  const persistDraft = (next: PortfolioSettings, message = "Perubahan berhasil disimpan") => {
+  const persistDraft = async (next: PortfolioSettings, message = "Perubahan berhasil disimpan") => {
+    setSaving(true);
     try {
+      const res = await saveRemotePortfolioSettings(next);
+      if (res.unauthorized) {
+        setUnlocked(false);
+        setAdminToken(null);
+        onNotify(res.error || "Sesi admin habis, silakan login ulang");
+        return;
+      }
       onSaveSettings(next);
       setDraft(next);
-      onNotify(message);
+      if (res.ok && res.online) {
+        setOnlineReady(true);
+        onNotify(`${message} (Tersimpan Online)`);
+      } else if (!res.ok && res.error) {
+        onNotify(`Tersimpan lokal saja: ${res.error}`);
+      } else {
+        onNotify(message);
+      }
     } catch (err) {
       onNotify(err instanceof Error ? err.message : "Gagal menyimpan perubahan");
+    } finally {
+      setSaving(false);
     }
   };
 
@@ -188,9 +249,14 @@ export function AdminPanel({
     if (!file || !selectedBase) return;
     setUploading(true);
     try {
-      const dataUrl = await compressCoverImage(file);
-      updateSelectedCard({ cover: dataUrl, coverPosX: 50, coverPosY: 50, coverZoom: 100 });
-      onNotify("Foto sampul siap diatur posisinya");
+      const compressed = await compressCoverImage(file);
+      const finalUrl = await uploadCoverRemote(compressed, `card-${selectedBase.id}`);
+      updateSelectedCard({ cover: finalUrl, coverPosX: 50, coverPosY: 50, coverZoom: 100 });
+      onNotify(
+        finalUrl.startsWith("http")
+          ? "Foto sampul terunggah ke Storage, siap diatur posisinya"
+          : "Foto sampul siap diatur posisinya",
+      );
     } catch (err) {
       onNotify(err instanceof Error ? err.message : "Gagal memuat gambar");
     } finally {
@@ -273,14 +339,19 @@ export function AdminPanel({
     if (!file) return;
     setUploading(true);
     try {
-      const dataUrl = await compressCoverImage(file);
+      const compressed = await compressCoverImage(file);
+      const finalUrl = await uploadCoverRemote(compressed, `monitor-${selectedMonitorIdx + 1}`);
       updateMonitorSlot(selectedMonitorIdx, {
-        customCover: dataUrl,
+        customCover: finalUrl,
         coverPosX: 50,
         coverPosY: 50,
         coverZoom: 100,
       });
-      onNotify("Sampul layar PC siap diatur posisinya");
+      onNotify(
+        finalUrl.startsWith("http")
+          ? "Sampul layar PC terunggah ke Storage, siap diatur posisinya"
+          : "Sampul layar PC siap diatur posisinya",
+      );
     } catch (err) {
       onNotify(err instanceof Error ? err.message : "Gagal memuat gambar");
     } finally {
@@ -389,8 +460,8 @@ export function AdminPanel({
 
             {authError && <p className="admin-auth-error">{authError}</p>}
 
-            <button type="submit" className="admin-btn-primary full">
-              Masuk Panel Admin
+            <button type="submit" className="admin-btn-primary full" disabled={loggingIn}>
+              {loggingIn ? "Memeriksa..." : "Masuk Panel Admin"}
             </button>
             <button type="button" className="admin-btn-ghost full" onClick={onClose}>
               <ArrowLeft size={15} />
@@ -418,10 +489,24 @@ export function AdminPanel({
         </div>
 
         <div className="admin-topbar-right">
+          {onlineReady !== null && (
+            <span
+              className={`admin-sync-pill ${onlineReady ? "is-online" : "is-local"}`}
+              title={
+                onlineReady
+                  ? "Perubahan disimpan online ke database"
+                  : "Database online belum diatur di environment, simpan hanya di browser ini"
+              }
+            >
+              <span className="admin-sync-dot" />
+              <span className="hide-sm">{onlineReady ? "Database Online" : "Mode Lokal"}</span>
+            </span>
+          )}
           <button
             type="button"
             className="admin-btn-secondary"
             onClick={handleResetAll}
+            disabled={saving}
             title="Kembalikan semua card dan warna ke bawaan"
           >
             <RotateCcw size={14} />
@@ -430,10 +515,11 @@ export function AdminPanel({
           <button
             type="button"
             className="admin-btn-primary"
+            disabled={saving}
             onClick={() => persistDraft(draft)}
           >
             <Save size={14} />
-            <span>Simpan Perubahan</span>
+            <span>{saving ? "Menyimpan..." : "Simpan Perubahan"}</span>
           </button>
           <button type="button" className="admin-icon-btn" onClick={handleLogout} title="Keluar">
             <LogOut size={15} />

@@ -4,6 +4,7 @@ import { PORTFOLIO_PROJECTS } from "./data/portfolioProjects";
 import { resetProjectLocalData } from "./lib/localStorageTools";
 import {
   applyProjectOverrides,
+  fetchRemotePortfolioSettings,
   isHexDark,
   loadPortfolioSettings,
   PORTFOLIO_SETTINGS_KEY,
@@ -97,6 +98,20 @@ export default function App() {
       window.removeEventListener("storage", onStorage);
       window.removeEventListener("popstate", onPopState);
       window.removeEventListener("hashchange", onPopState);
+    };
+  }, []);
+
+  // Hydrate latest online settings from Supabase (/api/settings) for all visitors
+  useEffect(() => {
+    let active = true;
+    fetchRemotePortfolioSettings().then((res) => {
+      if (!active) return;
+      if (res.settings) {
+        setSettings(res.settings);
+      }
+    });
+    return () => {
+      active = false;
     };
   }, []);
 

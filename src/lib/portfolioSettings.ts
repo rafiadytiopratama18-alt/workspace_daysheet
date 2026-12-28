@@ -8,6 +8,196 @@ import type {
 
 export const PORTFOLIO_SETTINGS_KEY = "daysheet_portfolio_settings_v1";
 export const ADMIN_SESSION_KEY = "daysheet_admin_unlocked_v1";
+export const ADMIN_TOKEN_KEY = "daysheet_admin_token_v1";
+
+export function normalizePortfolioSettings(raw: unknown): PortfolioSettings {
+  if (!raw || typeof raw !== "object") return createDefaultSettings();
+  const parsed = raw as Partial<PortfolioSettings>;
+  const heroMonitors =
+    Array.isArray(parsed.heroMonitors) && parsed.heroMonitors.length === 3
+      ? (parsed.heroMonitors as [HeroMonitorSlot, HeroMonitorSlot, HeroMonitorSlot])
+      : undefined;
+  return {
+    theme: {
+      ...DEFAULT_THEME,
+      ...(parsed.theme || {}),
+    },
+    cards: parsed.cards && typeof parsed.cards === "object" ? parsed.cards : {},
+    heroMonitors,
+  };
+}
+
+export function getAdminToken(): string | null {
+  if (typeof window === "undefined") return null;
+  try {
+    return window.sessionStorage.getItem(ADMIN_TOKEN_KEY);
+  } catch {
+    return null;
+  }
+}
+
+export function setAdminToken(token: string | null): void {
+  if (typeof window === "undefined") return;
+  try {
+    if (token) {
+      window.sessionStorage.setItem(ADMIN_TOKEN_KEY, token);
+      window.sessionStorage.setItem(ADMIN_SESSION_KEY, "1");
+    } else {
+      window.sessionStorage.removeItem(ADMIN_TOKEN_KEY);
+      window.sessionStorage.removeItem(ADMIN_SESSION_KEY);
+    }
+  } catch {
+    // ignore
+  }
+}
+
+export interface RemoteSettingsResponse {
+  configured: boolean;
+  canWrite: boolean;
+  settings: PortfolioSettings | null;
+  error?: string;
+}
+
+export async function fetchRemotePortfolioSettings(): Promise<RemoteSettingsResponse> {
+  try {
+    const res = await fetch("/api/settings", {
+      method: "GET",
+      cache: "no-store",
+      headers: { Accept: "application/json" },
+    });
+    if (!res.ok) {
+      return { configured: false, canWrite: false, settings: null };
+    }
+    const contentType = res.headers.get("content-type") || "";
+    if (!contentType.includes("application/json")) {
+      return { configured: false, canWrite: false, settings: null };
+    }
+    const data = (await res.json()) as {
+      configured?: boolean;
+      canWrite?: boolean;
+      settings?: unknown;
+      error?: string;
+    };
+    const normalized = data.settings ? normalizePortfolioSettings(data.settings) : null;
+    if (normalized) {
+      try {
+        savePortfolioSettings(normalized);
+      } catch {
+        // ignore local quota error
+      }
+    }
+    return {
+      configured: Boolean(data.configured),
+      canWrite: Boolean(data.canWrite),
+      settings: normalized,
+      error: data.error,
+    };
+  } catch {
+    return { configured: false, canWrite: false, settings: null };
+  }
+}
+
+export async function loginAdminRemote(password: string): Promise<{
+  ok: boolean;
+  token?: string;
+  onlineStorage?: boolean;
+  fallbackLocal?: boolean;
+  error?: string;
+}> {
+  try {
+    const res = await fetch("/api/admin/login", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ password }),
+    });
+    const contentType = res.headers.get("content-type") || "";
+    if (res.status === 404 || !contentType.includes("application/json")) {
+      return { ok: false, fallbackLocal: true };
+    }
+    const data = (await res.json()) as {
+      ok?: boolean;
+      token?: string;
+      onlineStorage?: boolean;
+      error?: string;
+    };
+    if (!res.ok || !data.ok) {
+      return { ok: false, error: data.error || "Kata sandi salah." };
+    }
+    if (data.token) setAdminToken(data.token);
+    return { ok: true, token: data.token, onlineStorage: Boolean(data.onlineStorage) };
+  } catch {
+    return { ok: false, fallbackLocal: true };
+  }
+}
+
+export async function saveRemotePortfolioSettings(
+  settings: PortfolioSettings,
+): Promise<{ ok: boolean; online: boolean; error?: string; unauthorized?: boolean }> {
+  // Always keep local cache synced
+  savePortfolioSettings(settings);
+
+  const token = getAdminToken();
+  const headers: Record<string, string> = {
+    "Content-Type": "application/json",
+  };
+  if (token) {
+    headers.Authorization = `Bearer ${token}`;
+  }
+
+  try {
+    const res = await fetch("/api/settings", {
+      method: "PUT",
+      headers,
+      body: JSON.stringify({ settings }),
+    });
+    const contentType = res.headers.get("content-type") || "";
+    if (res.status === 404 || !contentType.includes("application/json")) {
+      return { ok: true, online: false };
+    }
+    if (res.status === 401) {
+      return {
+        ok: false,
+        online: false,
+        unauthorized: true,
+        error: "Sesi admin kedaluwarsa. Silakan login ulang.",
+      };
+    }
+    const data = (await res.json()) as { ok?: boolean; error?: string };
+    if (!res.ok || !data.ok) {
+      return {
+        ok: false,
+        online: false,
+        error: data.error || "Gagal menyimpan ke database online.",
+      };
+    }
+    return { ok: true, online: true };
+  } catch {
+    return { ok: true, online: false };
+  }
+}
+
+export async function uploadCoverRemote(dataUrl: string, prefix: string): Promise<string> {
+  const token = getAdminToken();
+  if (!token) return dataUrl;
+
+  try {
+    const res = await fetch("/api/upload-cover", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: `Bearer ${token}`,
+      },
+      body: JSON.stringify({ dataUrl, prefix }),
+    });
+    if (!res.ok) return dataUrl;
+    const contentType = res.headers.get("content-type") || "";
+    if (!contentType.includes("application/json")) return dataUrl;
+    const data = (await res.json()) as { ok?: boolean; url?: string };
+    return data.ok && data.url ? data.url : dataUrl;
+  } catch {
+    return dataUrl;
+  }
+}
 
 export const DEFAULT_THEME: PortfolioThemeSettings = {
   pageBg: "#ffffff",
@@ -87,19 +277,7 @@ export function loadPortfolioSettings(): PortfolioSettings {
   try {
     const raw = window.localStorage.getItem(PORTFOLIO_SETTINGS_KEY);
     if (!raw) return createDefaultSettings();
-    const parsed = JSON.parse(raw) as Partial<PortfolioSettings>;
-    const heroMonitors =
-      Array.isArray(parsed.heroMonitors) && parsed.heroMonitors.length === 3
-        ? (parsed.heroMonitors as [HeroMonitorSlot, HeroMonitorSlot, HeroMonitorSlot])
-        : undefined;
-    return {
-      theme: {
-        ...DEFAULT_THEME,
-        ...(parsed.theme || {}),
-      },
-      cards: parsed.cards && typeof parsed.cards === "object" ? parsed.cards : {},
-      heroMonitors,
-    };
+    return normalizePortfolioSettings(JSON.parse(raw));
   } catch {
     return createDefaultSettings();
   }
