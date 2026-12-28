@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
   ArrowLeft,
   Check,
@@ -8,6 +8,7 @@ import {
   LayoutGrid,
   Lock,
   LogOut,
+  Move,
   Palette,
   RotateCcw,
   Save,
@@ -22,7 +23,11 @@ import {
   THEME_PRESETS,
 } from "../lib/portfolioSettings";
 
-const ADMIN_PASSCODE = "admin123";
+const ADMIN_PASSCODE = (import.meta.env.VITE_ADMIN_PASSWORD || "admin123").trim();
+
+function clamp(val: number, min: number, max: number): number {
+  return Math.min(max, Math.max(min, val));
+}
 
 interface AdminPanelProps {
   baseProjects: PortfolioProject[];
@@ -58,6 +63,31 @@ export function AdminPanel({
   );
   const [selectedCardId, setSelectedCardId] = useState<string>(baseProjects[0]?.id || "");
   const [uploading, setUploading] = useState(false);
+  const [coverMeta, setCoverMeta] = useState<{ width: number; height: number } | null>(null);
+  const [isDraggingCover, setIsDraggingCover] = useState(false);
+
+  const previewFrameRef = useRef<HTMLDivElement | null>(null);
+  const dragOriginRef = useRef<{
+    clientX: number;
+    clientY: number;
+    startX: number;
+    startY: number;
+  } | null>(null);
+
+  const selectedBase = baseProjects.find((p) => p.id === selectedCardId) || baseProjects[0];
+  const selectedOverride = selectedBase ? draft.cards[selectedBase.id] || {} : {};
+  const currentName = selectedOverride.name ?? selectedBase?.name ?? "";
+  const currentDesc = selectedOverride.description ?? selectedBase?.description ?? "";
+  const currentCover = selectedOverride.cover ?? selectedBase?.cover ?? "";
+  const currentPosX = typeof selectedOverride.coverPosX === "number" ? selectedOverride.coverPosX : 50;
+  const currentPosY = typeof selectedOverride.coverPosY === "number" ? selectedOverride.coverPosY : 50;
+  const currentZoom = typeof selectedOverride.coverZoom === "number" ? selectedOverride.coverZoom : 100;
+  const currentAccent = selectedOverride.accent ?? selectedBase?.accent ?? "#2563eb";
+  const currentHidden = Boolean(selectedOverride.hidden);
+
+  useEffect(() => {
+    setCoverMeta(null);
+  }, [currentCover, selectedCardId]);
 
   const handleLogin = (e: React.FormEvent) => {
     e.preventDefault();
@@ -96,14 +126,6 @@ export function AdminPanel({
     }
   };
 
-  const selectedBase = baseProjects.find((p) => p.id === selectedCardId) || baseProjects[0];
-  const selectedOverride = selectedBase ? draft.cards[selectedBase.id] || {} : {};
-  const currentName = selectedOverride.name ?? selectedBase?.name ?? "";
-  const currentDesc = selectedOverride.description ?? selectedBase?.description ?? "";
-  const currentCover = selectedOverride.cover ?? selectedBase?.cover ?? "";
-  const currentAccent = selectedOverride.accent ?? selectedBase?.accent ?? "#2563eb";
-  const currentHidden = Boolean(selectedOverride.hidden);
-
   const updateSelectedCard = (patch: Partial<PortfolioSettings["cards"][string]>) => {
     if (!selectedBase) return;
     setDraft((prev) => ({
@@ -125,13 +147,51 @@ export function AdminPanel({
     setUploading(true);
     try {
       const dataUrl = await compressCoverImage(file);
-      updateSelectedCard({ cover: dataUrl });
-      onNotify("Foto sampul siap disimpan");
+      updateSelectedCard({ cover: dataUrl, coverPosX: 50, coverPosY: 50, coverZoom: 100 });
+      onNotify("Foto sampul siap diatur posisinya");
     } catch (err) {
       onNotify(err instanceof Error ? err.message : "Gagal memuat gambar");
     } finally {
       setUploading(false);
     }
+  };
+
+  const handleCoverPointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
+    e.currentTarget.setPointerCapture(e.pointerId);
+    setIsDraggingCover(true);
+    dragOriginRef.current = {
+      clientX: e.clientX,
+      clientY: e.clientY,
+      startX: currentPosX,
+      startY: currentPosY,
+    };
+  };
+
+  const handleCoverPointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (!isDraggingCover || !dragOriginRef.current || !previewFrameRef.current) return;
+    const rect = previewFrameRef.current.getBoundingClientRect();
+    const dx = e.clientX - dragOriginRef.current.clientX;
+    const dy = e.clientY - dragOriginRef.current.clientY;
+    const sensitivity = 100 / Math.max(120, Math.min(rect.width, rect.height));
+    const nextX = Math.round(clamp(dragOriginRef.current.startX - dx * sensitivity, 0, 100));
+    const nextY = Math.round(clamp(dragOriginRef.current.startY - dy * sensitivity, 0, 100));
+    updateSelectedCard({ coverPosX: nextX, coverPosY: nextY });
+  };
+
+  const handleCoverPointerUp = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (isDraggingCover) {
+      try {
+        e.currentTarget.releasePointerCapture(e.pointerId);
+      } catch {
+        // ignore
+      }
+    }
+    setIsDraggingCover(false);
+    dragOriginRef.current = null;
+  };
+
+  const handleResetCoverPosition = () => {
+    updateSelectedCard({ coverPosX: 50, coverPosY: 50, coverZoom: 100 });
   };
 
   const handleResetSelectedCard = () => {
@@ -287,6 +347,8 @@ export function AdminPanel({
                 const ov = draft.cards[proj.id];
                 const displayName = ov?.name?.trim() || proj.name;
                 const displayCover = ov?.cover?.trim() || proj.cover;
+                const posX = typeof ov?.coverPosX === "number" ? ov.coverPosX : 50;
+                const posY = typeof ov?.coverPosY === "number" ? ov.coverPosY : 50;
                 const isHidden = Boolean(ov?.hidden);
                 return (
                   <button
@@ -297,7 +359,12 @@ export function AdminPanel({
                     }`}
                     onClick={() => setSelectedCardId(proj.id)}
                   >
-                    <img src={displayCover} alt="" className="admin-item-thumb" />
+                    <img
+                      src={displayCover}
+                      alt=""
+                      className="admin-item-thumb"
+                      style={{ objectPosition: `${posX}% ${posY}%` }}
+                    />
                     <div className="admin-item-meta">
                       <strong>{displayName}</strong>
                       <span>{isHidden ? "Disembunyikan" : "Tampil di portofolio"}</span>
@@ -311,7 +378,7 @@ export function AdminPanel({
               <div className="admin-editor-head">
                 <div>
                   <h2>Edit Card - {currentName}</h2>
-                  <p>Ubah foto sampul, judul, deskripsi, atau warna tombol pada card ini.</p>
+                  <p>Ubah foto sampul, posisi gambar, judul, deskripsi, atau warna tombol.</p>
                 </div>
                 <button
                   type="button"
@@ -349,6 +416,14 @@ export function AdminPanel({
 
                   <div className="admin-field">
                     <label>Foto Sampul</label>
+                    <div className="cover-size-info">
+                      <span>Ukuran ideal: <strong>1280 x 720 px</strong> (atau 960 x 540 px, rasio 16:9)</span>
+                      {coverMeta && (
+                        <span className="cover-natural-badge">
+                          Ukuran asli gambar: <strong>{coverMeta.width} x {coverMeta.height} px</strong>
+                        </span>
+                      )}
+                    </div>
                     <div className="cover-upload-row">
                       <label className="admin-upload-btn">
                         <Upload size={14} />
@@ -364,7 +439,14 @@ export function AdminPanel({
                       <button
                         type="button"
                         className="admin-btn-secondary"
-                        onClick={() => updateSelectedCard({ cover: selectedBase.cover })}
+                        onClick={() =>
+                          updateSelectedCard({
+                            cover: selectedBase.cover,
+                            coverPosX: 50,
+                            coverPosY: 50,
+                            coverZoom: 100,
+                          })
+                        }
                       >
                         <ImageIcon size={14} />
                         <span>Sampul Bawaan</span>
@@ -376,6 +458,62 @@ export function AdminPanel({
                       onChange={(e) => updateSelectedCard({ cover: e.target.value })}
                       placeholder="Atau tempel URL gambar sampul (https://...)"
                     />
+                  </div>
+
+                  {/* Position & Zoom Controls */}
+                  <div className="cover-position-box">
+                    <div className="cover-position-head">
+                      <span>Atur Posisi & Zoom Sampul</span>
+                      <button
+                        type="button"
+                        className="btn-link-reset"
+                        onClick={handleResetCoverPosition}
+                      >
+                        Tengah (Reset)
+                      </button>
+                    </div>
+
+                    <div className="slider-row">
+                      <div className="slider-label">
+                        <span>Geser Kiri - Kanan</span>
+                        <strong>{currentPosX}%</strong>
+                      </div>
+                      <input
+                        type="range"
+                        min={0}
+                        max={100}
+                        value={currentPosX}
+                        onChange={(e) => updateSelectedCard({ coverPosX: Number(e.target.value) })}
+                      />
+                    </div>
+
+                    <div className="slider-row">
+                      <div className="slider-label">
+                        <span>Geser Atas - Bawah</span>
+                        <strong>{currentPosY}%</strong>
+                      </div>
+                      <input
+                        type="range"
+                        min={0}
+                        max={100}
+                        value={currentPosY}
+                        onChange={(e) => updateSelectedCard({ coverPosY: Number(e.target.value) })}
+                      />
+                    </div>
+
+                    <div className="slider-row">
+                      <div className="slider-label">
+                        <span>Perbesar (Zoom)</span>
+                        <strong>{currentZoom}%</strong>
+                      </div>
+                      <input
+                        type="range"
+                        min={100}
+                        max={200}
+                        value={currentZoom}
+                        onChange={(e) => updateSelectedCard({ coverZoom: Number(e.target.value) })}
+                      />
+                    </div>
                   </div>
 
                   <div className="admin-field-row">
@@ -410,9 +548,15 @@ export function AdminPanel({
                   </div>
                 </div>
 
-                {/* Live Card Preview */}
+                {/* Live Interactive Card Preview */}
                 <div className="admin-preview-col">
-                  <div className="preview-label">Preview Card</div>
+                  <div className="preview-head-row">
+                    <span className="preview-label">Preview Card (Rasio 16:9)</span>
+                    <span className="preview-drag-hint">
+                      <Move size={12} />
+                      <span>Tarik foto untuk geser</span>
+                    </span>
+                  </div>
                   <div
                     className="preview-card-box"
                     style={{
@@ -420,8 +564,33 @@ export function AdminPanel({
                       color: draft.theme.textColor,
                     }}
                   >
-                    <div className="preview-cover-wrap">
-                      <img src={currentCover} alt={currentName} />
+                    <div
+                      ref={previewFrameRef}
+                      className={`preview-cover-wrap draggable ${isDraggingCover ? "dragging" : ""}`}
+                      onPointerDown={handleCoverPointerDown}
+                      onPointerMove={handleCoverPointerMove}
+                      onPointerUp={handleCoverPointerUp}
+                      onPointerCancel={handleCoverPointerUp}
+                    >
+                      <img
+                        src={currentCover}
+                        alt={currentName}
+                        draggable={false}
+                        onLoad={(e) => {
+                          const img = e.currentTarget;
+                          if (img.naturalWidth && img.naturalHeight) {
+                            setCoverMeta({
+                              width: img.naturalWidth,
+                              height: img.naturalHeight,
+                            });
+                          }
+                        }}
+                        style={{
+                          objectPosition: `${currentPosX}% ${currentPosY}%`,
+                          transform: currentZoom !== 100 ? `scale(${currentZoom / 100})` : undefined,
+                          transformOrigin: `${currentPosX}% ${currentPosY}%`,
+                        }}
+                      />
                     </div>
                     <div className="preview-card-body">
                       <h3>{currentName || "Judul Project"}</h3>
@@ -552,8 +721,10 @@ export function AdminPanel({
                 </div>
               </div>
 
-              {/* Mini Theme Preview */}
-              <div className="theme-preview-box" style={{ background: draft.theme.pageBg, color: draft.theme.textColor }}>
+              <div
+                className="theme-preview-box"
+                style={{ background: draft.theme.pageBg, color: draft.theme.textColor }}
+              >
                 <div className="theme-preview-hero" style={{ background: draft.theme.heroBg }}>
                   <strong>Daysheet Portofolio</strong>
                   <span>Preview kombinasi warna background dan teks utama web.</span>

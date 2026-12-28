@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
-import { ArrowRight, CheckCircle2, Play, Settings, X } from "lucide-react";
+import { ArrowRight, CheckCircle2, Play, X } from "lucide-react";
 import { PORTFOLIO_PROJECTS } from "./data/portfolioProjects";
 import { resetProjectLocalData } from "./lib/localStorageTools";
 import {
@@ -17,10 +17,8 @@ function getUrlMode(): { workspaceId: string | null; isAdmin: boolean } {
   if (typeof window === "undefined") return { workspaceId: null, isAdmin: false };
   const params = new URLSearchParams(window.location.search);
   const wsId = params.get("workspace");
-  const isAdmin =
-    params.get("admin") === "1" ||
-    window.location.pathname === "/admin" ||
-    window.location.hash === "#admin";
+  const normalizedPath = window.location.pathname.replace(/\/+$/, "") || "/";
+  const isAdmin = normalizedPath === "/admin";
   return { workspaceId: wsId, isAdmin };
 }
 
@@ -54,7 +52,6 @@ export default function App() {
     return () => window.clearTimeout(timer);
   }, [toast]);
 
-  // Keep settings synced across tabs (e.g. when editing in Admin Panel while another tab is open)
   useEffect(() => {
     const onStorage = (e: StorageEvent) => {
       if (e.key === PORTFOLIO_SETTINGS_KEY) {
@@ -66,11 +63,9 @@ export default function App() {
     };
     window.addEventListener("storage", onStorage);
     window.addEventListener("popstate", onPopState);
-    window.addEventListener("hashchange", onPopState);
     return () => {
       window.removeEventListener("storage", onStorage);
       window.removeEventListener("popstate", onPopState);
-      window.removeEventListener("hashchange", onPopState);
     };
   }, []);
 
@@ -93,11 +88,6 @@ export default function App() {
     const nextUrl = `/?workspace=${encodeURIComponent(project.id)}`;
     window.history.replaceState(null, "", nextUrl);
     setUrlState({ workspaceId: project.id, isAdmin: false });
-  };
-
-  const handleOpenAdmin = () => {
-    window.history.pushState(null, "", "/?admin=1");
-    setUrlState({ workspaceId: null, isAdmin: true });
   };
 
   const handleCloseAdmin = () => {
@@ -217,36 +207,46 @@ export default function App() {
             </div>
 
             <div className="cards-grid">
-              {visibleProjects.map((project) => (
-                <article key={project.id} className="card">
-                  <div className="card-cover-wrap">
-                    <img
-                      src={project.cover}
-                      alt={project.name}
-                      className="card-cover"
-                      loading="lazy"
-                    />
-                  </div>
-
-                  <div className="card-body">
-                    <h3>{project.name}</h3>
-                    <p>{project.description}</p>
-
-                    <div className="card-footer">
-                      <a
-                        href={`/?workspace=${encodeURIComponent(project.id)}`}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="btn-workspace"
-                        style={{ "--btn-accent": project.accent } as React.CSSProperties}
-                      >
-                        <Play size={15} fill="currentColor" />
-                        <span>Jalankan Workspace</span>
-                      </a>
+              {visibleProjects.map((project) => {
+                const posX = project.coverPosX ?? 50;
+                const posY = project.coverPosY ?? 50;
+                const zoom = project.coverZoom ?? 100;
+                return (
+                  <article key={project.id} className="card">
+                    <div className="card-cover-wrap">
+                      <img
+                        src={project.cover}
+                        alt={project.name}
+                        className="card-cover"
+                        loading="lazy"
+                        style={{
+                          objectPosition: `${posX}% ${posY}%`,
+                          transform: zoom !== 100 ? `scale(${zoom / 100})` : undefined,
+                          transformOrigin: `${posX}% ${posY}%`,
+                        }}
+                      />
                     </div>
-                  </div>
-                </article>
-              ))}
+
+                    <div className="card-body">
+                      <h3>{project.name}</h3>
+                      <p>{project.description}</p>
+
+                      <div className="card-footer">
+                        <a
+                          href={`/?workspace=${encodeURIComponent(project.id)}`}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="btn-workspace"
+                          style={{ "--btn-accent": project.accent } as React.CSSProperties}
+                        >
+                          <Play size={15} fill="currentColor" />
+                          <span>Jalankan Workspace</span>
+                        </a>
+                      </div>
+                    </div>
+                  </article>
+                );
+              })}
             </div>
           </div>
         </section>
@@ -255,15 +255,6 @@ export default function App() {
       <footer className="footer">
         <div className="container footer-inner">
           <span>Daysheet Portofolio</span>
-          <button
-            type="button"
-            className="footer-admin-btn"
-            onClick={handleOpenAdmin}
-            title="Pengaturan Admin"
-          >
-            <Settings size={13} />
-            <span>Admin</span>
-          </button>
         </div>
       </footer>
 

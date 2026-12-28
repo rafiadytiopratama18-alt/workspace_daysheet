@@ -188,7 +188,14 @@ export function WorkspaceView({
                         onMouseEnter={() => setHighlightIndex(idx)}
                         onClick={() => handleChooseProject(proj)}
                       >
-                        <img src={proj.cover} alt="" className="ws-item-thumb" />
+                        <img
+                          src={proj.cover}
+                          alt=""
+                          className="ws-item-thumb"
+                          style={{
+                            objectPosition: `${proj.coverPosX ?? 50}% ${proj.coverPosY ?? 50}%`,
+                          }}
+                        />
                         <div className="ws-item-copy">
                           <div className="ws-item-title-row">
                             <span className="ws-dot" style={{ background: proj.accent }} />

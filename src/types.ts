@@ -9,6 +9,9 @@ export interface PortfolioProject {
   name: string;
   description: string;
   cover: string;
+  coverPosX?: number;
+  coverPosY?: number;
+  coverZoom?: number;
   appPath: string;
   accent: string;
   storagePrefix: string;
@@ -22,6 +25,9 @@ export interface ProjectCardOverride {
   name?: string;
   description?: string;
   cover?: string;
+  coverPosX?: number;
+  coverPosY?: number;
+  coverZoom?: number;
   accent?: string;
   hidden?: boolean;
 }

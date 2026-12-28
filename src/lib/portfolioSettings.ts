@@ -117,12 +117,22 @@ export function applyProjectOverrides(
 ): PortfolioProject[] {
   return baseProjects.map((project) => {
     const ov = settings.cards[project.id];
-    if (!ov) return project;
+    if (!ov) {
+      return {
+        ...project,
+        coverPosX: project.coverPosX ?? 50,
+        coverPosY: project.coverPosY ?? 50,
+        coverZoom: project.coverZoom ?? 100,
+      };
+    }
     return {
       ...project,
       name: ov.name?.trim() ? ov.name : project.name,
       description: ov.description !== undefined ? ov.description : project.description,
       cover: ov.cover?.trim() ? ov.cover : project.cover,
+      coverPosX: typeof ov.coverPosX === "number" ? ov.coverPosX : (project.coverPosX ?? 50),
+      coverPosY: typeof ov.coverPosY === "number" ? ov.coverPosY : (project.coverPosY ?? 50),
+      coverZoom: typeof ov.coverZoom === "number" ? ov.coverZoom : (project.coverZoom ?? 100),
       accent: ov.accent?.trim() ? ov.accent : project.accent,
       hidden: Boolean(ov.hidden),
     };
@@ -168,9 +178,8 @@ export function compressCoverImage(file: File): Promise<string> {
     const img = new Image();
     img.onload = () => {
       try {
-        const maxW = 960;
-        const maxH = 540;
-        const scale = Math.min(1, maxW / img.width, maxH / img.height);
+        const maxSide = 1440;
+        const scale = Math.min(1, maxSide / Math.max(img.width || 1, img.height || 1));
         const w = Math.max(1, Math.round(img.width * scale));
         const h = Math.max(1, Math.round(img.height * scale));
         const canvas = document.createElement("canvas");
@@ -185,7 +194,7 @@ export function compressCoverImage(file: File): Promise<string> {
         ctx.fillStyle = "#ffffff";
         ctx.fillRect(0, 0, w, h);
         ctx.drawImage(img, 0, 0, w, h);
-        const dataUrl = canvas.toDataURL("image/jpeg", 0.82);
+        const dataUrl = canvas.toDataURL("image/jpeg", 0.84);
         URL.revokeObjectURL(objUrl);
         resolve(dataUrl);
       } catch (err) {
