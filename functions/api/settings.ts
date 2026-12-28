@@ -1,4 +1,5 @@
 import {
+  getR2Bucket,
   getSupabaseConfig,
   jsonResponse,
   verifyAdminRequest,
@@ -7,10 +8,12 @@ import {
 
 export async function onRequestGet(context: { request: Request; env: PagesEnv }): Promise<Response> {
   const sb = getSupabaseConfig(context.env);
+  const r2Ready = Boolean(getR2Bucket(context.env));
   if (!sb.configured) {
     return jsonResponse({
       configured: false,
       canWrite: false,
+      r2Ready,
       settings: null,
     });
   }
@@ -34,6 +37,7 @@ export async function onRequestGet(context: { request: Request; env: PagesEnv })
         {
           configured: true,
           canWrite: sb.canWrite,
+          r2Ready,
           settings: null,
           error: `Gagal membaca pengaturan (${res.status}): ${errText.slice(0, 180)}`,
         },
@@ -51,6 +55,7 @@ export async function onRequestGet(context: { request: Request; env: PagesEnv })
     return jsonResponse({
       configured: true,
       canWrite: sb.canWrite,
+      r2Ready,
       settings: rawSettings,
       updatedAt: row?.updated_at || null,
     });
@@ -59,6 +64,7 @@ export async function onRequestGet(context: { request: Request; env: PagesEnv })
       {
         configured: true,
         canWrite: sb.canWrite,
+        r2Ready,
         settings: null,
         error: err instanceof Error ? err.message : "Koneksi ke database gagal.",
       },

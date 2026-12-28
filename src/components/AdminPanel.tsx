@@ -87,6 +87,7 @@ export function AdminPanel({
   const [saving, setSaving] = useState(false);
   const [loggingIn, setLoggingIn] = useState(false);
   const [onlineReady, setOnlineReady] = useState<boolean | null>(null);
+  const [r2Ready, setR2Ready] = useState(false);
   const [coverMeta, setCoverMeta] = useState<{ width: number; height: number } | null>(null);
   const [monitorCoverMeta, setMonitorCoverMeta] = useState<{ width: number; height: number } | null>(
     null,
@@ -144,6 +145,7 @@ export function AdminPanel({
     fetchRemotePortfolioSettings().then((res) => {
       if (!active) return;
       setOnlineReady(res.canWrite);
+      setR2Ready(res.r2Ready);
       if (res.settings) {
         setDraft(JSON.parse(JSON.stringify(res.settings)) as PortfolioSettings);
       }
@@ -168,9 +170,14 @@ export function AdminPanel({
       if (typeof remote.onlineStorage === "boolean") {
         setOnlineReady(remote.onlineStorage);
       }
+      if (typeof remote.r2Ready === "boolean") {
+        setR2Ready(remote.r2Ready);
+      }
       onNotify(
         remote.onlineStorage
-          ? "Masuk ke Panel Admin (Database Online Aktif)"
+          ? remote.r2Ready
+            ? "Masuk ke Panel Admin (Database Online + R2 Aktif)"
+            : "Masuk ke Panel Admin (Database Online Aktif)"
           : "Masuk ke Panel Admin (Mode Lokal)",
       );
       return;
@@ -253,7 +260,7 @@ export function AdminPanel({
       const finalUrl = await uploadCoverRemote(compressed, `card-${selectedBase.id}`);
       updateSelectedCard({ cover: finalUrl, coverPosX: 50, coverPosY: 50, coverZoom: 100 });
       onNotify(
-        finalUrl.startsWith("http")
+        finalUrl.startsWith("http") || finalUrl.startsWith("/api/media/")
           ? "Foto sampul terunggah ke Storage, siap diatur posisinya"
           : "Foto sampul siap diatur posisinya",
       );
@@ -348,7 +355,7 @@ export function AdminPanel({
         coverZoom: 100,
       });
       onNotify(
-        finalUrl.startsWith("http")
+        finalUrl.startsWith("http") || finalUrl.startsWith("/api/media/")
           ? "Sampul layar PC terunggah ke Storage, siap diatur posisinya"
           : "Sampul layar PC siap diatur posisinya",
       );
@@ -494,12 +501,16 @@ export function AdminPanel({
               className={`admin-sync-pill ${onlineReady ? "is-online" : "is-local"}`}
               title={
                 onlineReady
-                  ? "Perubahan disimpan online ke database"
+                  ? r2Ready
+                    ? "Pengaturan disimpan ke Supabase dan gambar diunggah ke Cloudflare R2"
+                    : "Pengaturan disimpan online ke database"
                   : "Database online belum diatur di environment, simpan hanya di browser ini"
               }
             >
               <span className="admin-sync-dot" />
-              <span className="hide-sm">{onlineReady ? "Database Online" : "Mode Lokal"}</span>
+              <span className="hide-sm">
+                {onlineReady ? (r2Ready ? "Database Online + R2" : "Database Online") : "Mode Lokal"}
+              </span>
             </span>
           )}
           <button

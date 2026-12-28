@@ -1,6 +1,7 @@
 import {
   createAdminToken,
   getAdminPassword,
+  getR2Bucket,
   getSupabaseConfig,
   jsonResponse,
   type PagesEnv,
@@ -18,11 +19,13 @@ export async function onRequestPost(context: { request: Request; env: PagesEnv }
 
     const token = await createAdminToken(context.env);
     const sb = getSupabaseConfig(context.env);
+    const r2Ready = Boolean(getR2Bucket(context.env));
 
     return jsonResponse({
       ok: true,
       token,
       onlineStorage: sb.canWrite,
+      r2Ready,
     });
   } catch {
     return jsonResponse({ ok: false, error: "Permintaan tidak valid." }, 400);

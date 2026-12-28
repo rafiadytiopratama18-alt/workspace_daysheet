@@ -22,7 +22,16 @@
 /admin/*
   Cache-Control: no-store
 
-/api/*
+/api/media/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/api/settings
+  Cache-Control: no-store
+
+/api/admin/*
+  Cache-Control: no-store
+
+/api/upload-cover
   Cache-Control: no-store
 
 /apps/*/index.html

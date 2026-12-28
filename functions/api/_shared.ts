@@ -1,3 +1,25 @@
+export interface R2PutOptions {
+  httpMetadata?: {
+    contentType?: string;
+    cacheControl?: string;
+  };
+}
+
+export interface R2ObjectBody {
+  body: ReadableStream | null;
+  httpEtag?: string;
+  httpMetadata?: {
+    contentType?: string;
+    cacheControl?: string;
+  };
+}
+
+export interface R2BucketBinding {
+  get(key: string): Promise<R2ObjectBody | null>;
+  put(key: string, value: ArrayBuffer | ArrayBufferView | ReadableStream | string | Blob, options?: R2PutOptions): Promise<unknown>;
+  delete(key: string): Promise<void>;
+}
+
 export interface PagesEnv {
   SUPABASE_URL?: string;
   VITE_SUPABASE_URL?: string;
@@ -7,6 +29,10 @@ export interface PagesEnv {
   SUPABASE_ROLE_KEY?: string;
   ADMIN_PASSWORD?: string;
   VITE_ADMIN_PASSWORD?: string;
+  PORTFOLIO_R2?: R2BucketBinding;
+  R2_BUCKET?: R2BucketBinding;
+  COVERS_BUCKET?: R2BucketBinding;
+  R2_PUBLIC_URL?: string;
 }
 
 export interface SupabaseConfig {
@@ -15,6 +41,14 @@ export interface SupabaseConfig {
   serviceRoleKey: string;
   configured: boolean;
   canWrite: boolean;
+}
+
+export function getR2Bucket(env: PagesEnv): R2BucketBinding | null {
+  return env.PORTFOLIO_R2 || env.R2_BUCKET || env.COVERS_BUCKET || null;
+}
+
+export function getR2PublicBaseUrl(env: PagesEnv): string {
+  return (env.R2_PUBLIC_URL || "").trim().replace(/\/+$/, "");
 }
 
 export function getSupabaseConfig(env: PagesEnv): SupabaseConfig {

@@ -1,4 +1,6 @@
 import {
+  getR2Bucket,
+  getR2PublicBaseUrl,
   getSupabaseConfig,
   jsonResponse,
   verifyAdminRequest,
@@ -28,11 +30,6 @@ export async function onRequestPost(context: { request: Request; env: PagesEnv }
     return jsonResponse({ ok: false, error: "Sesi admin tidak valid." }, 401);
   }
 
-  const sb = getSupabaseConfig(context.env);
-  if (!sb.canWrite) {
-    return jsonResponse({ ok: false, error: "Supabase Storage belum dikonfigurasi." }, 503);
-  }
-
   let body: { dataUrl?: string; prefix?: string };
   try {
     body = (await context.request.json()) as { dataUrl?: string; prefix?: string };
@@ -57,15 +54,49 @@ export async function onRequestPost(context: { request: Request; env: PagesEnv }
     return jsonResponse({ ok: false, error: "Ukuran gambar maksimal 5 MB." }, 400);
   }
 
-  const safePrefix = String(body.prefix || "cover")
-    .toLowerCase()
-    .replace(/[^a-z0-9-_]/g, "")
-    .slice(0, 32) || "cover";
+  const safePrefix =
+    String(body.prefix || "cover")
+      .toLowerCase()
+      .replace(/[^a-z0-9-_]/g, "")
+      .slice(0, 32) || "cover";
   const rand = Math.random().toString(36).slice(2, 8);
-  const objectPath = `${safePrefix}-${Date.now()}-${rand}.${ext}`;
+  const objectKey = `covers/${safePrefix}-${Date.now()}-${rand}.${ext}`;
+
+  // Priority 1: Cloudflare R2 Bucket (PORTFOLIO_R2 / R2_BUCKET / COVERS_BUCKET)
+  const r2 = getR2Bucket(context.env);
+  if (r2) {
+    try {
+      await r2.put(objectKey, bytes, {
+        httpMetadata: {
+          contentType: mime,
+          cacheControl: "public, max-age=31536000, immutable",
+        },
+      });
+      const publicBase = getR2PublicBaseUrl(context.env);
+      const url = publicBase ? `${publicBase}/${objectKey}` : `/api/media/${objectKey}`;
+      return jsonResponse({ ok: true, storage: "r2", url });
+    } catch (err) {
+      return jsonResponse(
+        {
+          ok: false,
+          error: err instanceof Error ? `Upload ke R2 gagal: ${err.message}` : "Upload ke R2 gagal.",
+        },
+        502,
+      );
+    }
+  }
+
+  // Priority 2: Fallback to Supabase Storage if R2 binding is not attached
+  const sb = getSupabaseConfig(context.env);
+  if (!sb.canWrite) {
+    return jsonResponse(
+      { ok: false, error: "Binding R2 (PORTFOLIO_R2) belum diatur di Cloudflare Pages." },
+      503,
+    );
+  }
 
   try {
-    const uploadRes = await fetch(`${sb.url}/storage/v1/object/portfolio-covers/${objectPath}`, {
+    const uploadRes = await fetch(`${sb.url}/storage/v1/object/portfolio-covers/${objectKey}`, {
       method: "POST",
       headers: {
         apikey: sb.serviceRoleKey,
@@ -87,13 +118,13 @@ export async function onRequestPost(context: { request: Request; env: PagesEnv }
       );
     }
 
-    const publicUrl = `${sb.url}/storage/v1/object/public/portfolio-covers/${objectPath}`;
-    return jsonResponse({ ok: true, url: publicUrl });
+    const publicUrl = `${sb.url}/storage/v1/object/public/portfolio-covers/${objectKey}`;
+    return jsonResponse({ ok: true, storage: "supabase", url: publicUrl });
   } catch (err) {
     return jsonResponse(
       {
         ok: false,
-        error: err instanceof Error ? err.message : "Gagal upload ke Supabase Storage.",
+        error: err instanceof Error ? err.message : "Gagal upload ke Storage.",
       },
       502,
     );

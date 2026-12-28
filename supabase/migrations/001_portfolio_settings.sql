@@ -1,6 +1,7 @@
 -- ============================================================================
--- Daysheet Portofolio - Supabase Migration (Admin Settings & Cover Storage)
--- Jalankan seluruh script ini di Supabase Dashboard -> SQL Editor -> Run
+-- Daysheet Portofolio - Supabase Migration (Admin Settings)
+-- Jalankan script ini di Supabase Dashboard -> SQL Editor -> Run
+-- Catatan: Upload foto sampul memakai Cloudflare R2 (binding PORTFOLIO_R2)
 -- ============================================================================
 
 -- 1. Tabel pengaturan portofolio (card, warna background, top 3 layar PC)
@@ -42,26 +43,3 @@ on public.portfolio_settings
 for select
 to anon, authenticated
 using (true);
-
--- 3. Storage bucket publik untuk upload foto sampul card & layar PC
-insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
-values (
-  'portfolio-covers',
-  'portfolio-covers',
-  true,
-  5242880,
-  array['image/jpeg', 'image/png', 'image/webp', 'image/svg+xml']
-)
-on conflict (id) do update
-set
-  public = true,
-  file_size_limit = 5242880,
-  allowed_mime_types = array['image/jpeg', 'image/png', 'image/webp', 'image/svg+xml'];
-
--- Policy publik read-only untuk gambar di bucket portfolio-covers
-drop policy if exists "Public can view portfolio covers" on storage.objects;
-create policy "Public can view portfolio covers"
-on storage.objects
-for select
-to anon, authenticated
-using (bucket_id = 'portfolio-covers');

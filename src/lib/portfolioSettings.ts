@@ -54,6 +54,7 @@ export function setAdminToken(token: string | null): void {
 export interface RemoteSettingsResponse {
   configured: boolean;
   canWrite: boolean;
+  r2Ready: boolean;
   settings: PortfolioSettings | null;
   error?: string;
 }
@@ -66,15 +67,16 @@ export async function fetchRemotePortfolioSettings(): Promise<RemoteSettingsResp
       headers: { Accept: "application/json" },
     });
     if (!res.ok) {
-      return { configured: false, canWrite: false, settings: null };
+      return { configured: false, canWrite: false, r2Ready: false, settings: null };
     }
     const contentType = res.headers.get("content-type") || "";
     if (!contentType.includes("application/json")) {
-      return { configured: false, canWrite: false, settings: null };
+      return { configured: false, canWrite: false, r2Ready: false, settings: null };
     }
     const data = (await res.json()) as {
       configured?: boolean;
       canWrite?: boolean;
+      r2Ready?: boolean;
       settings?: unknown;
       error?: string;
     };
@@ -89,11 +91,12 @@ export async function fetchRemotePortfolioSettings(): Promise<RemoteSettingsResp
     return {
       configured: Boolean(data.configured),
       canWrite: Boolean(data.canWrite),
+      r2Ready: Boolean(data.r2Ready),
       settings: normalized,
       error: data.error,
     };
   } catch {
-    return { configured: false, canWrite: false, settings: null };
+    return { configured: false, canWrite: false, r2Ready: false, settings: null };
   }
 }
 
@@ -101,6 +104,7 @@ export async function loginAdminRemote(password: string): Promise<{
   ok: boolean;
   token?: string;
   onlineStorage?: boolean;
+  r2Ready?: boolean;
   fallbackLocal?: boolean;
   error?: string;
 }> {
@@ -118,13 +122,19 @@ export async function loginAdminRemote(password: string): Promise<{
       ok?: boolean;
       token?: string;
       onlineStorage?: boolean;
+      r2Ready?: boolean;
       error?: string;
     };
     if (!res.ok || !data.ok) {
       return { ok: false, error: data.error || "Kata sandi salah." };
     }
     if (data.token) setAdminToken(data.token);
-    return { ok: true, token: data.token, onlineStorage: Boolean(data.onlineStorage) };
+    return {
+      ok: true,
+      token: data.token,
+      onlineStorage: Boolean(data.onlineStorage),
+      r2Ready: Boolean(data.r2Ready),
+    };
   } catch {
     return { ok: false, fallbackLocal: true };
   }
