@@ -537,7 +537,7 @@ export function ThreeHeroTour({ projectCount, monitors, isDark }: ThreeHeroTourP
 
     const loader = new GLTFLoader();
     loader.load(
-      "/models/daysheet-desk.glb?v=2",
+      "/models/daysheet-desk.glb?v=3",
       (gltf) => {
         if (disposed) return;
 
