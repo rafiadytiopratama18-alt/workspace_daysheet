@@ -250,8 +250,7 @@ export default function App() {
               <div className="hero-tour-sticky">
                 <div className="hero-backdrop" aria-hidden="true">
                   <div className="hero-grid" />
-                  <div className="hero-aurora hero-aurora-1" />
-                  <div className="hero-aurora hero-aurora-2" />
+                  <div className="hero-ambient-static" />
                 </div>
               </div>
             </section>

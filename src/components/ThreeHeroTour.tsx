@@ -1,7 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import * as THREE from "three";
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
-import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment.js";
 import type { PortfolioProject } from "../types";
 
 interface ThreeHeroTourProps {
@@ -60,36 +59,35 @@ function lerp(a: number, b: number, t: number): number {
 function createMonitorScreenTexture(
   title: string,
   accent: string,
-  coverUrl?: string,
+  coverUrl: string | undefined,
+  onLoaded?: () => void,
 ): { texture: THREE.CanvasTexture; dispose: () => void } {
   const canvas = document.createElement("canvas");
-  canvas.width = 1024;
-  canvas.height = 576;
+  canvas.width = 768;
+  canvas.height = 432;
   const ctx = canvas.getContext("2d");
 
   const texture = new THREE.CanvasTexture(canvas);
   texture.colorSpace = THREE.SRGBColorSpace;
-  texture.anisotropy = 8;
+  texture.anisotropy = 2;
 
   const drawWindowChrome = () => {
     if (!ctx) return;
-    // Sleek dark top desktop bar
-    ctx.fillStyle = "rgba(11, 15, 25, 0.88)";
-    ctx.fillRect(0, 0, canvas.width, 34);
+    ctx.fillStyle = "rgba(11, 15, 25, 0.9)";
+    ctx.fillRect(0, 0, canvas.width, 28);
     ["#ef4444", "#f59e0b", "#10b981"].forEach((dotColor, i) => {
       ctx.fillStyle = dotColor;
       ctx.beginPath();
-      ctx.arc(22 + i * 18, 17, 4.5, 0, Math.PI * 2);
+      ctx.arc(18 + i * 14, 14, 3.8, 0, Math.PI * 2);
       ctx.fill();
     });
 
-    ctx.fillStyle = "rgba(226, 232, 240, 0.9)";
-    ctx.font = "600 14px Inter, system-ui, sans-serif";
-    ctx.fillText(title, 84, 22);
+    ctx.fillStyle = "rgba(226, 232, 240, 0.92)";
+    ctx.font = "600 12px Inter, system-ui, sans-serif";
+    ctx.fillText(title, 66, 18);
 
-    // Subtle divider line
     ctx.fillStyle = "rgba(148, 163, 184, 0.22)";
-    ctx.fillRect(0, 34, canvas.width, 1);
+    ctx.fillRect(0, 28, canvas.width, 1);
   };
 
   const drawFallback = () => {
@@ -100,21 +98,20 @@ function createMonitorScreenTexture(
     ctx.fillStyle = bg;
     ctx.fillRect(0, 0, canvas.width, canvas.height);
 
-    // Sidebar + dashboard panels
-    ctx.fillStyle = "rgba(255,255,255,0.045)";
-    ctx.fillRect(0, 35, 190, canvas.height - 35);
-    ctx.fillStyle = "rgba(255,255,255,0.06)";
-    ctx.fillRect(216, 62, 240, 126);
-    ctx.fillRect(476, 62, 240, 126);
-    ctx.fillRect(736, 62, 260, 126);
-    ctx.fillRect(216, 212, 780, 326);
+    ctx.fillStyle = "rgba(255,255,255,0.05)";
+    ctx.fillRect(0, 29, 142, canvas.height - 29);
+    ctx.fillStyle = "rgba(255,255,255,0.07)";
+    ctx.fillRect(162, 50, 180, 96);
+    ctx.fillRect(358, 50, 180, 96);
+    ctx.fillRect(554, 50, 192, 96);
+    ctx.fillRect(162, 164, 584, 242);
 
     ctx.strokeStyle = accent;
-    ctx.lineWidth = 4;
+    ctx.lineWidth = 3.5;
     ctx.beginPath();
-    ctx.moveTo(248, 480);
-    ctx.bezierCurveTo(380, 440, 480, 310, 620, 355);
-    ctx.bezierCurveTo(750, 395, 840, 270, 964, 290);
+    ctx.moveTo(186, 360);
+    ctx.bezierCurveTo(286, 326, 360, 236, 466, 266);
+    ctx.bezierCurveTo(562, 294, 634, 206, 722, 222);
     ctx.stroke();
 
     drawWindowChrome();
@@ -131,7 +128,7 @@ function createMonitorScreenTexture(
       if (cancelled) return;
       ctx.clearRect(0, 0, canvas.width, canvas.height);
 
-      const contentTop = 35;
+      const contentTop = 29;
       const contentH = canvas.height - contentTop;
       const imgRatio = img.width / Math.max(1, img.height);
       const targetRatio = canvas.width / contentH;
@@ -151,23 +148,23 @@ function createMonitorScreenTexture(
       ctx.drawImage(img, sx, sy, sw, sh, 0, contentTop, canvas.width, contentH);
       drawWindowChrome();
 
-      // Clean subtle bottom status strip
-      const bottomShade = ctx.createLinearGradient(0, canvas.height - 70, 0, canvas.height);
+      const bottomShade = ctx.createLinearGradient(0, canvas.height - 56, 0, canvas.height);
       bottomShade.addColorStop(0, "rgba(11, 15, 25, 0)");
-      bottomShade.addColorStop(1, "rgba(11, 15, 25, 0.78)");
+      bottomShade.addColorStop(1, "rgba(11, 15, 25, 0.8)");
       ctx.fillStyle = bottomShade;
-      ctx.fillRect(0, canvas.height - 70, canvas.width, 70);
+      ctx.fillRect(0, canvas.height - 56, canvas.width, 56);
 
       ctx.fillStyle = accent;
       ctx.beginPath();
-      ctx.arc(28, canvas.height - 24, 5.5, 0, Math.PI * 2);
+      ctx.arc(22, canvas.height - 19, 4.5, 0, Math.PI * 2);
       ctx.fill();
 
       ctx.fillStyle = "#f8fafc";
-      ctx.font = "600 18px Inter, system-ui, sans-serif";
-      ctx.fillText(title, 44, canvas.height - 18);
+      ctx.font = "600 15px Inter, system-ui, sans-serif";
+      ctx.fillText(title, 35, canvas.height - 14);
 
       texture.needsUpdate = true;
+      onLoaded?.();
     };
     img.src = coverUrl;
   }
@@ -184,14 +181,16 @@ function createMonitorScreenTexture(
 export function ThreeHeroTour({ projects, isDark }: ThreeHeroTourProps) {
   const trackRef = useRef<HTMLElement | null>(null);
   const canvasHostRef = useRef<HTMLDivElement | null>(null);
+  const heroIntroRef = useRef<HTMLDivElement | null>(null);
+  const tourCardRefs = useRef<Array<HTMLElement | null>>([null, null, null]);
+
   const progressRef = useRef(0);
   const pointerRef = useRef({ x: 0, y: 0 });
   const isDarkRef = useRef(isDark);
-  isDarkRef.current = isDark;
+  const wakeRenderRef = useRef<(() => void) | null>(null);
+  const activeStageRef = useRef<0 | 1 | 2 | 3>(0);
 
   const [activeStage, setActiveStage] = useState<0 | 1 | 2 | 3>(0);
-  const [heroFade, setHeroFade] = useState(0);
-  const [stepStrengths, setStepStrengths] = useState<[number, number, number]>([0, 0, 0]);
   const [modelLoaded, setModelLoaded] = useState(false);
 
   const featuredScreens = useMemo(() => {
@@ -201,11 +200,16 @@ export function ThreeHeroTour({ projects, isDark }: ThreeHeroTourProps) {
     return { left, center, right };
   }, [projects]);
 
-  // Track scroll progress across the 4-phase sticky stage (Hero + 3 Monitor Tours)
+  useEffect(() => {
+    isDarkRef.current = isDark;
+    wakeRenderRef.current?.();
+  }, [isDark]);
+
+  // Pure DOM-ref scroll driver: ZERO React re-renders per scroll frame!
   useEffect(() => {
     let raf = 0;
 
-    const updateFromScroll = () => {
+    const applyScrollDom = () => {
       raf = 0;
       const track = trackRef.current;
       if (!track) return;
@@ -215,26 +219,57 @@ export function ThreeHeroTour({ projects, isDark }: ThreeHeroTourProps) {
       const maxScroll = Math.max(1, track.offsetHeight - (window.innerHeight - navOffset));
       const p = clamp01((navOffset - rect.top) / maxScroll);
       progressRef.current = p;
+      wakeRenderRef.current?.();
 
-      const nextHeroFade = smoothstep(0.03, 0.16, p);
+      // Update Hero intro directly on DOM
+      const heroFade = smoothstep(0.03, 0.16, p);
+      const heroEl = heroIntroRef.current;
+      if (heroEl) {
+        const heroOpacity = 1 - heroFade;
+        heroEl.style.opacity = heroOpacity.toFixed(3);
+        heroEl.style.transform = `translate3d(0, ${(-heroFade * 28).toFixed(1)}px, 0)`;
+        heroEl.style.pointerEvents = heroOpacity > 0.15 ? "auto" : "none";
+      }
 
-      // Step 1 (Left Monitor): ~0.18 -> 0.46
-      const s1 = clamp01(smoothstep(0.16, 0.25, p) * (1 - smoothstep(0.41, 0.49, p)));
-      // Step 2 (Center Monitor): ~0.48 -> 0.74
-      const s2 = clamp01(smoothstep(0.47, 0.56, p) * (1 - smoothstep(0.7, 0.77, p)));
-      // Step 3 (Right Monitor): ~0.76 -> 1.00
-      const s3 = clamp01(smoothstep(0.75, 0.84, p));
+      // Update 3 Tour cards directly on DOM
+      const strengths = [
+        clamp01(smoothstep(0.16, 0.25, p) * (1 - smoothstep(0.41, 0.49, p))),
+        clamp01(smoothstep(0.47, 0.56, p) * (1 - smoothstep(0.7, 0.77, p))),
+        clamp01(smoothstep(0.75, 0.84, p)),
+      ];
 
-      setHeroFade(nextHeroFade);
-      setStepStrengths([s1, s2, s3]);
-      setActiveStage(p < 0.18 ? 0 : p < 0.47 ? 1 : p < 0.75 ? 2 : 3);
+      TOUR_STEPS.forEach((step, idx) => {
+        const el = tourCardRefs.current[idx];
+        if (!el) return;
+        const s = strengths[idx];
+        const isActive = s > 0.35;
+        const tx =
+          step.align === "right"
+            ? (1 - s) * 28
+            : step.align === "left"
+              ? (1 - s) * -28
+              : 0;
+        const ty = (1 - s) * 18;
+        el.style.opacity = s.toFixed(3);
+        el.style.transform = `translate3d(${tx.toFixed(1)}px, ${ty.toFixed(1)}px, 0)`;
+        el.style.pointerEvents = isActive ? "auto" : "none";
+        el.setAttribute("aria-hidden", isActive ? "false" : "true");
+        el.classList.toggle("is-active", isActive);
+      });
+
+      // Only trigger React state update when integer stage actually changes (0..3)
+      const nextStage: 0 | 1 | 2 | 3 = p < 0.18 ? 0 : p < 0.47 ? 1 : p < 0.75 ? 2 : 3;
+      if (nextStage !== activeStageRef.current) {
+        activeStageRef.current = nextStage;
+        setActiveStage(nextStage);
+      }
     };
 
     const scheduleUpdate = () => {
-      if (!raf) raf = window.requestAnimationFrame(updateFromScroll);
+      if (!raf) raf = window.requestAnimationFrame(applyScrollDom);
     };
 
-    updateFromScroll();
+    applyScrollDom();
     window.addEventListener("scroll", scheduleUpdate, { passive: true });
     window.addEventListener("resize", scheduleUpdate, { passive: true });
     return () => {
@@ -244,7 +279,7 @@ export function ThreeHeroTour({ projects, isDark }: ThreeHeroTourProps) {
     };
   }, []);
 
-  // Initialize Three.js WebGL stage & load Blender-compatible Triple-Monitor Desk GLB
+  // Ultra-lightweight demand-driven Three.js WebGL renderer (0% GPU when idle!)
   useEffect(() => {
     const host = canvasHostRef.current;
     const track = trackRef.current;
@@ -261,15 +296,24 @@ export function ThreeHeroTour({ projects, isDark }: ThreeHeroTourProps) {
         antialias: true,
         alpha: true,
         powerPreference: "high-performance",
+        stencil: false,
       });
     } catch {
       return;
     }
 
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
-    renderer.setSize(host.clientWidth || window.innerWidth, host.clientHeight || window.innerHeight);
+    // Cap DPR at 1.25 -> cuts fragment workload up to 3x on high-DPI laptops while staying crisp
+    const applySize = () => {
+      const w = host.clientWidth || window.innerWidth;
+      const h = Math.max(1, host.clientHeight || window.innerHeight);
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.25));
+      renderer.setSize(w, h, false);
+      return { w, h };
+    };
+
+    const initialSize = applySize();
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = isDarkRef.current ? 1.18 : 1.06;
+    renderer.toneMappingExposure = isDarkRef.current ? 1.15 : 1.05;
     renderer.outputColorSpace = THREE.SRGBColorSpace;
     host.appendChild(renderer.domElement);
 
@@ -277,68 +321,159 @@ export function ThreeHeroTour({ projects, isDark }: ThreeHeroTourProps) {
 
     const camera = new THREE.PerspectiveCamera(
       38,
-      (host.clientWidth || window.innerWidth) / Math.max(1, host.clientHeight || window.innerHeight),
+      initialSize.w / initialSize.h,
       0.1,
-      60,
+      40,
     );
     camera.position.set(0, 1.52, 5.95);
 
-    // Realistic studio softbox reflections (PMREM RoomEnvironment)
-    const pmrem = new THREE.PMREMGenerator(renderer);
-    const roomEnv = new RoomEnvironment();
-    const envTarget = pmrem.fromScene(roomEnv, 0.04);
-    scene.environment = envTarget.texture;
-    roomEnv.dispose();
+    // Fast 3-light studio rig (ZERO heavy PMREM cubemap / PointLight per-pixel loops)
+    const hemiLight = new THREE.HemisphereLight(0xf8fafc, 0x1e293b, 1.35);
+    scene.add(hemiLight);
 
-    // Grounded architectural studio lighting (warm desk lamp + cool screen fill)
-    const ambient = new THREE.AmbientLight(0xffffff, 0.52);
-    scene.add(ambient);
-
-    const keyLight = new THREE.DirectionalLight(0xf8fafc, 1.45);
-    keyLight.position.set(3.5, 6.2, 5.4);
+    const keyLight = new THREE.DirectionalLight(0xffffff, 1.65);
+    keyLight.position.set(3.2, 5.8, 5.2);
     scene.add(keyLight);
 
-    // Practical overhead monitor lightbar illuminating keyboard & desk mat
-    const deskLightBar = new THREE.PointLight(0xfff5e4, 2.2, 5.5, 1.6);
-    deskLightBar.position.set(0, 1.58, -0.15);
-    scene.add(deskLightBar);
+    const rimLight = new THREE.DirectionalLight(0x60a5fa, 0.85);
+    rimLight.position.set(-4.5, 2.4, -3.5);
+    scene.add(rimLight);
 
-    // Subtle practical bias lights behind desk (cool cyan left + warm amber right)
-    const leftBiasLight = new THREE.PointLight(0x38bdf8, 1.9, 7.5, 1.5);
-    leftBiasLight.position.set(-2.6, 0.85, -1.55);
-    scene.add(leftBiasLight);
+    const warmFill = new THREE.DirectionalLight(0xfde68a, 0.45);
+    warmFill.position.set(4.5, 1.8, -2.5);
+    scene.add(warmFill);
 
-    const rightBiasLight = new THREE.PointLight(0xf59e0b, 1.35, 7.5, 1.5);
-    rightBiasLight.position.set(2.6, 0.95, -1.55);
-    scene.add(rightBiasLight);
+    let rafId = 0;
+    let inViewport = true;
+    let disposed = false;
+    let lastTime = performance.now();
+    let smoothProgress = progressRef.current;
+    const smoothLookAt = new THREE.Vector3(0, 1.38, -0.25);
+    const targetCamPos = new THREE.Vector3();
+    const targetLookAt = new THREE.Vector3();
 
-    // Build crisp 16:9 screen textures from real portfolio projects
+    const screenMaterials: {
+      left: THREE.MeshBasicMaterial | null;
+      center: THREE.MeshBasicMaterial | null;
+      right: THREE.MeshBasicMaterial | null;
+    } = { left: null, center: null, right: null };
+
+    const dimColor = new THREE.Color("#cfd8e3");
+    const brightColor = new THREE.Color("#ffffff");
+
+    const renderFrame = (now: number) => {
+      rafId = 0;
+      if (disposed || !inViewport || document.hidden) return;
+
+      const dt = Math.min(0.05, Math.max(0.001, (now - lastTime) / 1000));
+      lastTime = now;
+
+      const damp = 1 - Math.exp(-8.5 * dt);
+      const prevP = smoothProgress;
+      smoothProgress = lerp(smoothProgress, progressRef.current, damp);
+
+      const targetExposure = isDarkRef.current ? 1.15 : 1.05;
+      renderer.toneMappingExposure = lerp(renderer.toneMappingExposure, targetExposure, damp);
+
+      const p = smoothProgress;
+      const isCompact = (host.clientWidth || window.innerWidth) <= 860;
+
+      const seg1 = smoothstep(0.04, 0.3, p);
+      const seg2 = smoothstep(0.38, 0.6, p);
+      const seg3 = smoothstep(0.68, 0.9, p);
+
+      const cam0 = isCompact ? [0, 1.55, 8.3] : [0, 1.52, 5.95];
+      const look0 = isCompact ? [0, 1.28, -0.2] : [0, 1.38, -0.25];
+
+      const cam1 = isCompact ? [-1.52, 1.05, 3.65] : [-0.72, 1.04, 2.75];
+      const look1 = isCompact ? [-2.2, 0.62, -0.04] : [-1.52, 0.94, -0.04];
+
+      const cam2 = isCompact ? [0, 1.08, 3.45] : [0, 1.06, 2.68];
+      const look2 = isCompact ? [0, 0.56, -0.44] : [0, 0.72, -0.44];
+
+      const cam3 = isCompact ? [1.52, 1.05, 3.65] : [0.72, 1.04, 2.75];
+      const look3 = isCompact ? [2.2, 0.62, -0.04] : [1.52, 0.94, -0.04];
+
+      let cx = lerp(lerp(lerp(cam0[0], cam1[0], seg1), cam2[0], seg2), cam3[0], seg3);
+      let cy = lerp(lerp(lerp(cam0[1], cam1[1], seg1), cam2[1], seg2), cam3[1], seg3);
+      let cz = lerp(lerp(lerp(cam0[2], cam1[2], seg1), cam2[2], seg2), cam3[2], seg3);
+
+      let lx = lerp(lerp(lerp(look0[0], look1[0], seg1), look2[0], seg2), look3[0], seg3);
+      let ly = lerp(lerp(lerp(look0[1], look1[1], seg1), look2[1], seg2), look3[1], seg3);
+      let lz = lerp(lerp(lerp(look0[2], look1[2], seg1), look2[2], seg2), look3[2], seg3);
+
+      const parallaxScale = reducedMotion ? 0 : isCompact ? 0.05 : 0.14;
+      const px = pointerRef.current.x * parallaxScale;
+      const py = pointerRef.current.y * (parallaxScale * 0.6);
+
+      targetCamPos.set(cx + px, cy - py, cz);
+      targetLookAt.set(lx, ly, lz);
+
+      camera.position.lerp(targetCamPos, damp);
+      smoothLookAt.lerp(targetLookAt, damp);
+      camera.lookAt(smoothLookAt);
+
+      // Zero-cost focus tint on MeshBasicMaterial screens
+      const focusLeft = seg1 * (1 - seg2);
+      const focusCenter = seg2 * (1 - seg3);
+      const focusRight = seg3;
+      const wideBoost = 1 - seg1;
+
+      if (screenMaterials.left) {
+        screenMaterials.left.color.lerpColors(dimColor, brightColor, Math.max(focusLeft, wideBoost * 0.8));
+      }
+      if (screenMaterials.center) {
+        screenMaterials.center.color.lerpColors(dimColor, brightColor, Math.max(focusCenter, wideBoost));
+      }
+      if (screenMaterials.right) {
+        screenMaterials.right.color.lerpColors(dimColor, brightColor, Math.max(focusRight, wideBoost * 0.8));
+      }
+
+      renderer.render(scene, camera);
+
+      // Demand-driven stop: if camera & progress settled, pause rAF until next scroll/mouse event!
+      const stillMoving =
+        Math.abs(progressRef.current - smoothProgress) > 0.0004 ||
+        Math.abs(smoothProgress - prevP) > 0.0002 ||
+        camera.position.distanceToSquared(targetCamPos) > 0.00008 ||
+        smoothLookAt.distanceToSquared(targetLookAt) > 0.00008 ||
+        Math.abs(renderer.toneMappingExposure - targetExposure) > 0.002;
+
+      if (stillMoving) {
+        rafId = window.requestAnimationFrame(renderFrame);
+      }
+    };
+
+    const wakeRender = () => {
+      if (disposed || !inViewport || document.hidden) return;
+      if (!rafId) {
+        lastTime = performance.now();
+        rafId = window.requestAnimationFrame(renderFrame);
+      }
+    };
+    wakeRenderRef.current = wakeRender;
+
+    // Build crisp 16:9 screen textures
     const texDisposers: Array<() => void> = [];
     const leftTex = createMonitorScreenTexture(
       featuredScreens.left?.name || "StokRuang",
       featuredScreens.left?.accent || "#0d9488",
       featuredScreens.left?.cover,
+      wakeRender,
     );
     const centerTex = createMonitorScreenTexture(
       featuredScreens.center?.name || "FieldForce Hub",
       featuredScreens.center?.accent || "#2563eb",
       featuredScreens.center?.cover,
+      wakeRender,
     );
     const rightTex = createMonitorScreenTexture(
       featuredScreens.right?.name || "1.7 One Decoration",
       featuredScreens.right?.accent || "#4f46e5",
       featuredScreens.right?.cover,
+      wakeRender,
     );
     texDisposers.push(leftTex.dispose, centerTex.dispose, rightTex.dispose);
-
-    const screenMaterials: {
-      left: THREE.MeshPhysicalMaterial | null;
-      center: THREE.MeshPhysicalMaterial | null;
-      right: THREE.MeshPhysicalMaterial | null;
-    } = { left: null, center: null, right: null };
-
-    let workstationRoot: THREE.Object3D | null = null;
-    let disposed = false;
 
     const loader = new GLTFLoader();
     loader.load(
@@ -350,56 +485,25 @@ export function ThreeHeroTour({ projects, isDark }: ThreeHeroTourProps) {
         model.traverse((obj) => {
           if (!(obj instanceof THREE.Mesh)) return;
 
+          // Self-lit MeshBasicMaterial for screens = ultra-fast shader + vivid IPS look
           if (obj.name === "LeftScreen") {
-            const mat = new THREE.MeshPhysicalMaterial({
-              map: leftTex.texture,
-              emissiveMap: leftTex.texture,
-              emissive: new THREE.Color("#ffffff"),
-              emissiveIntensity: 0.42,
-              roughness: 0.16,
-              metalness: 0.04,
-              clearcoat: 0.72,
-              clearcoatRoughness: 0.1,
-              envMapIntensity: 0.5,
-            });
+            const mat = new THREE.MeshBasicMaterial({ map: leftTex.texture, color: "#eef2f6" });
             obj.material = mat;
             screenMaterials.left = mat;
           } else if (obj.name === "CenterScreen") {
-            const mat = new THREE.MeshPhysicalMaterial({
-              map: centerTex.texture,
-              emissiveMap: centerTex.texture,
-              emissive: new THREE.Color("#ffffff"),
-              emissiveIntensity: 0.48,
-              roughness: 0.16,
-              metalness: 0.04,
-              clearcoat: 0.72,
-              clearcoatRoughness: 0.1,
-              envMapIntensity: 0.5,
-            });
+            const mat = new THREE.MeshBasicMaterial({ map: centerTex.texture, color: "#ffffff" });
             obj.material = mat;
             screenMaterials.center = mat;
           } else if (obj.name === "RightScreen") {
-            const mat = new THREE.MeshPhysicalMaterial({
-              map: rightTex.texture,
-              emissiveMap: rightTex.texture,
-              emissive: new THREE.Color("#ffffff"),
-              emissiveIntensity: 0.42,
-              roughness: 0.16,
-              metalness: 0.04,
-              clearcoat: 0.72,
-              clearcoatRoughness: 0.1,
-              envMapIntensity: 0.5,
-            });
+            const mat = new THREE.MeshBasicMaterial({ map: rightTex.texture, color: "#eef2f6" });
             obj.material = mat;
             screenMaterials.right = mat;
-          } else if (obj.material instanceof THREE.MeshStandardMaterial) {
-            obj.material.envMapIntensity = obj.material.name === "DeskFeltMat" ? 0.35 : 0.95;
           }
         });
 
-        workstationRoot = model.getObjectByName("WorkstationRoot") || model;
         scene.add(model);
         setModelLoaded(true);
+        wakeRender();
       },
       undefined,
       () => {
@@ -409,147 +513,34 @@ export function ThreeHeroTour({ projects, isDark }: ThreeHeroTourProps) {
 
     const handleResize = () => {
       if (!host) return;
-      const w = host.clientWidth || window.innerWidth;
-      const h = Math.max(1, host.clientHeight || window.innerHeight);
+      const { w, h } = applySize();
       camera.aspect = w / h;
       camera.updateProjectionMatrix();
-      renderer.setSize(w, h);
+      wakeRender();
     };
     window.addEventListener("resize", handleResize);
 
-    // Pause WebGL render loop automatically when hero is scrolled out of view
-    let inViewport = true;
     const visibilityObserver =
       typeof IntersectionObserver !== "undefined"
         ? new IntersectionObserver(
             (entries) => {
               inViewport = entries.some((e) => e.isIntersecting);
+              if (inViewport) wakeRender();
             },
-            { rootMargin: "160px 0px" },
+            { rootMargin: "120px 0px" },
           )
         : null;
     visibilityObserver?.observe(track);
 
-    let rafId = 0;
-    let lastTime = performance.now();
-    let smoothProgress = progressRef.current;
-    const smoothLookAt = new THREE.Vector3(0, 1.38, -0.25);
-    const targetCamPos = new THREE.Vector3();
-    const targetLookAt = new THREE.Vector3();
-
-    const animate = (now: number) => {
-      rafId = window.requestAnimationFrame(animate);
-      if (!inViewport || document.hidden) {
-        lastTime = now;
-        return;
-      }
-
-      const dt = Math.min(0.05, Math.max(0.001, (now - lastTime) / 1000));
-      lastTime = now;
-
-      const damp = 1 - Math.exp(-6.8 * dt);
-      smoothProgress = lerp(smoothProgress, progressRef.current, damp);
-
-      renderer.toneMappingExposure = lerp(
-        renderer.toneMappingExposure,
-        isDarkRef.current ? 1.18 : 1.06,
-        damp,
-      );
-
-      const p = smoothProgress;
-      const isCompact = (host.clientWidth || window.innerWidth) <= 860;
-
-      // 3 smooth transitions across the 4 poses:
-      // Pose 0 (Wide 3-Monitor Hero) -> Pose 1 (Left Monitor) -> Pose 2 (Center Monitor) -> Pose 3 (Right Monitor)
-      const seg1 = smoothstep(0.04, 0.3, p);
-      const seg2 = smoothstep(0.38, 0.6, p);
-      const seg3 = smoothstep(0.68, 0.9, p);
-
-      // Pose 0: Wide architectural shot of all 3 big monitors + desk
-      const cam0 = isCompact ? [0, 1.55, 8.3] : [0, 1.52, 5.95];
-      const look0 = isCompact ? [0, 1.28, -0.2] : [0, 1.38, -0.25];
-
-      // Pose 1: Close-up facing the BIG Left Monitor (monitor on left, Tour Card 01 on right)
-      const cam1 = isCompact ? [-1.52, 1.05, 3.65] : [-0.72, 1.04, 2.75];
-      const look1 = isCompact ? [-2.2, 0.62, -0.04] : [-1.52, 0.94, -0.04];
-
-      // Pose 2: Dramatic centered close-up of the BIG Center Monitor + lightbar (Tour Card 02 bottom-center)
-      const cam2 = isCompact ? [0, 1.08, 3.45] : [0, 1.06, 2.68];
-      const look2 = isCompact ? [0, 0.56, -0.44] : [0, 0.72, -0.44];
-
-      // Pose 3: Close-up facing the BIG Right Monitor (monitor on right, Tour Card 03 on left)
-      const cam3 = isCompact ? [1.52, 1.05, 3.65] : [0.72, 1.04, 2.75];
-      const look3 = isCompact ? [2.2, 0.62, -0.04] : [1.52, 0.94, -0.04];
-
-      let cx = lerp(cam0[0], cam1[0], seg1);
-      let cy = lerp(cam0[1], cam1[1], seg1);
-      let cz = lerp(cam0[2], cam1[2], seg1);
-
-      cx = lerp(cx, cam2[0], seg2);
-      cy = lerp(cy, cam2[1], seg2);
-      cz = lerp(cz, cam2[2], seg2);
-
-      cx = lerp(cx, cam3[0], seg3);
-      cy = lerp(cy, cam3[1], seg3);
-      cz = lerp(cz, cam3[2], seg3);
-
-      let lx = lerp(look0[0], look1[0], seg1);
-      let ly = lerp(look0[1], look1[1], seg1);
-      let lz = lerp(look0[2], look1[2], seg1);
-
-      lx = lerp(lx, look2[0], seg2);
-      ly = lerp(ly, look2[1], seg2);
-      lz = lerp(lz, look2[2], seg2);
-
-      lx = lerp(lx, look3[0], seg3);
-      ly = lerp(ly, look3[1], seg3);
-      lz = lerp(lz, look3[2], seg3);
-
-      // Subtle grounded pointer parallax (like gently leaning your head left/right)
-      const parallaxScale = reducedMotion ? 0 : isCompact ? 0.06 : 0.16;
-      const px = pointerRef.current.x * parallaxScale;
-      const py = pointerRef.current.y * (parallaxScale * 0.65);
-
-      targetCamPos.set(cx + px, cy - py, cz);
-      targetLookAt.set(lx, ly, lz);
-
-      camera.position.lerp(targetCamPos, damp);
-      smoothLookAt.lerp(targetLookAt, damp);
-      camera.lookAt(smoothLookAt);
-
-      // Gently boost screen glow on whichever monitor is currently in focus
-      const focusLeft = seg1 * (1 - seg2);
-      const focusCenter = seg2 * (1 - seg3);
-      const focusRight = seg3;
-
-      if (screenMaterials.left) {
-        screenMaterials.left.emissiveIntensity = lerp(0.36, 0.64, focusLeft);
-      }
-      if (screenMaterials.center) {
-        screenMaterials.center.emissiveIntensity = lerp(0.4, 0.66, focusCenter);
-      }
-      if (screenMaterials.right) {
-        screenMaterials.right.emissiveIntensity = lerp(0.36, 0.64, focusRight);
-      }
-
-      // Subtle settle-in breath on desk root (zero floating/spinning gimmicks!)
-      if (workstationRoot) {
-        workstationRoot.position.y = lerp(workstationRoot.position.y, 0, damp);
-      }
-
-      renderer.render(scene, camera);
-    };
-
-    rafId = window.requestAnimationFrame(animate);
+    wakeRender();
 
     return () => {
       disposed = true;
-      window.cancelAnimationFrame(rafId);
+      wakeRenderRef.current = null;
+      if (rafId) window.cancelAnimationFrame(rafId);
       window.removeEventListener("resize", handleResize);
       visibilityObserver?.disconnect();
       texDisposers.forEach((fn) => fn());
-      envTarget.dispose();
-      pmrem.dispose();
 
       scene.traverse((obj) => {
         if (obj instanceof THREE.Mesh) {
@@ -573,9 +564,9 @@ export function ThreeHeroTour({ projects, isDark }: ThreeHeroTourProps) {
     const rect = e.currentTarget.getBoundingClientRect();
     const nx = ((e.clientX - rect.left) / Math.max(1, rect.width)) * 2 - 1;
     const ny = ((e.clientY - rect.top) / Math.max(1, rect.height)) * 2 - 1;
-    pointerRef.current = { x: nx, y: ny };
-    e.currentTarget.style.setProperty("--mx", `${e.clientX - rect.left}px`);
-    e.currentTarget.style.setProperty("--my", `${e.clientY - rect.top}px`);
+    pointerRef.current.x = nx;
+    pointerRef.current.y = ny;
+    wakeRenderRef.current?.();
   };
 
   const scrollToStage = (stage: 0 | 1 | 2 | 3) => {
@@ -596,9 +587,6 @@ export function ThreeHeroTour({ projects, isDark }: ThreeHeroTourProps) {
     });
   };
 
-  const heroOpacity = 1 - heroFade;
-  const heroTranslateY = -heroFade * 32;
-
   return (
     <section
       id="home"
@@ -607,12 +595,10 @@ export function ThreeHeroTour({ projects, isDark }: ThreeHeroTourProps) {
       onMouseMove={handlePointerMove}
     >
       <div className="hero-tour-sticky">
-        {/* Clean studio ambiance (respects /admin background color, zero stars) */}
+        {/* Static GPU-free studio backdrop (zero blur(80px) repaints) */}
         <div className="hero-backdrop" aria-hidden="true">
           <div className="hero-grid" />
-          <div className="hero-aurora hero-aurora-1" />
-          <div className="hero-aurora hero-aurora-2" />
-          <div className="hero-spotlight" />
+          <div className="hero-ambient-static" />
         </div>
 
         {/* Live 3D Triple-Monitor Studio Desk Stage */}
@@ -623,14 +609,7 @@ export function ThreeHeroTour({ projects, isDark }: ThreeHeroTourProps) {
         />
 
         {/* Phase 0: Opening 1-Screen Hero Typography (Zero CTA buttons) */}
-        <div
-          className="hero-intro-layer"
-          style={{
-            opacity: heroOpacity,
-            transform: `translate3d(0, ${heroTranslateY}px, 0)`,
-            pointerEvents: heroOpacity > 0.15 ? "auto" : "none",
-          }}
-        >
+        <div className="hero-intro-layer" ref={heroIntroRef}>
           <div className="container hero-intro-inner">
             <div className="hero-pill">
               <span className="hero-pill-dot" />
@@ -649,38 +628,25 @@ export function ThreeHeroTour({ projects, isDark }: ThreeHeroTourProps) {
 
         {/* 3 Scroll Tour Explanations (Left Monitor -> Center Monitor -> Right Monitor) */}
         <div className="container hero-tour-overlays">
-          {TOUR_STEPS.map((step, idx) => {
-            const strength = stepStrengths[idx];
-            const isActive = strength > 0.35;
-            const tx =
-              step.align === "right"
-                ? (1 - strength) * 32
-                : step.align === "left"
-                  ? (1 - strength) * -32
-                  : 0;
-            const ty = (1 - strength) * 22;
-
-            return (
-              <article
-                key={step.number}
-                className={`tour-card tour-card-${step.align} ${isActive ? "is-active" : ""}`}
-                style={{
-                  opacity: strength,
-                  transform: `translate3d(${tx}px, ${ty}px, 0)`,
-                  pointerEvents: isActive ? "auto" : "none",
-                }}
-                aria-hidden={!isActive}
-              >
-                <div className="tour-card-kicker">
-                  <span className="tour-card-num">{step.number}</span>
-                  <span className="tour-card-sep" />
-                  <span className="tour-card-tag">{step.tag}</span>
-                </div>
-                <h2>{step.title}</h2>
-                <p>{step.description}</p>
-              </article>
-            );
-          })}
+          {TOUR_STEPS.map((step, idx) => (
+            <article
+              key={step.number}
+              ref={(el) => {
+                tourCardRefs.current[idx] = el;
+              }}
+              className={`tour-card tour-card-${step.align}`}
+              style={{ opacity: 0, pointerEvents: "none" }}
+              aria-hidden="true"
+            >
+              <div className="tour-card-kicker">
+                <span className="tour-card-num">{step.number}</span>
+                <span className="tour-card-sep" />
+                <span className="tour-card-tag">{step.tag}</span>
+              </div>
+              <h2>{step.title}</h2>
+              <p>{step.description}</p>
+            </article>
+          ))}
         </div>
 
         {/* Minimal Right-Edge 4-Point Monitor Tour Indicator */}

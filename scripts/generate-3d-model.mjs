@@ -50,11 +50,11 @@ function createBeveledBox(width, height, depth, radius = 0.04, bevel = 0.012) {
   const raw = new THREE.ExtrudeGeometry(shape, {
     depth,
     bevelEnabled: true,
-    bevelSegments: 2,
+    bevelSegments: 1,
     steps: 1,
     bevelSize: bevel,
     bevelThickness: bevel,
-    curveSegments: 6,
+    curveSegments: 4,
   });
   raw.center();
   raw.deleteAttribute("uv");
@@ -265,7 +265,7 @@ function buildTripleMonitorDeskScene() {
   rigGroup.add(clampBase);
 
   const centerPole = new THREE.Mesh(
-    new THREE.CylinderGeometry(0.045, 0.048, 1.12, 20),
+    new THREE.CylinderGeometry(0.045, 0.048, 1.12, 12),
     materials.matteBlackMetal,
   );
   centerPole.name = "RigCenterPole";
@@ -282,7 +282,7 @@ function buildTripleMonitorDeskScene() {
   [-1, 1].forEach((dir) => {
     const side = dir < 0 ? "Left" : "Right";
     const armCollar = new THREE.Mesh(
-      new THREE.CylinderGeometry(0.065, 0.065, 0.14, 18),
+      new THREE.CylinderGeometry(0.065, 0.065, 0.14, 12),
       materials.anodizedSilver,
     );
     armCollar.name = `RigCollar_${side}`;
@@ -298,7 +298,7 @@ function buildTripleMonitorDeskScene() {
 
     // Elbow joint
     const elbow = new THREE.Mesh(
-      new THREE.CylinderGeometry(0.048, 0.048, 0.11, 16),
+      new THREE.CylinderGeometry(0.048, 0.048, 0.11, 10),
       materials.anodizedSilver,
     );
     elbow.name = `RigElbow_${side}`;
@@ -328,7 +328,7 @@ function buildTripleMonitorDeskScene() {
   lightBarGroup.position.set(0, 0.695, 0.04);
 
   const lightBarTube = new THREE.Mesh(
-    new THREE.CylinderGeometry(0.024, 0.024, 1.38, 16),
+    new THREE.CylinderGeometry(0.024, 0.024, 1.38, 10),
     materials.matteBlackMetal,
   );
   lightBarTube.rotation.z = Math.PI / 2;
@@ -441,13 +441,13 @@ function buildTripleMonitorDeskScene() {
   mugGroup.position.set(-1.92, 0.13, 0.56);
 
   const mugBody = new THREE.Mesh(
-    new THREE.CylinderGeometry(0.11, 0.102, 0.25, 24),
+    new THREE.CylinderGeometry(0.11, 0.102, 0.25, 14),
     materials.ceramicMug,
   );
   mugGroup.add(mugBody);
 
   const mugHandle = new THREE.Mesh(
-    new THREE.TorusGeometry(0.068, 0.016, 10, 20, Math.PI),
+    new THREE.TorusGeometry(0.068, 0.016, 6, 12, Math.PI),
     materials.ceramicMug,
   );
   mugHandle.rotation.z = -Math.PI / 2;

@@ -69,8 +69,7 @@ button {
   position: sticky;
   top: 0;
   z-index: 30;
-  background: var(--nav-bg);
-  backdrop-filter: blur(12px);
+  background: var(--surface);
   border-bottom: 1px solid var(--border);
 }
 
@@ -190,79 +189,20 @@ button {
   position: absolute;
   inset: 0;
   background-image:
-    linear-gradient(to right, rgba(148, 163, 184, 0.17) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(148, 163, 184, 0.17) 1px, transparent 1px);
+    linear-gradient(to right, rgba(148, 163, 184, 0.14) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(148, 163, 184, 0.14) 1px, transparent 1px);
   background-size: 48px 48px;
   -webkit-mask-image: radial-gradient(ellipse 84% 78% at 50% 44%, #000 34%, transparent 100%);
   mask-image: radial-gradient(ellipse 84% 78% at 50% 44%, #000 34%, transparent 100%);
-  animation: gridPan 26s linear infinite;
 }
 
-.hero-aurora {
-  position: absolute;
-  border-radius: 999px;
-  filter: blur(80px);
-  opacity: 0.52;
-  will-change: transform;
-}
-
-.hero-aurora-1 {
-  width: 580px;
-  height: 400px;
-  top: -120px;
-  left: -80px;
-  background: radial-gradient(circle at 40% 40%, rgba(37, 99, 235, 0.44), rgba(56, 189, 248, 0.16) 65%, transparent 100%);
-  animation: auroraFloat1 16s ease-in-out infinite alternate;
-}
-
-.hero-aurora-2 {
-  width: 600px;
-  height: 420px;
-  top: -90px;
-  right: -110px;
-  background: radial-gradient(circle at 50% 50%, rgba(13, 148, 136, 0.38), rgba(99, 102, 241, 0.18) 65%, transparent 100%);
-  animation: auroraFloat2 19s ease-in-out infinite alternate;
-}
-
-.hero-aurora-3 {
-  width: 520px;
-  height: 300px;
-  bottom: -140px;
-  left: 30%;
-  background: radial-gradient(circle at 50% 50%, rgba(79, 70, 229, 0.3), rgba(14, 165, 233, 0.14) 65%, transparent 100%);
-  animation: auroraFloat3 22s ease-in-out infinite alternate;
-}
-
-.hero-beam {
-  position: absolute;
-  height: 1px;
-  width: 44%;
-  background: linear-gradient(90deg, transparent, rgba(37, 99, 235, 0.5), rgba(20, 184, 166, 0.5), transparent);
-  opacity: 0.65;
-  will-change: transform, opacity;
-}
-
-.hero-beam-1 {
-  top: 22%;
-  left: -44%;
-  animation: beamSweep 9s cubic-bezier(0.4, 0, 0.2, 1) infinite;
-}
-
-.hero-beam-2 {
-  bottom: 20%;
-  right: -44%;
-  animation: beamSweepReverse 12s cubic-bezier(0.4, 0, 0.2, 1) infinite 2.5s;
-}
-
-.hero-spotlight {
+.hero-ambient-static {
   position: absolute;
   inset: 0;
-  background: radial-gradient(
-    520px circle at var(--mx) var(--my),
-    rgba(37, 99, 235, 0.12),
-    transparent 65%
-  );
-  transition: background 0.12s linear;
+  background:
+    radial-gradient(640px 380px at 14% 16%, rgba(37, 99, 235, 0.14), transparent 72%),
+    radial-gradient(620px 380px at 86% 20%, rgba(13, 148, 136, 0.12), transparent 72%),
+    radial-gradient(560px 320px at 50% 88%, rgba(79, 70, 229, 0.1), transparent 72%);
 }
 
 .hero-content {
@@ -284,12 +224,11 @@ button {
   margin-bottom: 20px;
   border-radius: 999px;
   border: 1px solid var(--border);
-  background: var(--nav-bg);
-  backdrop-filter: blur(12px);
+  background: var(--surface);
   font-size: 13px;
   font-weight: 600;
   color: var(--ink-secondary);
-  box-shadow: 0 6px 20px -8px rgba(15, 23, 42, 0.14);
+  box-shadow: 0 6px 20px -8px rgba(15, 23, 42, 0.12);
   animation: heroRise 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
@@ -311,8 +250,7 @@ button {
   height: 8px;
   border-radius: 999px;
   background: #10b981;
-  box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.55);
-  animation: pulseDot 2.2s ease-out infinite;
+  box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.2);
 }
 
 .hero-intro-inner h1 {
@@ -326,12 +264,10 @@ button {
 }
 
 .hero-title-accent {
-  background: linear-gradient(110deg, #2563eb 0%, #0d9488 48%, #4f46e5 100%);
-  background-size: 200% auto;
+  background: linear-gradient(110deg, #2563eb 0%, #0d9488 52%, #4f46e5 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
-  animation: gradientFlow 7s ease-in-out infinite alternate;
 }
 
 .hero-text {
@@ -360,13 +296,9 @@ button {
   margin-top: -120px;
   padding: 28px 30px;
   border-radius: 20px;
-  background: var(--nav-bg);
+  background: var(--surface);
   border: 1px solid var(--border);
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
-  box-shadow:
-    0 24px 54px -22px rgba(15, 23, 42, 0.24),
-    inset 0 1px 0 rgba(255, 255, 255, 0.55);
+  box-shadow: 0 22px 48px -20px rgba(15, 23, 42, 0.24);
   overflow: hidden;
   will-change: transform, opacity;
 }
@@ -481,9 +413,9 @@ button {
   gap: 10px;
   padding: 10px 7px;
   border-radius: 999px;
-  background: var(--nav-bg);
+  background: var(--surface);
   border: 1px solid var(--border);
-  backdrop-filter: blur(10px);
+  box-shadow: 0 8px 20px -10px rgba(15, 23, 42, 0.18);
 }
 
 .tour-rail-dot {
