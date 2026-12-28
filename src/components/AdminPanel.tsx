@@ -1,0 +1,578 @@
+import { useState } from "react";
+import {
+  ArrowLeft,
+  Check,
+  Eye,
+  EyeOff,
+  Image as ImageIcon,
+  LayoutGrid,
+  Lock,
+  LogOut,
+  Palette,
+  RotateCcw,
+  Save,
+  Upload,
+} from "lucide-react";
+import type { PortfolioProject, PortfolioSettings, PortfolioThemeSettings } from "../types";
+import {
+  ADMIN_SESSION_KEY,
+  compressCoverImage,
+  createDefaultSettings,
+  DEFAULT_THEME,
+  THEME_PRESETS,
+} from "../lib/portfolioSettings";
+
+const ADMIN_PASSCODE = "admin123";
+
+interface AdminPanelProps {
+  baseProjects: PortfolioProject[];
+  settings: PortfolioSettings;
+  onSaveSettings: (next: PortfolioSettings) => void;
+  onClose: () => void;
+  onNotify: (msg: string) => void;
+}
+
+type AdminTab = "cards" | "theme";
+
+export function AdminPanel({
+  baseProjects,
+  settings,
+  onSaveSettings,
+  onClose,
+  onNotify,
+}: AdminPanelProps) {
+  const [unlocked, setUnlocked] = useState<boolean>(() => {
+    try {
+      return window.sessionStorage.getItem(ADMIN_SESSION_KEY) === "1";
+    } catch {
+      return false;
+    }
+  });
+  const [password, setPassword] = useState("");
+  const [showPass, setShowPass] = useState(false);
+  const [authError, setAuthError] = useState("");
+
+  const [activeTab, setActiveTab] = useState<AdminTab>("cards");
+  const [draft, setDraft] = useState<PortfolioSettings>(() =>
+    JSON.parse(JSON.stringify(settings)) as PortfolioSettings,
+  );
+  const [selectedCardId, setSelectedCardId] = useState<string>(baseProjects[0]?.id || "");
+  const [uploading, setUploading] = useState(false);
+
+  const handleLogin = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (password.trim() !== ADMIN_PASSCODE) {
+      setAuthError("Kata sandi salah.");
+      return;
+    }
+    setAuthError("");
+    setUnlocked(true);
+    try {
+      window.sessionStorage.setItem(ADMIN_SESSION_KEY, "1");
+    } catch {
+      // ignore
+    }
+    onNotify("Masuk ke Panel Admin");
+  };
+
+  const handleLogout = () => {
+    setUnlocked(false);
+    setPassword("");
+    try {
+      window.sessionStorage.removeItem(ADMIN_SESSION_KEY);
+    } catch {
+      // ignore
+    }
+    onClose();
+  };
+
+  const persistDraft = (next: PortfolioSettings, message = "Perubahan berhasil disimpan") => {
+    try {
+      onSaveSettings(next);
+      setDraft(next);
+      onNotify(message);
+    } catch (err) {
+      onNotify(err instanceof Error ? err.message : "Gagal menyimpan perubahan");
+    }
+  };
+
+  const selectedBase = baseProjects.find((p) => p.id === selectedCardId) || baseProjects[0];
+  const selectedOverride = selectedBase ? draft.cards[selectedBase.id] || {} : {};
+  const currentName = selectedOverride.name ?? selectedBase?.name ?? "";
+  const currentDesc = selectedOverride.description ?? selectedBase?.description ?? "";
+  const currentCover = selectedOverride.cover ?? selectedBase?.cover ?? "";
+  const currentAccent = selectedOverride.accent ?? selectedBase?.accent ?? "#2563eb";
+  const currentHidden = Boolean(selectedOverride.hidden);
+
+  const updateSelectedCard = (patch: Partial<PortfolioSettings["cards"][string]>) => {
+    if (!selectedBase) return;
+    setDraft((prev) => ({
+      ...prev,
+      cards: {
+        ...prev.cards,
+        [selectedBase.id]: {
+          ...(prev.cards[selectedBase.id] || {}),
+          ...patch,
+        },
+      },
+    }));
+  };
+
+  const handleCoverUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    e.target.value = "";
+    if (!file || !selectedBase) return;
+    setUploading(true);
+    try {
+      const dataUrl = await compressCoverImage(file);
+      updateSelectedCard({ cover: dataUrl });
+      onNotify("Foto sampul siap disimpan");
+    } catch (err) {
+      onNotify(err instanceof Error ? err.message : "Gagal memuat gambar");
+    } finally {
+      setUploading(false);
+    }
+  };
+
+  const handleResetSelectedCard = () => {
+    if (!selectedBase) return;
+    const nextCards = { ...draft.cards };
+    delete nextCards[selectedBase.id];
+    const next = { ...draft, cards: nextCards };
+    persistDraft(next, `Card ${selectedBase.name} dikembalikan ke bawaan`);
+  };
+
+  const updateThemeField = (key: keyof PortfolioThemeSettings, value: string) => {
+    setDraft((prev) => ({
+      ...prev,
+      theme: {
+        ...prev.theme,
+        [key]: value,
+      },
+    }));
+  };
+
+  const applyPreset = (presetTheme: PortfolioThemeSettings) => {
+    setDraft((prev) => ({
+      ...prev,
+      theme: { ...presetTheme },
+    }));
+  };
+
+  const handleResetAll = () => {
+    const clean = createDefaultSettings();
+    persistDraft(clean, "Semua pengaturan dikembalikan ke bawaan");
+  };
+
+  if (!unlocked) {
+    return (
+      <div className="admin-auth-page">
+        <div className="admin-auth-card">
+          <div className="admin-auth-head">
+            <div className="admin-lock-icon">
+              <Lock size={18} />
+            </div>
+            <h1>Panel Admin</h1>
+            <p>Masukkan kata sandi untuk mengelola card portofolio dan warna web.</p>
+          </div>
+
+          <form onSubmit={handleLogin} className="admin-auth-form">
+            <label htmlFor="admin-pass-input">Kata Sandi</label>
+            <div className="admin-pass-wrap">
+              <input
+                id="admin-pass-input"
+                type={showPass ? "text" : "password"}
+                value={password}
+                onChange={(e) => {
+                  setPassword(e.target.value);
+                  setAuthError("");
+                }}
+                placeholder="Masukkan kata sandi admin"
+                autoFocus
+                required
+              />
+              <button
+                type="button"
+                className="pass-eye-btn"
+                onClick={() => setShowPass((v) => !v)}
+                aria-label="Tampilkan atau sembunyikan sandi"
+              >
+                {showPass ? <EyeOff size={15} /> : <Eye size={15} />}
+              </button>
+            </div>
+
+            {authError && <p className="admin-auth-error">{authError}</p>}
+
+            <button type="submit" className="admin-btn-primary full">
+              Masuk Panel Admin
+            </button>
+            <button type="button" className="admin-btn-ghost full" onClick={onClose}>
+              <ArrowLeft size={15} />
+              <span>Kembali ke Portofolio</span>
+            </button>
+          </form>
+        </div>
+      </div>
+    );
+  }
+
+  return (
+    <div className="admin-page">
+      <header className="admin-topbar">
+        <div className="admin-topbar-left">
+          <button type="button" className="admin-back-btn" onClick={onClose}>
+            <ArrowLeft size={16} />
+            <span>Kembali</span>
+          </button>
+          <div className="admin-divider" />
+          <div className="admin-title-group">
+            <strong>Panel Admin</strong>
+            <span>Daysheet Portofolio</span>
+          </div>
+        </div>
+
+        <div className="admin-topbar-right">
+          <button
+            type="button"
+            className="admin-btn-secondary"
+            onClick={handleResetAll}
+            title="Kembalikan semua card dan warna ke bawaan"
+          >
+            <RotateCcw size={14} />
+            <span className="hide-sm">Reset Semua</span>
+          </button>
+          <button
+            type="button"
+            className="admin-btn-primary"
+            onClick={() => persistDraft(draft)}
+          >
+            <Save size={14} />
+            <span>Simpan Perubahan</span>
+          </button>
+          <button type="button" className="admin-icon-btn" onClick={handleLogout} title="Keluar">
+            <LogOut size={15} />
+          </button>
+        </div>
+      </header>
+
+      <div className="admin-shell">
+        <div className="admin-tabs" role="tablist">
+          <button
+            type="button"
+            role="tab"
+            aria-selected={activeTab === "cards"}
+            className={`admin-tab ${activeTab === "cards" ? "active" : ""}`}
+            onClick={() => setActiveTab("cards")}
+          >
+            <LayoutGrid size={15} />
+            <span>Atur Card Portofolio</span>
+          </button>
+          <button
+            type="button"
+            role="tab"
+            aria-selected={activeTab === "theme"}
+            className={`admin-tab ${activeTab === "theme" ? "active" : ""}`}
+            onClick={() => setActiveTab("theme")}
+          >
+            <Palette size={15} />
+            <span>Warna & Background Web</span>
+          </button>
+        </div>
+
+        {activeTab === "cards" && selectedBase && (
+          <div className="admin-cards-layout">
+            <aside className="admin-card-list">
+              <div className="admin-list-label">Daftar Project ({baseProjects.length})</div>
+              {baseProjects.map((proj) => {
+                const ov = draft.cards[proj.id];
+                const displayName = ov?.name?.trim() || proj.name;
+                const displayCover = ov?.cover?.trim() || proj.cover;
+                const isHidden = Boolean(ov?.hidden);
+                return (
+                  <button
+                    key={proj.id}
+                    type="button"
+                    className={`admin-card-item ${proj.id === selectedBase.id ? "active" : ""} ${
+                      isHidden ? "is-hidden" : ""
+                    }`}
+                    onClick={() => setSelectedCardId(proj.id)}
+                  >
+                    <img src={displayCover} alt="" className="admin-item-thumb" />
+                    <div className="admin-item-meta">
+                      <strong>{displayName}</strong>
+                      <span>{isHidden ? "Disembunyikan" : "Tampil di portofolio"}</span>
+                    </div>
+                  </button>
+                );
+              })}
+            </aside>
+
+            <section className="admin-editor-panel">
+              <div className="admin-editor-head">
+                <div>
+                  <h2>Edit Card - {currentName}</h2>
+                  <p>Ubah foto sampul, judul, deskripsi, atau warna tombol pada card ini.</p>
+                </div>
+                <button
+                  type="button"
+                  className="admin-btn-secondary"
+                  onClick={handleResetSelectedCard}
+                >
+                  <RotateCcw size={14} />
+                  <span>Reset Card Ini</span>
+                </button>
+              </div>
+
+              <div className="admin-editor-grid">
+                <div className="admin-form-col">
+                  <div className="admin-field">
+                    <label htmlFor="card-title-input">Judul Card</label>
+                    <input
+                      id="card-title-input"
+                      type="text"
+                      value={currentName}
+                      onChange={(e) => updateSelectedCard({ name: e.target.value })}
+                      placeholder="Judul project"
+                    />
+                  </div>
+
+                  <div className="admin-field">
+                    <label htmlFor="card-desc-input">Deskripsi</label>
+                    <textarea
+                      id="card-desc-input"
+                      rows={4}
+                      value={currentDesc}
+                      onChange={(e) => updateSelectedCard({ description: e.target.value })}
+                      placeholder="Deskripsi singkat project"
+                    />
+                  </div>
+
+                  <div className="admin-field">
+                    <label>Foto Sampul</label>
+                    <div className="cover-upload-row">
+                      <label className="admin-upload-btn">
+                        <Upload size={14} />
+                        <span>{uploading ? "Memproses..." : "Upload Gambar"}</span>
+                        <input
+                          type="file"
+                          accept="image/png,image/jpeg,image/webp,image/svg+xml"
+                          onChange={handleCoverUpload}
+                          disabled={uploading}
+                          hidden
+                        />
+                      </label>
+                      <button
+                        type="button"
+                        className="admin-btn-secondary"
+                        onClick={() => updateSelectedCard({ cover: selectedBase.cover })}
+                      >
+                        <ImageIcon size={14} />
+                        <span>Sampul Bawaan</span>
+                      </button>
+                    </div>
+                    <input
+                      type="text"
+                      value={currentCover.startsWith("data:") ? "" : currentCover}
+                      onChange={(e) => updateSelectedCard({ cover: e.target.value })}
+                      placeholder="Atau tempel URL gambar sampul (https://...)"
+                    />
+                  </div>
+
+                  <div className="admin-field-row">
+                    <div className="admin-field">
+                      <label htmlFor="card-accent-input">Warna Tombol</label>
+                      <div className="color-input-pair">
+                        <input
+                          id="card-accent-input"
+                          type="color"
+                          value={/^#[0-9a-fA-F]{6}$/.test(currentAccent) ? currentAccent : "#2563eb"}
+                          onChange={(e) => updateSelectedCard({ accent: e.target.value })}
+                        />
+                        <input
+                          type="text"
+                          value={currentAccent}
+                          onChange={(e) => updateSelectedCard({ accent: e.target.value })}
+                        />
+                      </div>
+                    </div>
+
+                    <div className="admin-field">
+                      <label>Visibilitas</label>
+                      <button
+                        type="button"
+                        className={`visibility-toggle ${currentHidden ? "off" : "on"}`}
+                        onClick={() => updateSelectedCard({ hidden: !currentHidden })}
+                      >
+                        {currentHidden ? <EyeOff size={14} /> : <Eye size={14} />}
+                        <span>{currentHidden ? "Tersembunyi" : "Ditampilkan"}</span>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Live Card Preview */}
+                <div className="admin-preview-col">
+                  <div className="preview-label">Preview Card</div>
+                  <div
+                    className="preview-card-box"
+                    style={{
+                      background: draft.theme.cardBg,
+                      color: draft.theme.textColor,
+                    }}
+                  >
+                    <div className="preview-cover-wrap">
+                      <img src={currentCover} alt={currentName} />
+                    </div>
+                    <div className="preview-card-body">
+                      <h3>{currentName || "Judul Project"}</h3>
+                      <p>{currentDesc || "Deskripsi singkat project..."}</p>
+                      <span className="preview-btn" style={{ background: currentAccent }}>
+                        Jalankan Workspace
+                      </span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </section>
+          </div>
+        )}
+
+        {activeTab === "theme" && (
+          <div className="admin-theme-layout">
+            <section className="admin-editor-panel">
+              <div className="admin-editor-head">
+                <div>
+                  <h2>Warna & Background Web</h2>
+                  <p>Pilih preset cepat atau atur warna background utama, hero, card, dan teks.</p>
+                </div>
+                <button
+                  type="button"
+                  className="admin-btn-secondary"
+                  onClick={() => applyPreset(DEFAULT_THEME)}
+                >
+                  <RotateCcw size={14} />
+                  <span>Reset Warna</span>
+                </button>
+              </div>
+
+              <div className="preset-grid">
+                {THEME_PRESETS.map((preset) => {
+                  const isActive =
+                    draft.theme.pageBg.toLowerCase() === preset.theme.pageBg.toLowerCase() &&
+                    draft.theme.cardBg.toLowerCase() === preset.theme.cardBg.toLowerCase();
+                  return (
+                    <button
+                      key={preset.id}
+                      type="button"
+                      className={`preset-card ${isActive ? "active" : ""}`}
+                      onClick={() => applyPreset(preset.theme)}
+                    >
+                      <div className="preset-swatches">
+                        <span style={{ background: preset.theme.pageBg }} />
+                        <span style={{ background: preset.theme.heroBg }} />
+                        <span style={{ background: preset.theme.cardBg }} />
+                        <span style={{ background: preset.theme.textColor }} />
+                      </div>
+                      <div className="preset-name">
+                        <span>{preset.label}</span>
+                        {isActive && <Check size={14} />}
+                      </div>
+                    </button>
+                  );
+                })}
+              </div>
+
+              <div className="theme-pickers-grid">
+                <div className="admin-field">
+                  <label htmlFor="theme-page-bg">Background Utama Web</label>
+                  <div className="color-input-pair">
+                    <input
+                      id="theme-page-bg"
+                      type="color"
+                      value={draft.theme.pageBg}
+                      onChange={(e) => updateThemeField("pageBg", e.target.value)}
+                    />
+                    <input
+                      type="text"
+                      value={draft.theme.pageBg}
+                      onChange={(e) => updateThemeField("pageBg", e.target.value)}
+                    />
+                  </div>
+                </div>
+
+                <div className="admin-field">
+                  <label htmlFor="theme-hero-bg">Background Bagian Home</label>
+                  <div className="color-input-pair">
+                    <input
+                      id="theme-hero-bg"
+                      type="color"
+                      value={draft.theme.heroBg}
+                      onChange={(e) => updateThemeField("heroBg", e.target.value)}
+                    />
+                    <input
+                      type="text"
+                      value={draft.theme.heroBg}
+                      onChange={(e) => updateThemeField("heroBg", e.target.value)}
+                    />
+                  </div>
+                </div>
+
+                <div className="admin-field">
+                  <label htmlFor="theme-card-bg">Background Card</label>
+                  <div className="color-input-pair">
+                    <input
+                      id="theme-card-bg"
+                      type="color"
+                      value={draft.theme.cardBg}
+                      onChange={(e) => updateThemeField("cardBg", e.target.value)}
+                    />
+                    <input
+                      type="text"
+                      value={draft.theme.cardBg}
+                      onChange={(e) => updateThemeField("cardBg", e.target.value)}
+                    />
+                  </div>
+                </div>
+
+                <div className="admin-field">
+                  <label htmlFor="theme-text-color">Warna Teks Utama</label>
+                  <div className="color-input-pair">
+                    <input
+                      id="theme-text-color"
+                      type="color"
+                      value={draft.theme.textColor}
+                      onChange={(e) => updateThemeField("textColor", e.target.value)}
+                    />
+                    <input
+                      type="text"
+                      value={draft.theme.textColor}
+                      onChange={(e) => updateThemeField("textColor", e.target.value)}
+                    />
+                  </div>
+                </div>
+              </div>
+
+              {/* Mini Theme Preview */}
+              <div className="theme-preview-box" style={{ background: draft.theme.pageBg, color: draft.theme.textColor }}>
+                <div className="theme-preview-hero" style={{ background: draft.theme.heroBg }}>
+                  <strong>Daysheet Portofolio</strong>
+                  <span>Preview kombinasi warna background dan teks utama web.</span>
+                </div>
+                <div className="theme-preview-cards">
+                  <div className="theme-preview-card" style={{ background: draft.theme.cardBg }}>
+                    <strong>Contoh Card 1</strong>
+                    <span>Tampilan warna permukaan card portofolio.</span>
+                  </div>
+                  <div className="theme-preview-card" style={{ background: draft.theme.cardBg }}>
+                    <strong>Contoh Card 2</strong>
+                    <span>Perubahan langsung diterapkan setelah disimpan.</span>
+                  </div>
+                </div>
+              </div>
+            </section>
+          </div>
+        )}
+      </div>
+    </div>
+  );
+}

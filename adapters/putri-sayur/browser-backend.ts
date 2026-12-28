@@ -41,14 +41,14 @@ function createDemoState() {
   const today = todayISO();
   return {
     profile: {
-      storeName: "Putri Sayur",
+      storeName: "Bfor Parama Goods",
       tagline: "Supplier Sayur & Buah Segar",
       logoUrl: "/store-logo-default.svg",
       address: "Pasar Induk Kramat Jati, Jakarta Timur",
       phone: "0812-8800-9911",
-      email: "halo@putrisayur.id",
-      bankInfo: "BCA 1234567890 a.n. Putri Sayur",
-      signerName: "Putri Ayu",
+      email: "halo@bforparamagoods.id",
+      bankInfo: "BCA 1234567890 a.n. Bfor Parama Goods",
+      signerName: "Parama Goods",
       signerTitle: "Owner",
       initialCapital: 50000000,
       initialCapitalDate: today,
@@ -58,7 +58,7 @@ function createDemoState() {
         id: "ps-user-master",
         username: "master",
         password: "master123",
-        fullName: "Master Putri Sayur",
+        fullName: "Master Bfor Parama Goods",
         role: "Master",
         isActive: true,
       },

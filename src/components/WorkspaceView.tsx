@@ -1,12 +1,14 @@
-import { useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import {
   ArrowLeft,
   Check,
+  ChevronDown,
   Copy,
   KeyRound,
   Monitor,
   RefreshCw,
   RotateCcw,
+  Search,
   Smartphone,
   Tablet,
   X,
@@ -34,6 +36,74 @@ export function WorkspaceView({
   const [showAccounts, setShowAccounts] = useState(false);
   const [iframeKey, setIframeKey] = useState(0);
   const [copiedKey, setCopiedKey] = useState<string | null>(null);
+
+  // Searchable dropdown state
+  const [dropdownOpen, setDropdownOpen] = useState(false);
+  const [searchQuery, setSearchQuery] = useState("");
+  const [highlightIndex, setHighlightIndex] = useState(0);
+  const dropdownRef = useRef<HTMLDivElement | null>(null);
+  const searchInputRef = useRef<HTMLInputElement | null>(null);
+
+  const filteredProjects = useMemo(() => {
+    const q = searchQuery.trim().toLowerCase();
+    if (!q) return projects;
+    return projects.filter(
+      (p) =>
+        p.name.toLowerCase().includes(q) ||
+        p.description.toLowerCase().includes(q),
+    );
+  }, [projects, searchQuery]);
+
+  useEffect(() => {
+    setHighlightIndex(0);
+  }, [searchQuery, dropdownOpen]);
+
+  useEffect(() => {
+    if (!dropdownOpen) return;
+    const focusTimer = window.setTimeout(() => {
+      searchInputRef.current?.focus();
+    }, 10);
+
+    const handleClickOutside = (ev: MouseEvent) => {
+      if (dropdownRef.current && !dropdownRef.current.contains(ev.target as Node)) {
+        setDropdownOpen(false);
+      }
+    };
+    const handleKeyDown = (ev: KeyboardEvent) => {
+      if (ev.key === "Escape") {
+        setDropdownOpen(false);
+      }
+    };
+
+    document.addEventListener("mousedown", handleClickOutside);
+    document.addEventListener("keydown", handleKeyDown);
+    return () => {
+      window.clearTimeout(focusTimer);
+      document.removeEventListener("mousedown", handleClickOutside);
+      document.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [dropdownOpen]);
+
+  const handleChooseProject = (proj: PortfolioProject) => {
+    onSelectProject(proj);
+    setDropdownOpen(false);
+    setSearchQuery("");
+  };
+
+  const handleSearchKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
+    if (e.key === "ArrowDown") {
+      e.preventDefault();
+      setHighlightIndex((i) => (filteredProjects.length ? (i + 1) % filteredProjects.length : 0));
+    } else if (e.key === "ArrowUp") {
+      e.preventDefault();
+      setHighlightIndex((i) =>
+        filteredProjects.length ? (i - 1 + filteredProjects.length) % filteredProjects.length : 0,
+      );
+    } else if (e.key === "Enter" && filteredProjects[highlightIndex]) {
+      e.preventDefault();
+      handleChooseProject(filteredProjects[highlightIndex]);
+    }
+  };
 
   const handleCopy = async (text: string, key: string, label: string) => {
     try {
@@ -63,20 +133,80 @@ export function WorkspaceView({
 
           <div className="workspace-divider" />
 
-          <div className="workspace-switcher" role="tablist" aria-label="Pilih aplikasi">
-            {projects.map((proj) => (
-              <button
-                key={proj.id}
-                type="button"
-                role="tab"
-                aria-selected={proj.id === activeProject.id}
-                className={`ws-tab ${proj.id === activeProject.id ? "active" : ""}`}
-                onClick={() => onSelectProject(proj)}
-              >
-                <span className="ws-dot" style={{ background: proj.accent }} />
-                <span>{proj.name}</span>
-              </button>
-            ))}
+          {/* Searchable Project Dropdown */}
+          <div className="ws-dropdown" ref={dropdownRef}>
+            <button
+              type="button"
+              className={`ws-dropdown-trigger ${dropdownOpen ? "open" : ""}`}
+              aria-haspopup="listbox"
+              aria-expanded={dropdownOpen}
+              onClick={() => setDropdownOpen((v) => !v)}
+            >
+              <span className="ws-dot" style={{ background: activeProject.accent }} />
+              <span className="ws-trigger-label">{activeProject.name}</span>
+              <ChevronDown size={15} className={`ws-chevron ${dropdownOpen ? "rotated" : ""}`} />
+            </button>
+
+            {dropdownOpen && (
+              <div className="ws-dropdown-menu" role="dialog" aria-label="Pilih project">
+                <div className="ws-search-box">
+                  <Search size={14} className="ws-search-icon" />
+                  <input
+                    ref={searchInputRef}
+                    type="text"
+                    value={searchQuery}
+                    onChange={(e) => setSearchQuery(e.target.value)}
+                    onKeyDown={handleSearchKeyDown}
+                    placeholder="Cari aplikasi..."
+                    aria-label="Cari aplikasi"
+                  />
+                  {searchQuery && (
+                    <button
+                      type="button"
+                      className="ws-search-clear"
+                      onClick={() => setSearchQuery("")}
+                      aria-label="Hapus pencarian"
+                    >
+                      <X size={13} />
+                    </button>
+                  )}
+                </div>
+
+                <div className="ws-dropdown-list" role="listbox">
+                  {filteredProjects.map((proj, idx) => {
+                    const isSelected = proj.id === activeProject.id;
+                    const isHighlighted = idx === highlightIndex;
+                    return (
+                      <button
+                        key={proj.id}
+                        type="button"
+                        role="option"
+                        aria-selected={isSelected}
+                        className={`ws-dropdown-item ${isSelected ? "selected" : ""} ${
+                          isHighlighted ? "highlighted" : ""
+                        }`}
+                        onMouseEnter={() => setHighlightIndex(idx)}
+                        onClick={() => handleChooseProject(proj)}
+                      >
+                        <img src={proj.cover} alt="" className="ws-item-thumb" />
+                        <div className="ws-item-copy">
+                          <div className="ws-item-title-row">
+                            <span className="ws-dot" style={{ background: proj.accent }} />
+                            <strong>{proj.name}</strong>
+                          </div>
+                          <span className="ws-item-desc">{proj.description}</span>
+                        </div>
+                        {isSelected && <Check size={15} className="ws-item-check" />}
+                      </button>
+                    );
+                  })}
+
+                  {filteredProjects.length === 0 && (
+                    <div className="ws-dropdown-empty">Project tidak ditemukan.</div>
+                  )}
+                </div>
+              </div>
+            )}
           </div>
         </div>
 

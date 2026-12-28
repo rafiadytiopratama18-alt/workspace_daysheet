@@ -82,9 +82,9 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
   },
   {
     id: "putri-sayur",
-    name: "Putri Sayur",
+    name: "Bfor Parama Goods",
     description:
-      "Sistem ERP distribusi sayur dan buah segar - mengatur pesanan harian pelanggan, harga khusus per pelanggan, belanja pasar, pengiriman, penagihan, pengeluaran, dan laporan keuangan.",
+      "Sistem distribusi sayur, buah, dan bahan segar - mengatur pesanan harian pelanggan, harga khusus per pelanggan, belanja pasar, pengiriman, penagihan, pengeluaran, dan laporan keuangan.",
     cover: "/covers/putri-sayur.svg",
     appPath: "/apps/putri-sayur/index.html",
     accent: "#059669",
