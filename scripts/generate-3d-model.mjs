@@ -123,43 +123,43 @@ function buildTripleMonitorDeskScene() {
   root.name = "WorkstationRoot";
   scene.add(root);
 
-  // Grounded realistic PBR materials (Blender Principled BSDF compatible)
+  // Grounded realistic PBR materials (Scandinavian warm oak studio desk palette)
   const materials = {
     deskSurface: new THREE.MeshStandardMaterial({
-      name: "DeskCharcoalWood",
-      color: new THREE.Color("#222833"),
-      metalness: 0.08,
-      roughness: 0.58,
+      name: "DeskNaturalOak",
+      color: new THREE.Color("#cfa97e"),
+      metalness: 0.04,
+      roughness: 0.56,
     }),
     deskMat: new THREE.MeshStandardMaterial({
       name: "DeskFeltMat",
-      color: new THREE.Color("#141820"),
+      color: new THREE.Color("#64748b"),
       metalness: 0.02,
-      roughness: 0.92,
+      roughness: 0.9,
     }),
     matteBlackMetal: new THREE.MeshStandardMaterial({
-      name: "MatteBlackMetal",
-      color: new THREE.Color("#171b22"),
-      metalness: 0.65,
+      name: "MatteSlateMetal",
+      color: new THREE.Color("#334155"),
+      metalness: 0.55,
       roughness: 0.36,
     }),
     anodizedSilver: new THREE.MeshStandardMaterial({
       name: "AnodizedSilver",
-      color: new THREE.Color("#94a3b8"),
-      metalness: 0.85,
-      roughness: 0.25,
+      color: new THREE.Color("#cbd5e1"),
+      metalness: 0.82,
+      roughness: 0.24,
     }),
     monitorBody: new THREE.MeshStandardMaterial({
       name: "MonitorChassis",
-      color: new THREE.Color("#1b2029"),
-      metalness: 0.55,
+      color: new THREE.Color("#293241"),
+      metalness: 0.5,
       roughness: 0.34,
     }),
     bezelBlack: new THREE.MeshStandardMaterial({
       name: "MonitorBezel",
-      color: new THREE.Color("#0b0e14"),
-      metalness: 0.28,
-      roughness: 0.2,
+      color: new THREE.Color("#111622"),
+      metalness: 0.25,
+      roughness: 0.22,
     }),
     screenSurface: new THREE.MeshStandardMaterial({
       name: "ScreenSurface",
@@ -169,15 +169,15 @@ function buildTripleMonitorDeskScene() {
     }),
     keycapDark: new THREE.MeshStandardMaterial({
       name: "KeycapMatte",
-      color: new THREE.Color("#252c38"),
-      metalness: 0.12,
-      roughness: 0.62,
+      color: new THREE.Color("#e2e8f0"),
+      metalness: 0.08,
+      roughness: 0.6,
     }),
     keycapAccent: new THREE.MeshStandardMaterial({
       name: "KeycapAccent",
       color: new THREE.Color("#2563eb"),
-      metalness: 0.15,
-      roughness: 0.5,
+      metalness: 0.12,
+      roughness: 0.48,
     }),
     lightbarGlow: new THREE.MeshStandardMaterial({
       name: "LightbarStrip",
@@ -194,13 +194,13 @@ function buildTripleMonitorDeskScene() {
     }),
     ceramicMug: new THREE.MeshStandardMaterial({
       name: "CeramicMug",
-      color: new THREE.Color("#cbd5e1"),
-      metalness: 0.05,
+      color: new THREE.Color("#f5f0e6"),
+      metalness: 0.04,
       roughness: 0.32,
     }),
     paperWhite: new THREE.MeshStandardMaterial({
       name: "NotebookPaper",
-      color: new THREE.Color("#f1f5f9"),
+      color: new THREE.Color("#ffffff"),
       metalness: 0.02,
       roughness: 0.88,
     }),
