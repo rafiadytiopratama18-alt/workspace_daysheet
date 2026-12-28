@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import * as THREE from "three";
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
 import type { ResolvedHeroMonitor } from "../types";
@@ -8,6 +8,8 @@ interface ThreeHeroTourProps {
   monitors: [ResolvedHeroMonitor, ResolvedHeroMonitor, ResolvedHeroMonitor];
   isDark: boolean;
 }
+
+type TourStage = 0 | 1 | 2 | 3;
 
 interface TourStepCopy {
   number: string;
@@ -44,13 +46,23 @@ const TOUR_STEPS: TourStepCopy[] = [
   },
 ];
 
+// Exact 4 camera poses: Wide Hero -> Left Monitor -> Center Monitor -> Right Monitor
+const DESKTOP_POSES: Record<TourStage, { cam: [number, number, number]; look: [number, number, number] }> = {
+  0: { cam: [0, 1.52, 5.95], look: [0, 1.38, -0.25] },
+  1: { cam: [-0.72, 1.04, 2.75], look: [-1.52, 0.94, -0.04] },
+  2: { cam: [0, 1.06, 2.68], look: [0, 0.72, -0.44] },
+  3: { cam: [0.72, 1.04, 2.75], look: [1.52, 0.94, -0.04] },
+};
+
+const COMPACT_POSES: Record<TourStage, { cam: [number, number, number]; look: [number, number, number] }> = {
+  0: { cam: [0, 1.55, 8.3], look: [0, 1.28, -0.2] },
+  1: { cam: [-1.52, 1.05, 3.65], look: [-2.2, 0.62, -0.04] },
+  2: { cam: [0, 1.08, 3.45], look: [0, 0.56, -0.44] },
+  3: { cam: [1.52, 1.05, 3.65], look: [2.2, 0.62, -0.04] },
+};
+
 function clamp01(v: number): number {
   return Math.max(0, Math.min(1, v));
-}
-
-function smoothstep(edge0: number, edge1: number, x: number): number {
-  const t = clamp01((x - edge0) / (edge1 - edge0));
-  return t * t * (3 - 2 * t);
 }
 
 function lerp(a: number, b: number, t: number): number {
@@ -138,7 +150,6 @@ function createMonitorScreenTexture(
       const posY = clamp01((coverPosY ?? 50) / 100);
       const zoom = Math.max(1, (coverZoom ?? 100) / 100);
 
-      // Compute exact CSS object-fit: cover + object-position + zoom crop
       const baseScale = Math.max(canvas.width / imgW, contentH / imgH);
       const finalScale = baseScale * zoom;
       const drawW = imgW * finalScale;
@@ -188,100 +199,198 @@ function createMonitorScreenTexture(
 export function ThreeHeroTour({ projectCount, monitors, isDark }: ThreeHeroTourProps) {
   const trackRef = useRef<HTMLElement | null>(null);
   const canvasHostRef = useRef<HTMLDivElement | null>(null);
-  const heroIntroRef = useRef<HTMLDivElement | null>(null);
-  const tourCardRefs = useRef<Array<HTMLElement | null>>([null, null, null]);
 
-  const progressRef = useRef(0);
+  const stageRef = useRef<TourStage>(0);
   const pointerRef = useRef({ x: 0, y: 0 });
   const isDarkRef = useRef(isDark);
   const wakeRenderRef = useRef<(() => void) | null>(null);
-  const activeStageRef = useRef<0 | 1 | 2 | 3>(0);
+  const lockUntilRef = useRef(0);
+  const wasBelowHeroRef = useRef(false);
 
-  const [activeStage, setActiveStage] = useState<0 | 1 | 2 | 3>(0);
+  const [activeStage, setActiveStage] = useState<TourStage>(0);
   const [modelLoaded, setModelLoaded] = useState(false);
 
   const monitorsKey = monitors
     .map((m) => `${m.projectId}|${m.name}|${m.accent}|${m.cover}|${m.coverPosX}|${m.coverPosY}|${m.coverZoom}`)
     .join("||");
 
+  const goToStage = useCallback((next: TourStage) => {
+    stageRef.current = next;
+    setActiveStage(next);
+    wakeRenderRef.current?.();
+  }, []);
+
+  const scrollToPortfolio = useCallback(() => {
+    const target = document.getElementById("portofolio");
+    if (target) {
+      const top = Math.max(0, window.scrollY + target.getBoundingClientRect().top - 68);
+      window.scrollTo({ top, behavior: "smooth" });
+    } else if (trackRef.current) {
+      window.scrollTo({ top: trackRef.current.offsetHeight, behavior: "smooth" });
+    }
+  }, []);
+
   useEffect(() => {
     isDarkRef.current = isDark;
     wakeRenderRef.current?.();
   }, [isDark]);
 
-  // Pure DOM-ref scroll driver: ZERO React re-renders per scroll frame!
+  // Discrete 1-scroll-per-step controller:
+  // Scroll 1 -> Monitor 1, Scroll 2 -> Monitor 2, Scroll 3 -> Monitor 3, Scroll 4 -> Portofolio
   useEffect(() => {
-    let raf = 0;
+    const STEP_LOCK_MS = 640;
 
-    const applyScrollDom = () => {
-      raf = 0;
-      const track = trackRef.current;
-      if (!track) return;
-
-      const navOffset = 68;
-      const rect = track.getBoundingClientRect();
-      const maxScroll = Math.max(1, track.offsetHeight - (window.innerHeight - navOffset));
-      const p = clamp01((navOffset - rect.top) / maxScroll);
-      progressRef.current = p;
-      wakeRenderRef.current?.();
-
-      // Update Hero intro directly on DOM
-      const heroFade = smoothstep(0.03, 0.16, p);
-      const heroEl = heroIntroRef.current;
-      if (heroEl) {
-        const heroOpacity = 1 - heroFade;
-        heroEl.style.opacity = heroOpacity.toFixed(3);
-        heroEl.style.transform = `translate3d(0, ${(-heroFade * 28).toFixed(1)}px, 0)`;
-        heroEl.style.pointerEvents = heroOpacity > 0.15 ? "auto" : "none";
-      }
-
-      // Update 3 Tour cards directly on DOM
-      const strengths = [
-        clamp01(smoothstep(0.16, 0.25, p) * (1 - smoothstep(0.41, 0.49, p))),
-        clamp01(smoothstep(0.47, 0.56, p) * (1 - smoothstep(0.7, 0.77, p))),
-        clamp01(smoothstep(0.75, 0.84, p)),
-      ];
-
-      TOUR_STEPS.forEach((step, idx) => {
-        const el = tourCardRefs.current[idx];
-        if (!el) return;
-        const s = strengths[idx];
-        const isActive = s > 0.35;
-        const tx =
-          step.align === "right"
-            ? (1 - s) * 28
-            : step.align === "left"
-              ? (1 - s) * -28
-              : 0;
-        const ty = (1 - s) * 18;
-        el.style.opacity = s.toFixed(3);
-        el.style.transform = `translate3d(${tx.toFixed(1)}px, ${ty.toFixed(1)}px, 0)`;
-        el.style.pointerEvents = isActive ? "auto" : "none";
-        el.setAttribute("aria-hidden", isActive ? "false" : "true");
-        el.classList.toggle("is-active", isActive);
-      });
-
-      // Only trigger React state update when integer stage actually changes (0..3)
-      const nextStage: 0 | 1 | 2 | 3 = p < 0.18 ? 0 : p < 0.47 ? 1 : p < 0.75 ? 2 : 3;
-      if (nextStage !== activeStageRef.current) {
-        activeStageRef.current = nextStage;
-        setActiveStage(nextStage);
+    const handleScroll = () => {
+      const y = window.scrollY;
+      if (y > 24) {
+        wasBelowHeroRef.current = true;
+      } else if (wasBelowHeroRef.current && y <= 10) {
+        // User just scrolled back up from Portofolio into Hero -> absorb residual momentum
+        wasBelowHeroRef.current = false;
+        lockUntilRef.current = performance.now() + 420;
+        if (stageRef.current !== 3) {
+          goToStage(3);
+        }
       }
     };
 
-    const scheduleUpdate = () => {
-      if (!raf) raf = window.requestAnimationFrame(applyScrollDom);
+    const handleWheel = (e: WheelEvent) => {
+      if (e.ctrlKey || e.metaKey) return; // Allow browser pinch-zoom
+      if (window.scrollY > 12) return; // Free scrolling inside Portofolio
+
+      const dy = e.deltaY;
+      if (Math.abs(dy) < 4) return;
+
+      const now = performance.now();
+      const current = stageRef.current;
+
+      if (dy > 0) {
+        // Scrolling DOWN inside the 3-monitor tour
+        e.preventDefault();
+        if (now < lockUntilRef.current) return;
+        if (current < 3) {
+          lockUntilRef.current = now + STEP_LOCK_MS;
+          goToStage((current + 1) as TourStage);
+        } else {
+          lockUntilRef.current = now + 520;
+          scrollToPortfolio();
+        }
+      } else {
+        // Scrolling UP inside the 3-monitor tour
+        if (current > 0) {
+          e.preventDefault();
+          if (now < lockUntilRef.current) return;
+          lockUntilRef.current = now + STEP_LOCK_MS;
+          goToStage((current - 1) as TourStage);
+        }
+      }
     };
 
-    applyScrollDom();
-    window.addEventListener("scroll", scheduleUpdate, { passive: true });
-    window.addEventListener("resize", scheduleUpdate, { passive: true });
+    let touchStartY = 0;
+    let touchTracking = false;
+
+    const handleTouchStart = (e: TouchEvent) => {
+      if (window.scrollY <= 12 && e.touches.length === 1) {
+        touchStartY = e.touches[0].clientY;
+        touchTracking = true;
+      } else {
+        touchTracking = false;
+      }
+    };
+
+    const handleTouchMove = (e: TouchEvent) => {
+      if (!touchTracking || e.touches.length !== 1) return;
+      const dy = touchStartY - e.touches[0].clientY;
+      if (Math.abs(dy) < 12) return;
+      const current = stageRef.current;
+      if ((dy > 0 && current < 3) || (dy < 0 && current > 0)) {
+        e.preventDefault();
+      }
+    };
+
+    const handleTouchEnd = (e: TouchEvent) => {
+      if (!touchTracking || e.changedTouches.length === 0) return;
+      touchTracking = false;
+      const dy = touchStartY - e.changedTouches[0].clientY;
+      if (Math.abs(dy) < 34) return;
+
+      const now = performance.now();
+      if (now < lockUntilRef.current) return;
+      const current = stageRef.current;
+
+      if (dy > 0) {
+        if (current < 3) {
+          lockUntilRef.current = now + STEP_LOCK_MS;
+          goToStage((current + 1) as TourStage);
+        } else {
+          lockUntilRef.current = now + 520;
+          scrollToPortfolio();
+        }
+      } else if (current > 0) {
+        lockUntilRef.current = now + STEP_LOCK_MS;
+        goToStage((current - 1) as TourStage);
+      }
+    };
+
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (window.scrollY > 12) return;
+      const target = e.target as HTMLElement | null;
+      if (target && /^(INPUT|TEXTAREA|SELECT)$/.test(target.tagName)) return;
+
+      const now = performance.now();
+      const current = stageRef.current;
+
+      if (e.key === "ArrowDown" || e.key === "PageDown" || e.key === " ") {
+        e.preventDefault();
+        if (now < lockUntilRef.current) return;
+        if (current < 3) {
+          lockUntilRef.current = now + STEP_LOCK_MS;
+          goToStage((current + 1) as TourStage);
+        } else {
+          lockUntilRef.current = now + 520;
+          scrollToPortfolio();
+        }
+      } else if (e.key === "ArrowUp" || e.key === "PageUp") {
+        if (current > 0) {
+          e.preventDefault();
+          if (now < lockUntilRef.current) return;
+          lockUntilRef.current = now + STEP_LOCK_MS;
+          goToStage((current - 1) as TourStage);
+        }
+      }
+    };
+
+    // Sync navbar #home & #portofolio clicks cleanly
+    const handleHashOrAnchor = (e: MouseEvent) => {
+      const anchor = (e.target as HTMLElement | null)?.closest("a[href]") as HTMLAnchorElement | null;
+      if (!anchor) return;
+      const href = anchor.getAttribute("href");
+      if (href === "#home") {
+        goToStage(0);
+        wasBelowHeroRef.current = false;
+      } else if (href === "#portofolio") {
+        goToStage(3);
+      }
+    };
+
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    window.addEventListener("wheel", handleWheel, { passive: false });
+    window.addEventListener("touchstart", handleTouchStart, { passive: true });
+    window.addEventListener("touchmove", handleTouchMove, { passive: false });
+    window.addEventListener("touchend", handleTouchEnd, { passive: true });
+    window.addEventListener("keydown", handleKeyDown);
+    document.addEventListener("click", handleHashOrAnchor);
+
     return () => {
-      if (raf) window.cancelAnimationFrame(raf);
-      window.removeEventListener("scroll", scheduleUpdate);
-      window.removeEventListener("resize", scheduleUpdate);
+      window.removeEventListener("scroll", handleScroll);
+      window.removeEventListener("wheel", handleWheel);
+      window.removeEventListener("touchstart", handleTouchStart);
+      window.removeEventListener("touchmove", handleTouchMove);
+      window.removeEventListener("touchend", handleTouchEnd);
+      window.removeEventListener("keydown", handleKeyDown);
+      document.removeEventListener("click", handleHashOrAnchor);
     };
-  }, []);
+  }, [goToStage, scrollToPortfolio]);
 
   // Ultra-lightweight demand-driven Three.js WebGL renderer (0% GPU when idle!)
   useEffect(() => {
@@ -306,7 +415,6 @@ export function ThreeHeroTour({ projectCount, monitors, isDark }: ThreeHeroTourP
       return;
     }
 
-    // Cap DPR at 1.0 on desktop (with MSAA antialias) -> cuts pixel shader load up to 4x while staying sharp
     const applySize = () => {
       const w = host.clientWidth || window.innerWidth;
       const h = Math.max(1, host.clientHeight || window.innerHeight);
@@ -330,9 +438,9 @@ export function ThreeHeroTour({ projectCount, monitors, isDark }: ThreeHeroTourP
       0.1,
       40,
     );
-    camera.position.set(0, 1.52, 5.95);
+    const startPose = (initialSize.w <= 860 ? COMPACT_POSES : DESKTOP_POSES)[stageRef.current];
+    camera.position.set(...startPose.cam);
 
-    // Ultra-fast 2-light studio rig
     const hemiLight = new THREE.HemisphereLight(0xf8fafc, 0x1e293b, 1.35);
     scene.add(hemiLight);
 
@@ -348,10 +456,9 @@ export function ThreeHeroTour({ projectCount, monitors, isDark }: ThreeHeroTourP
     let inViewport = true;
     let disposed = false;
     let lastTime = performance.now();
-    let smoothProgress = progressRef.current;
-    const smoothLookAt = new THREE.Vector3(0, 1.38, -0.25);
-    const targetCamPos = new THREE.Vector3();
-    const targetLookAt = new THREE.Vector3();
+    const smoothLookAt = new THREE.Vector3(...startPose.look);
+    const targetCamPos = new THREE.Vector3(...startPose.cam);
+    const targetLookAt = new THREE.Vector3(...startPose.look);
 
     const screenMaterials: {
       left: THREE.MeshBasicMaterial | null;
@@ -361,6 +468,9 @@ export function ThreeHeroTour({ projectCount, monitors, isDark }: ThreeHeroTourP
 
     const dimColor = new THREE.Color("#cfd8e3");
     const brightColor = new THREE.Color("#ffffff");
+    const targetLeftColor = new THREE.Color("#ffffff");
+    const targetCenterColor = new THREE.Color("#ffffff");
+    const targetRightColor = new THREE.Color("#ffffff");
 
     const renderFrame = (now: number) => {
       rafId = 0;
@@ -369,73 +479,38 @@ export function ThreeHeroTour({ projectCount, monitors, isDark }: ThreeHeroTourP
       const dt = Math.min(0.05, Math.max(0.001, (now - lastTime) / 1000));
       lastTime = now;
 
-      const damp = 1 - Math.exp(-8.5 * dt);
-      const prevP = smoothProgress;
-      smoothProgress = lerp(smoothProgress, progressRef.current, damp);
+      const damp = reducedMotion ? 1 : 1 - Math.exp(-7.2 * dt);
 
       const targetExposure = isDarkRef.current ? 1.15 : 1.05;
       renderer.toneMappingExposure = lerp(renderer.toneMappingExposure, targetExposure, damp);
 
-      const p = smoothProgress;
       const isCompact = (host.clientWidth || window.innerWidth) <= 860;
-
-      const seg1 = smoothstep(0.04, 0.3, p);
-      const seg2 = smoothstep(0.38, 0.6, p);
-      const seg3 = smoothstep(0.68, 0.9, p);
-
-      const cam0 = isCompact ? [0, 1.55, 8.3] : [0, 1.52, 5.95];
-      const look0 = isCompact ? [0, 1.28, -0.2] : [0, 1.38, -0.25];
-
-      const cam1 = isCompact ? [-1.52, 1.05, 3.65] : [-0.72, 1.04, 2.75];
-      const look1 = isCompact ? [-2.2, 0.62, -0.04] : [-1.52, 0.94, -0.04];
-
-      const cam2 = isCompact ? [0, 1.08, 3.45] : [0, 1.06, 2.68];
-      const look2 = isCompact ? [0, 0.56, -0.44] : [0, 0.72, -0.44];
-
-      const cam3 = isCompact ? [1.52, 1.05, 3.65] : [0.72, 1.04, 2.75];
-      const look3 = isCompact ? [2.2, 0.62, -0.04] : [1.52, 0.94, -0.04];
-
-      let cx = lerp(lerp(lerp(cam0[0], cam1[0], seg1), cam2[0], seg2), cam3[0], seg3);
-      let cy = lerp(lerp(lerp(cam0[1], cam1[1], seg1), cam2[1], seg2), cam3[1], seg3);
-      let cz = lerp(lerp(lerp(cam0[2], cam1[2], seg1), cam2[2], seg2), cam3[2], seg3);
-
-      let lx = lerp(lerp(lerp(look0[0], look1[0], seg1), look2[0], seg2), look3[0], seg3);
-      let ly = lerp(lerp(lerp(look0[1], look1[1], seg1), look2[1], seg2), look3[1], seg3);
-      let lz = lerp(lerp(lerp(look0[2], look1[2], seg1), look2[2], seg2), look3[2], seg3);
+      const stage = stageRef.current;
+      const pose = (isCompact ? COMPACT_POSES : DESKTOP_POSES)[stage];
 
       const parallaxScale = reducedMotion ? 0 : isCompact ? 0.05 : 0.14;
       const px = pointerRef.current.x * parallaxScale;
       const py = pointerRef.current.y * (parallaxScale * 0.6);
 
-      targetCamPos.set(cx + px, cy - py, cz);
-      targetLookAt.set(lx, ly, lz);
+      targetCamPos.set(pose.cam[0] + px, pose.cam[1] - py, pose.cam[2]);
+      targetLookAt.set(pose.look[0], pose.look[1], pose.look[2]);
 
       camera.position.lerp(targetCamPos, damp);
       smoothLookAt.lerp(targetLookAt, damp);
       camera.lookAt(smoothLookAt);
 
-      // Zero-cost focus tint on MeshBasicMaterial screens
-      const focusLeft = seg1 * (1 - seg2);
-      const focusCenter = seg2 * (1 - seg3);
-      const focusRight = seg3;
-      const wideBoost = 1 - seg1;
+      // Highlight the focused monitor smoothly
+      targetLeftColor.copy(stage === 1 || stage === 0 ? brightColor : dimColor);
+      targetCenterColor.copy(stage === 2 || stage === 0 ? brightColor : dimColor);
+      targetRightColor.copy(stage === 3 || stage === 0 ? brightColor : dimColor);
 
-      if (screenMaterials.left) {
-        screenMaterials.left.color.lerpColors(dimColor, brightColor, Math.max(focusLeft, wideBoost * 0.8));
-      }
-      if (screenMaterials.center) {
-        screenMaterials.center.color.lerpColors(dimColor, brightColor, Math.max(focusCenter, wideBoost));
-      }
-      if (screenMaterials.right) {
-        screenMaterials.right.color.lerpColors(dimColor, brightColor, Math.max(focusRight, wideBoost * 0.8));
-      }
+      if (screenMaterials.left) screenMaterials.left.color.lerp(targetLeftColor, damp);
+      if (screenMaterials.center) screenMaterials.center.color.lerp(targetCenterColor, damp);
+      if (screenMaterials.right) screenMaterials.right.color.lerp(targetRightColor, damp);
 
       renderer.render(scene, camera);
 
-      // Demand-driven stop: if camera & progress settled, pause rAF until next scroll/mouse event!
       const stillMoving =
-        Math.abs(progressRef.current - smoothProgress) > 0.0004 ||
-        Math.abs(smoothProgress - prevP) > 0.0002 ||
         camera.position.distanceToSquared(targetCamPos) > 0.00008 ||
         smoothLookAt.distanceToSquared(targetLookAt) > 0.00008 ||
         Math.abs(renderer.toneMappingExposure - targetExposure) > 0.002;
@@ -454,7 +529,6 @@ export function ThreeHeroTour({ projectCount, monitors, isDark }: ThreeHeroTourP
     };
     wakeRenderRef.current = wakeRender;
 
-    // Build crisp 16:9 screen textures from Admin Top-3 monitor config
     const texDisposers: Array<() => void> = [];
     const leftTex = createMonitorScreenTexture(monitors[0], wakeRender);
     const centerTex = createMonitorScreenTexture(monitors[1], wakeRender);
@@ -471,9 +545,8 @@ export function ThreeHeroTour({ projectCount, monitors, isDark }: ThreeHeroTourP
         model.traverse((obj) => {
           if (!(obj instanceof THREE.Mesh)) return;
 
-          // Self-lit MeshBasicMaterial for screens = ultra-fast shader + vivid IPS look
           if (obj.name === "LeftScreen") {
-            const mat = new THREE.MeshBasicMaterial({ map: leftTex.texture, color: "#eef2f6" });
+            const mat = new THREE.MeshBasicMaterial({ map: leftTex.texture, color: "#ffffff" });
             obj.material = mat;
             screenMaterials.left = mat;
           } else if (obj.name === "CenterScreen") {
@@ -481,11 +554,10 @@ export function ThreeHeroTour({ projectCount, monitors, isDark }: ThreeHeroTourP
             obj.material = mat;
             screenMaterials.center = mat;
           } else if (obj.name === "RightScreen") {
-            const mat = new THREE.MeshBasicMaterial({ map: rightTex.texture, color: "#eef2f6" });
+            const mat = new THREE.MeshBasicMaterial({ map: rightTex.texture, color: "#ffffff" });
             obj.material = mat;
             screenMaterials.right = mat;
           } else if (obj.material instanceof THREE.MeshStandardMaterial) {
-            // Replace expensive PBR Cook-Torrance shader with fast Lambert shader (4x lower GPU cost)
             const std = obj.material;
             const fastMat = new THREE.MeshLambertMaterial({
               color: std.color.clone(),
@@ -568,22 +640,11 @@ export function ThreeHeroTour({ projectCount, monitors, isDark }: ThreeHeroTourP
     wakeRenderRef.current?.();
   };
 
-  const scrollToStage = (stage: 0 | 1 | 2 | 3) => {
-    const track = trackRef.current;
-    if (!track) return;
-    const navOffset = 68;
-    const maxScroll = Math.max(1, track.offsetHeight - (window.innerHeight - navOffset));
-    const targetMap: Record<0 | 1 | 2 | 3, number> = {
-      0: 0,
-      1: 0.33,
-      2: 0.62,
-      3: 0.91,
-    };
-    const trackTop = window.scrollY + track.getBoundingClientRect().top - navOffset;
-    window.scrollTo({
-      top: Math.max(0, trackTop + targetMap[stage] * maxScroll),
-      behavior: "smooth",
-    });
+  const handleSelectRailStage = (stage: TourStage) => {
+    if (window.scrollY > 12) {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+    goToStage(stage);
   };
 
   return (
@@ -594,21 +655,22 @@ export function ThreeHeroTour({ projectCount, monitors, isDark }: ThreeHeroTourP
       onMouseMove={handlePointerMove}
     >
       <div className="hero-tour-sticky">
-        {/* Static GPU-free studio backdrop (zero blur(80px) repaints) */}
         <div className="hero-backdrop" aria-hidden="true">
           <div className="hero-grid" />
           <div className="hero-ambient-static" />
         </div>
 
-        {/* Live 3D Triple-Monitor Studio Desk Stage */}
         <div
           className={`hero-canvas-host ${modelLoaded ? "is-ready" : ""}`}
           ref={canvasHostRef}
           aria-hidden="true"
         />
 
-        {/* Phase 0: Opening 1-Screen Hero Typography (Zero CTA buttons) */}
-        <div className="hero-intro-layer" ref={heroIntroRef}>
+        {/* Phase 0: Opening 1-Screen Hero Typography */}
+        <div
+          className={`hero-intro-layer ${activeStage === 0 ? "is-visible" : "is-hidden"}`}
+          aria-hidden={activeStage !== 0}
+        >
           <div className="container hero-intro-inner">
             <div className="hero-pill">
               <span className="hero-pill-dot" />
@@ -625,27 +687,26 @@ export function ThreeHeroTour({ projectCount, monitors, isDark }: ThreeHeroTourP
           </div>
         </div>
 
-        {/* 3 Scroll Tour Explanations (Left Monitor -> Center Monitor -> Right Monitor) */}
+        {/* 3 Discrete Scroll Tour Explanations (1 scroll = 1 monitor + explanation) */}
         <div className="container hero-tour-overlays">
-          {TOUR_STEPS.map((step, idx) => (
-            <article
-              key={step.number}
-              ref={(el) => {
-                tourCardRefs.current[idx] = el;
-              }}
-              className={`tour-card tour-card-${step.align}`}
-              style={{ opacity: 0, pointerEvents: "none" }}
-              aria-hidden="true"
-            >
-              <div className="tour-card-kicker">
-                <span className="tour-card-num">{step.number}</span>
-                <span className="tour-card-sep">-</span>
-                <span className="tour-card-tag">{step.tag}</span>
-              </div>
-              <h2>{step.title}</h2>
-              <p>{step.description}</p>
-            </article>
-          ))}
+          {TOUR_STEPS.map((step, idx) => {
+            const isActive = activeStage === idx + 1;
+            return (
+              <article
+                key={step.number}
+                className={`tour-card tour-card-${step.align} ${isActive ? "is-active" : ""}`}
+                aria-hidden={!isActive}
+              >
+                <div className="tour-card-kicker">
+                  <span className="tour-card-num">{step.number}</span>
+                  <span className="tour-card-sep">-</span>
+                  <span className="tour-card-tag">{step.tag}</span>
+                </div>
+                <h2>{step.title}</h2>
+                <p>{step.description}</p>
+              </article>
+            );
+          })}
         </div>
 
         {/* Minimal Right-Edge 4-Point Monitor Tour Indicator */}
@@ -655,7 +716,7 @@ export function ThreeHeroTour({ projectCount, monitors, isDark }: ThreeHeroTourP
               key={stage}
               type="button"
               className={`tour-rail-dot ${activeStage === stage ? "is-active" : ""}`}
-              onClick={() => scrollToStage(stage)}
+              onClick={() => handleSelectRailStage(stage)}
               aria-label={
                 stage === 0 ? "Tampilan penuh 3 layar" : `Tur layar ${stage}`
               }

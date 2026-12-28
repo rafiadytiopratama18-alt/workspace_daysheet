@@ -121,10 +121,11 @@ button {
   color: var(--ink);
 }
 
-/* Home / Hero - 3D Triple-Monitor Studio Desk Scroll-Tour Stage */
+/* Home / Hero - 1-Screen Discrete 3-Scroll Monitor Tour */
 .hero-tour-track {
   position: relative;
-  height: 390vh;
+  height: calc(100svh - 68px);
+  min-height: 540px;
   background: var(--hero-bg);
   border-bottom: 1px solid var(--border);
   --mx: 50%;
@@ -132,9 +133,8 @@ button {
 }
 
 .hero-tour-sticky {
-  position: sticky;
-  top: 68px;
-  height: calc(100svh - 68px);
+  position: relative;
+  height: 100%;
   overflow: hidden;
   display: flex;
   flex-direction: column;
@@ -167,7 +167,15 @@ button {
   z-index: 2;
   width: 100%;
   padding-top: clamp(22px, 4.4vh, 52px);
-  will-change: transform, opacity;
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+  transition: opacity 0.42s cubic-bezier(0.22, 1, 0.36, 1), transform 0.46s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.hero-intro-layer.is-hidden {
+  opacity: 0;
+  transform: translate3d(0, -28px, 0);
+  pointer-events: none;
 }
 
 .hero-intro-inner {
@@ -301,15 +309,19 @@ button {
   border: 1px solid var(--border);
   box-shadow: 0 22px 48px -20px rgba(15, 23, 42, 0.24);
   overflow: hidden;
-  will-change: transform, opacity;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.44s cubic-bezier(0.22, 1, 0.36, 1), transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .tour-card-left {
   left: 24px;
+  transform: translate3d(-32px, 16px, 0);
 }
 
 .tour-card-right {
   right: 54px;
+  transform: translate3d(32px, 16px, 0);
 }
 
 .tour-card-bottom {
@@ -322,6 +334,13 @@ button {
   width: min(620px, calc(100vw - 96px));
   padding: 20px 26px;
   text-align: center;
+  transform: translate3d(0, 24px, 0);
+}
+
+.tour-card.is-active {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+  pointer-events: auto;
 }
 
 .tour-card-bottom .tour-card-kicker {
@@ -2465,7 +2484,8 @@ button {
   }
 
   .hero-tour-track {
-    height: 340vh;
+    height: calc(100svh - 68px);
+    min-height: 520px;
   }
 
   .hero-intro-layer {
