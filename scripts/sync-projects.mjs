@@ -258,6 +258,8 @@ function syncSharedPublicAssets() {
     [path.join(rootDir, "repos", "dakar-andi", "public", "logo-bsm-dark.png"), "logo-bsm-dark.png"],
     [path.join(rootDir, "repos", "dakar-andi", "public", "logo-bsm-emblem.png"), "logo-bsm-emblem.png"],
     [path.join(rootDir, "repos", "dakar-andi", "public", "maplibre-gl-worker.mjs"), "maplibre-gl-worker.mjs"],
+    [path.join(rootDir, "repos", "System_Daysheet", "public", "logo-daysheet.png"), "logo-daysheet.png"],
+    [path.join(rootDir, "repos", "System_Daysheet", "public", "logo-daymoment.svg"), "logo-daymoment.svg"],
   ];
 
   for (const [src, targetName] of copies) {

@@ -17,3 +17,10 @@ declare module "@dakar-cf/app.js" {
     fetch: (request: Request, env?: Record<string, unknown>) => Promise<Response>;
   };
 }
+
+declare module "@order-worker/index" {
+  const app: {
+    fetch: (request: Request, env?: Record<string, unknown>) => Promise<Response>;
+  };
+  export default app;
+}

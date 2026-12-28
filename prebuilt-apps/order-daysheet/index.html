@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/png" href="./favicon.png?v=2" />
+    <link rel="shortcut icon" type="image/png" href="./favicon.png?v=2" />
+    <link rel="apple-touch-icon" href="./favicon.png?v=2" />
+    <link rel="preload" as="image" href="./daysheet-logo.png" />
+    <title>Etalase Daysheet.id</title>
+    <script>
+      if (location.pathname === '/admin' || location.pathname.startsWith('/admin/')) {
+        document.title = 'Admin — Daysheet.id';
+      }
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=DM+Serif+Display:ital@0;1&family=Inter:ital,wght@0,400;0,600;0,700;1,400&family=Montserrat:ital,wght@0,400;0,600;0,700;1,400&family=Playfair+Display:ital,wght@0,500;0,700;1,400&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=Poppins:ital,wght@0,400;0,600;0,700;1,400&family=Space+Grotesk:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      @keyframes ds-boot-slide {
+        0% { transform: translate3d(-45%, 0, 0) scaleX(0.42); }
+        50% { transform: translate3d(22%, 0, 0) scaleX(0.58); }
+        100% { transform: translate3d(105%, 0, 0) scaleX(0.35); }
+      }
+      .ds-boot {
+        position: fixed;
+        inset: 0;
+        z-index: 50;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: #f7faf9;
+      }
+      .ds-boot-inner {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+      }
+      .ds-boot-logo {
+        height: 36px;
+        width: auto;
+        object-fit: contain;
+      }
+      @media (min-width: 640px) {
+        .ds-boot-logo { height: 40px; }
+      }
+      .ds-boot-track {
+        margin-top: 20px;
+        height: 3px;
+        width: 144px;
+        overflow: hidden;
+        border-radius: 9999px;
+        background: rgba(226, 232, 240, 0.9);
+      }
+      .ds-boot-bar {
+        height: 100%;
+        width: 100%;
+        border-radius: 9999px;
+        background: #1db57f;
+        transform-origin: left center;
+        animation: ds-boot-slide 1.15s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .ds-boot-bar { animation: none; transform: translate3d(25%, 0, 0) scaleX(0.5); }
+      }
+    </style>
+    <script type="module" crossorigin src="./assets/index-DT9kkdX4.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-qOQVZTl4.css">
+  </head>
+  <body class="bg-[#F7FAF9] text-slate-800 antialiased">
+    <div id="root">
+      <div class="ds-boot" role="status" aria-label="Memuat DaySheet">
+        <div class="ds-boot-inner">
+          <img src="./daysheet-logo.png" alt="DaySheet." width="148" height="40" class="ds-boot-logo" />
+          <div class="ds-boot-track" aria-hidden="true">
+            <div class="ds-boot-bar"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

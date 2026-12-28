@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" fill="none">
+  <defs>
+    <linearGradient id="od-bg" x1="0" y1="0" x2="960" y2="540" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ECFEFF"/>
+      <stop offset="52%" stop-color="#F8FAFC"/>
+      <stop offset="100%" stop-color="#CFFAFE"/>
+    </linearGradient>
+    <filter id="od-shadow" x="-10%" y="-10%" width="120%" height="128%">
+      <feDropShadow dx="0" dy="14" stdDeviation="18" flood-color="#0F172A" flood-opacity="0.1"/>
+    </filter>
+    <clipPath id="od-win">
+      <rect x="72" y="48" width="816" height="444" rx="18"/>
+    </clipPath>
+  </defs>
+  <rect width="960" height="540" fill="url(#od-bg)"/>
+  <g stroke="#CBD5E1" stroke-opacity="0.35" stroke-width="1">
+    <path d="M0 108 H960 M0 216 H960 M0 324 H960 M0 432 H960"/>
+    <path d="M160 0 V540 M320 0 V540 M480 0 V540 M640 0 V540 M800 0 V540"/>
+  </g>
+  <g filter="url(#od-shadow)">
+    <rect x="72" y="48" width="816" height="444" rx="18" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5"/>
+  </g>
+  <g clip-path="url(#od-win)">
+    <!-- Left: Admin Builder Panel -->
+    <rect x="72" y="48" width="492" height="444" fill="#F8FAFC"/>
+    <rect x="72" y="48" width="492" height="54" fill="#FFFFFF"/>
+    <line x1="72" y1="102" x2="564" y2="102" stroke="#E2E8F0"/>
+    <rect x="96" y="64" width="24" height="24" rx="7" fill="#0891B2"/>
+    <rect x="130" y="70" width="114" height="12" rx="4" fill="#0F172A"/>
+    <rect x="454" y="62" width="88" height="26" rx="8" fill="#0891B2"/>
+    <rect x="472" y="71" width="52" height="8" rx="4" fill="#FFFFFF"/>
+
+    <!-- Block Builder Cards -->
+    <rect x="96" y="122" width="444" height="72" rx="12" fill="#FFFFFF" stroke="#E2E8F0"/>
+    <rect x="114" y="138" width="44" height="40" rx="8" fill="#ECFEFF"/>
+    <circle cx="136" cy="158" r="9" fill="#0891B2"/>
+    <rect x="172" y="142" width="160" height="9" rx="4" fill="#0F172A"/>
+    <rect x="172" y="160" width="224" height="7" rx="3.5" fill="#94A3B8"/>
+    <rect x="484" y="148" width="38" height="20" rx="10" fill="#10B981"/>
+
+    <rect x="96" y="206" width="444" height="82" rx="12" fill="#FFFFFF" stroke="#0891B2" stroke-width="1.5"/>
+    <rect x="114" y="222" width="48" height="48" rx="9" fill="#CFFAFE"/>
+    <rect x="176" y="226" width="144" height="10" rx="4" fill="#0F172A"/>
+    <rect x="176" y="244" width="188" height="7" rx="3.5" fill="#64748B"/>
+    <rect x="176" y="260" width="82" height="14" rx="7" fill="#ECFEFF"/>
+    <rect x="466" y="236" width="56" height="22" rx="8" fill="#0891B2"/>
+
+    <rect x="96" y="300" width="444" height="72" rx="12" fill="#FFFFFF" stroke="#E2E8F0"/>
+    <rect x="114" y="316" width="44" height="40" rx="8" fill="#F1F5F9"/>
+    <rect x="172" y="320" width="136" height="9" rx="4" fill="#0F172A"/>
+    <rect x="172" y="338" width="204" height="7" rx="3.5" fill="#94A3B8"/>
+    <rect x="484" y="326" width="38" height="20" rx="10" fill="#CBD5E1"/>
+
+    <rect x="96" y="384" width="444" height="84" rx="12" fill="#FFFFFF" stroke="#E2E8F0"/>
+    <rect x="114" y="400" width="120" height="9" rx="4" fill="#0F172A"/>
+    <rect x="114" y="424" width="128" height="28" rx="8" fill="#ECFEFF"/>
+    <rect x="254" y="424" width="128" height="28" rx="8" fill="#F0FDF4"/>
+    <rect x="394" y="424" width="128" height="28" rx="8" fill="#EEF2FF"/>
+
+    <!-- Right: Mobile Storefront Live Preview -->
+    <rect x="564" y="48" width="324" height="444" fill="#E0F2FE"/>
+    <line x1="564" y1="48" x2="564" y2="492" stroke="#E2E8F0"/>
+
+    <rect x="626" y="76" width="200" height="388" rx="28" fill="#0F172A"/>
+    <rect x="634" y="84" width="184" height="372" rx="22" fill="#FFFFFF"/>
+    <!-- Store Avatar -->
+    <circle cx="726" cy="128" r="22" fill="#0891B2"/>
+    <circle cx="726" cy="128" r="10" fill="#ECFEFF"/>
+    <rect x="688" y="160" width="76" height="8" rx="4" fill="#0F172A"/>
+    <rect x="668" y="174" width="116" height="6" rx="3" fill="#94A3B8"/>
+    <!-- Social icons -->
+    <circle cx="702" cy="196" r="7" fill="#E2E8F0"/>
+    <circle cx="726" cy="196" r="7" fill="#E2E8F0"/>
+    <circle cx="750" cy="196" r="7" fill="#E2E8F0"/>
+    <!-- Product cards inside phone -->
+    <rect x="648" y="218" width="156" height="58" rx="12" fill="#ECFEFF" stroke="#A5F3FC"/>
+    <rect x="660" y="232" width="84" height="8" rx="4" fill="#155E75"/>
+    <rect x="660" y="248" width="116" height="6" rx="3" fill="#0891B2" fill-opacity="0.6"/>
+
+    <rect x="648" y="286" width="156" height="58" rx="12" fill="#F8FAFC" stroke="#E2E8F0"/>
+    <rect x="660" y="300" width="96" height="8" rx="4" fill="#334155"/>
+    <rect x="660" y="316" width="108" height="6" rx="3" fill="#94A3B8"/>
+
+    <rect x="648" y="354" width="156" height="58" rx="12" fill="#F8FAFC" stroke="#E2E8F0"/>
+    <rect x="660" y="368" width="78" height="8" rx="4" fill="#334155"/>
+    <rect x="660" y="384" width="118" height="6" rx="3" fill="#94A3B8"/>
+
+    <rect x="668" y="424" width="116" height="22" rx="11" fill="#0891B2"/>
+  </g>
+</svg>

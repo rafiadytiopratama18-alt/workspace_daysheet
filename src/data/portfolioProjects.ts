@@ -128,4 +128,36 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
       { role: "Admin Bandung", username: "bandung@istock.id", password: "karyawan123" },
     ],
   },
+  {
+    id: "system-daysheet",
+    name: "DayWorkspace",
+    description:
+      "Ruang kerja terpadu untuk kalender tugas, pelacakan proyek, manajemen pelanggan, penerbitan invoice dan kwitansi PDF, papan tulis tugas, hingga manajemen produk digital.",
+    cover: "/covers/system-daysheet.svg",
+    appPath: "/apps/system-daysheet/index.html",
+    accent: "#0284c7",
+    storagePrefix: "daysheet_localdb__system_daysheet__",
+    extraStoragePrefixes: ["daysheet_sb_", "daysheet_auth_"],
+    indexedDbNames: [],
+    demoAccounts: [
+      { role: "Master", username: "master", password: "master123" },
+      { role: "Developer", username: "developer", password: "dev123" },
+      { role: "Content Creator", username: "creator", password: "creator123" },
+    ],
+  },
+  {
+    id: "order-daysheet",
+    name: "Order Daysheet",
+    description:
+      "Platform etalase produk digital dan pemesanan online - dilengkapi tampilan storefront mobile, keranjang belanja, checkout, serta panel admin pengatur blok, tampilan, pesanan, dan statistik.",
+    cover: "/covers/order-daysheet.svg",
+    appPath: "/apps/order-daysheet/index.html",
+    accent: "#0891b2",
+    storagePrefix: "daysheet_localdb__order_daysheet__",
+    extraStoragePrefixes: ["daysheet_order_", "daysheet_admin_session"],
+    indexedDbNames: [],
+    demoAccounts: [
+      { role: "Admin (Mode Admin)", username: "admin", password: "admin123" },
+    ],
+  },
 ];

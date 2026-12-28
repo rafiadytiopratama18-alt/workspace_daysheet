@@ -104,6 +104,32 @@
       "repoDir": "repos/Inv_nando",
       "appPath": "/apps/inv-nando/index.html",
       "buildMode": "static-inv-nando"
+    },
+    {
+      "id": "system-daysheet",
+      "name": "DayWorkspace",
+      "repoOwner": "daysheet7-ui",
+      "repoName": "System_Daysheet",
+      "repoUrl": "https://github.com/daysheet7-ui/System_Daysheet",
+      "gitUrl": "https://github.com/daysheet7-ui/System_Daysheet.git",
+      "branch": "main",
+      "repoDir": "repos/System_Daysheet",
+      "appPath": "/apps/system-daysheet/index.html",
+      "buildMode": "vite",
+      "viteConfig": "adapters/system-daysheet/vite.config.local.mjs"
+    },
+    {
+      "id": "order-daysheet",
+      "name": "Order Daysheet",
+      "repoOwner": "daysheet7-ui",
+      "repoName": "order_daysheet",
+      "repoUrl": "https://github.com/daysheet7-ui/order_daysheet",
+      "gitUrl": "https://github.com/daysheet7-ui/order_daysheet.git",
+      "branch": "main",
+      "repoDir": "repos/order_daysheet",
+      "appPath": "/apps/order-daysheet/index.html",
+      "buildMode": "vite",
+      "viteConfig": "adapters/order-daysheet/vite.config.local.mjs"
     }
   ]
 }
