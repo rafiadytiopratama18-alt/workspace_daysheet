@@ -1,5 +1,5 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { ArrowRight, CheckCircle2, ChevronDown, Play, X } from "lucide-react";
+import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { CheckCircle2, Play, X } from "lucide-react";
 import { PORTFOLIO_PROJECTS } from "./data/portfolioProjects";
 import { resetProjectLocalData } from "./lib/localStorageTools";
 import {
@@ -12,6 +12,10 @@ import {
 import { WorkspaceView } from "./components/WorkspaceView";
 import { AdminPanel } from "./components/AdminPanel";
 import type { PortfolioProject, PortfolioSettings } from "./types";
+
+const ThreeHeroTour = lazy(() =>
+  import("./components/ThreeHeroTour").then((m) => ({ default: m.ThreeHeroTour })),
+);
 
 const prefetchedCards = new Set<string>();
 
@@ -44,7 +48,6 @@ export default function App() {
   const [urlState, setUrlState] = useState(() => getUrlMode());
   const [toast, setToast] = useState<string | null>(null);
   const [revealedCards, setRevealedCards] = useState<Record<string, boolean>>({});
-  const heroRef = useRef<HTMLElement | null>(null);
   const cardNodesRef = useRef<Map<string, HTMLElement>>(new Map());
 
   const allProjects = useMemo(
@@ -137,16 +140,6 @@ export default function App() {
 
     return () => observer.disconnect();
   }, [urlState.isAdmin, workspaceProject, visibleProjects]);
-
-  const handleHeroMouseMove = useCallback((e: React.MouseEvent<HTMLElement>) => {
-    const el = heroRef.current;
-    if (!el) return;
-    const rect = el.getBoundingClientRect();
-    const x = ((e.clientX - rect.left) / rect.width) * 100;
-    const y = ((e.clientY - rect.top) / rect.height) * 100;
-    el.style.setProperty("--mx", `${x.toFixed(1)}%`);
-    el.style.setProperty("--my", `${y.toFixed(1)}%`);
-  }, []);
 
   const handleSaveSettings = (next: PortfolioSettings) => {
     savePortfolioSettings(next);
@@ -251,65 +244,24 @@ export default function App() {
       </header>
 
       <main>
-        <section id="home" className="hero" ref={heroRef} onMouseMove={handleHeroMouseMove}>
-          <div className="hero-backdrop" aria-hidden="true">
-            <div className="hero-grid" />
-            <div className="hero-aurora hero-aurora-1" />
-            <div className="hero-aurora hero-aurora-2" />
-            <div className="hero-aurora hero-aurora-3" />
-            <div className="hero-beam hero-beam-1" />
-            <div className="hero-beam hero-beam-2" />
-            <div className="hero-spotlight" />
-          </div>
-
-          <div className="container hero-stage">
-            <div className="hero-content">
-              <div className="hero-pill">
-                <span className="hero-pill-dot" />
-                <span>{visibleProjects.length} Workspace Interaktif Siap Dicoba</span>
+        <Suspense
+          fallback={
+            <section id="home" className="hero-tour-track hero-tour-fallback">
+              <div className="hero-tour-sticky">
+                <div className="hero-backdrop" aria-hidden="true">
+                  <div className="hero-grid" />
+                  <div className="hero-aurora hero-aurora-1" />
+                  <div className="hero-aurora hero-aurora-2" />
+                </div>
               </div>
-              <h1>
-                Daysheet <span className="hero-title-accent">Portofolio</span>
-              </h1>
-              <p className="hero-text">
-                Kumpulan aplikasi web operasional buatan Daysheet untuk membantu pengelolaan tim
-                lapangan, inventori gudang, studio acara, distribusi, dan alur kerja bisnis
-                sehari-hari.
-              </p>
-              <div className="hero-actions">
-                <a href="#portofolio" className="btn-primary">
-                  <span>Lihat Portofolio</span>
-                  <ArrowRight size={16} className="btn-arrow" />
-                </a>
-              </div>
-            </div>
-
-            {visibleProjects.length >= 3 && (
-              <div className="hero-showcase" aria-hidden="true">
-                {[visibleProjects[1], visibleProjects[0], visibleProjects[2]].map((item, idx) => (
-                  <div
-                    key={item.id}
-                    className={`hero-glass-card hero-glass-card-${idx}`}
-                    style={{ "--glass-accent": item.accent } as React.CSSProperties}
-                  >
-                    <div className="hero-glass-thumb">
-                      <img src={item.cover} alt="" loading="eager" />
-                    </div>
-                    <div className="hero-glass-meta">
-                      <span className="hero-glass-dot" />
-                      <span className="hero-glass-title">{item.name}</span>
-                    </div>
-                  </div>
-                ))}
-              </div>
-            )}
-
-            <a href="#portofolio" className="hero-scroll-cue" aria-label="Gulir ke daftar portofolio">
-              <span>Jelajahi Portofolio</span>
-              <ChevronDown size={16} className="hero-scroll-chevron" />
-            </a>
-          </div>
-        </section>
+            </section>
+          }
+        >
+          <ThreeHeroTour
+            projects={visibleProjects}
+            isDark={isHexDark(settings.theme.heroBg)}
+          />
+        </Suspense>
 
         <section id="portofolio" className="portfolio-section">
           <div className="portfolio-ambient" aria-hidden="true" />
