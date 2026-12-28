@@ -90,7 +90,7 @@ function deriveNamespace(url: string): string {
   const clean = (url || "default")
     .replace(/^https?:\/\//i, "")
     .replace(/^local\.daysheet\.invalid\/?/i, "")
-    .replace(/[^a-zA-Z0-9_-]+/g, "_")
+    .replace(/[^a-zA-Z0-9]+/g, "_")
     .replace(/^_+|_+$/g, "")
     .toLowerCase();
   return `daysheet_localdb__${clean || "default"}__`;
