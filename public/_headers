@@ -10,5 +10,11 @@
 /index.html
   Cache-Control: no-cache
 
+/admin
+  Cache-Control: no-store
+
+/admin/*
+  Cache-Control: no-store
+
 /apps/*/index.html
   Cache-Control: no-cache
