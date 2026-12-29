@@ -1,22 +1,38 @@
 {
-  "syncedAt": "2026-12-28T18:05:37.614Z",
-  "durationMs": 9762,
+  "syncedAt": "2026-12-29T07:20:47.456Z",
+  "durationMs": 11554,
   "projects": {
     "fieldforce-hub": {
       "id": "fieldforce-hub",
       "repoOwner": "gabisaexcel-ui",
       "repoName": "FieldForceHub",
       "branch": "main",
-      "builtAt": "2026-12-28T16:16:19.777Z",
+      "builtAt": "2026-12-29T07:20:23.253Z",
       "latestCommit": {
-        "sha": "f70133cc0a2ef446493df6f82fb2f69b0f622887",
-        "shortSha": "f70133c",
-        "message": "adding copyright, lading dll'",
+        "sha": "5c7f6c6ecff4f0cc7b83f7b0a143fede50f3fdd4",
+        "shortSha": "5c7f6c6",
+        "message": "style: shrink Expense PDF receipt photos into compact 3-column grid",
         "author": "Dandimaulana12",
-        "date": "2026-12-27T22:14:44+07:00",
-        "url": "https://github.com/gabisaexcel-ui/FieldForceHub/commit/f70133cc0a2ef446493df6f82fb2f69b0f622887"
+        "date": "2026-12-29T13:46:44+07:00",
+        "url": "https://github.com/gabisaexcel-ui/FieldForceHub/commit/5c7f6c6ecff4f0cc7b83f7b0a143fede50f3fdd4"
       },
       "recentCommits": [
+        {
+          "sha": "5c7f6c6ecff4f0cc7b83f7b0a143fede50f3fdd4",
+          "shortSha": "5c7f6c6",
+          "message": "style: shrink Expense PDF receipt photos into compact 3-column grid",
+          "author": "Dandimaulana12",
+          "date": "2026-12-29T13:46:44+07:00",
+          "url": "https://github.com/gabisaexcel-ui/FieldForceHub/commit/5c7f6c6ecff4f0cc7b83f7b0a143fede50f3fdd4"
+        },
+        {
+          "sha": "1cb9c20e41d74655f4d4c0789d73abb871d28a87",
+          "shortSha": "1cb9c20",
+          "message": "feat: inline TTD for Leave & SKP TS, SKP store-signed FC review step, R2 receipt fix, and approved-only compact Expense PDF",
+          "author": "Dandimaulana12",
+          "date": "2026-12-29T13:36:09+07:00",
+          "url": "https://github.com/gabisaexcel-ui/FieldForceHub/commit/1cb9c20e41d74655f4d4c0789d73abb871d28a87"
+        },
         {
           "sha": "f70133cc0a2ef446493df6f82fb2f69b0f622887",
           "shortSha": "f70133c",
@@ -64,22 +80,6 @@
           "author": "Dandimaulana12",
           "date": "2026-12-25T21:10:19+07:00",
           "url": "https://github.com/gabisaexcel-ui/FieldForceHub/commit/91394b3d05e739ebb9c4608c989bf6325d00ade5"
-        },
-        {
-          "sha": "fd87d928a2ff8cea4b8de7335ee6ccda0ed0199b",
-          "shortSha": "fd87d92",
-          "message": "update all sampai input foto program",
-          "author": "Dandimaulana12",
-          "date": "2026-12-25T20:57:33+07:00",
-          "url": "https://github.com/gabisaexcel-ui/FieldForceHub/commit/fd87d928a2ff8cea4b8de7335ee6ccda0ed0199b"
-        },
-        {
-          "sha": "c22cb7a9bd4ca446f71a31260ff721411fcb3f2e",
-          "shortSha": "c22cb7a",
-          "message": "absensi",
-          "author": "Dandimaulana12",
-          "date": "2026-12-25T14:23:32+07:00",
-          "url": "https://github.com/gabisaexcel-ui/FieldForceHub/commit/c22cb7a9bd4ca446f71a31260ff721411fcb3f2e"
         }
       ]
     },
@@ -88,16 +88,64 @@
       "repoOwner": "pratamarafiadytio-star",
       "repoName": "inventory_plat",
       "branch": "main",
-      "builtAt": "2026-12-28T16:16:27.916Z",
+      "builtAt": "2026-12-29T07:20:35.675Z",
       "latestCommit": {
-        "sha": "6e14d658a711ce48055887cb435240b2337339b1",
-        "shortSha": "6e14d65",
-        "message": "fix: prevent premature PO shipped status, fix stock deduction, and eliminate stale cross-isolate data loss",
+        "sha": "35e45820915462bf19dad6de754177a0146c113b",
+        "shortSha": "35e4582",
+        "message": "Format all dates to dd/mm/yy and show placeholders on numeric inputs",
         "author": "Dandimaulana12",
-        "date": "2026-12-25T14:52:09+07:00",
-        "url": "https://github.com/pratamarafiadytio-star/inventory_plat/commit/6e14d658a711ce48055887cb435240b2337339b1"
+        "date": "2026-12-28T22:14:09+07:00",
+        "url": "https://github.com/pratamarafiadytio-star/inventory_plat/commit/35e45820915462bf19dad6de754177a0146c113b"
       },
       "recentCommits": [
+        {
+          "sha": "35e45820915462bf19dad6de754177a0146c113b",
+          "shortSha": "35e4582",
+          "message": "Format all dates to dd/mm/yy and show placeholders on numeric inputs",
+          "author": "Dandimaulana12",
+          "date": "2026-12-28T22:14:09+07:00",
+          "url": "https://github.com/pratamarafiadytio-star/inventory_plat/commit/35e45820915462bf19dad6de754177a0146c113b"
+        },
+        {
+          "sha": "137a095714d67c660cdb4f38f061b21a31e7d9db",
+          "shortSha": "137a095",
+          "message": "fix: sync JR Care and patient info automatically across PO, delivery notes, invoices, and returns",
+          "author": "Dandimaulana12",
+          "date": "2026-12-28T21:35:26+07:00",
+          "url": "https://github.com/pratamarafiadytio-star/inventory_plat/commit/137a095714d67c660cdb4f38f061b21a31e7d9db"
+        },
+        {
+          "sha": "3a9143f18d013a0b42509b691f4f8ed8b9856825",
+          "shortSha": "3a9143f",
+          "message": "feat: add cascade delete confirmation modal for linked PO/DN/Invoice records and allow return stock deduction below zero",
+          "author": "Dandimaulana12",
+          "date": "2026-12-28T21:24:00+07:00",
+          "url": "https://github.com/pratamarafiadytio-star/inventory_plat/commit/3a9143f18d013a0b42509b691f4f8ed8b9856825"
+        },
+        {
+          "sha": "4b4e885778f72b8689ac6f1ae90adbf536cd3707",
+          "shortSha": "4b4e885",
+          "message": "feat: add delete actions and endpoints for customer payments and goods returns",
+          "author": "Dandimaulana12",
+          "date": "2026-12-28T21:09:46+07:00",
+          "url": "https://github.com/pratamarafiadytio-star/inventory_plat/commit/4b4e885778f72b8689ac6f1ae90adbf536cd3707"
+        },
+        {
+          "sha": "cd2fb8c3cdc470ba95e6b9a59db2aec8e852f421",
+          "shortSha": "cd2fb8c",
+          "message": "chore: replace PPh labels with PPN across PO, sales invoice, settings, and activity log",
+          "author": "Dandimaulana12",
+          "date": "2026-12-28T20:50:37+07:00",
+          "url": "https://github.com/pratamarafiadytio-star/inventory_plat/commit/cd2fb8c3cdc470ba95e6b9a59db2aec8e852f421"
+        },
+        {
+          "sha": "be232f854e64cccc9e58d720ec32638af495be80",
+          "shortSha": "be232f8",
+          "message": "feat: replace IPAK with IDAK & remove SIUP on PDF, add JR Care patient toggle, mobile-responsive modal footer, and delete actions for PO/DN/Invoice & PO edit items",
+          "author": "Dandimaulana12",
+          "date": "2026-12-28T20:44:29+07:00",
+          "url": "https://github.com/pratamarafiadytio-star/inventory_plat/commit/be232f854e64cccc9e58d720ec32638af495be80"
+        },
         {
           "sha": "6e14d658a711ce48055887cb435240b2337339b1",
           "shortSha": "6e14d65",
@@ -113,54 +161,6 @@
           "author": "tio",
           "date": "2026-12-25T03:35:23+07:00",
           "url": "https://github.com/pratamarafiadytio-star/inventory_plat/commit/5b1ec86695be3123f9a250abf513eb88a7fa7459"
-        },
-        {
-          "sha": "36d331ffbb5a90888a3efa1eaf85cef39a4301e1",
-          "shortSha": "36d331f",
-          "message": "rapihin form dan isi",
-          "author": "tio",
-          "date": "2026-12-04T15:49:27+07:00",
-          "url": "https://github.com/pratamarafiadytio-star/inventory_plat/commit/36d331ffbb5a90888a3efa1eaf85cef39a4301e1"
-        },
-        {
-          "sha": "0dbccd92f57b2a3d3dcb6b202c0d2f2b52b483ef",
-          "shortSha": "0dbccd9",
-          "message": "low request cloudfare",
-          "author": "Dandimaulana12",
-          "date": "2026-12-04T15:34:26+07:00",
-          "url": "https://github.com/pratamarafiadytio-star/inventory_plat/commit/0dbccd92f57b2a3d3dcb6b202c0d2f2b52b483ef"
-        },
-        {
-          "sha": "990f55682c8419e34d933af07d0229f7677a9bdd",
-          "shortSha": "990f556",
-          "message": "rapihin ada dah",
-          "author": "tio",
-          "date": "2026-12-04T15:28:36+07:00",
-          "url": "https://github.com/pratamarafiadytio-star/inventory_plat/commit/990f55682c8419e34d933af07d0229f7677a9bdd"
-        },
-        {
-          "sha": "91829324466b59962ad2ea59ea93b9d6c0484864",
-          "shortSha": "9182932",
-          "message": "rapihin",
-          "author": "tio",
-          "date": "2026-12-04T14:20:37+07:00",
-          "url": "https://github.com/pratamarafiadytio-star/inventory_plat/commit/91829324466b59962ad2ea59ea93b9d6c0484864"
-        },
-        {
-          "sha": "239be3d1970e144e2f62a3c1365aed3cc9e5527c",
-          "shortSha": "239be3d",
-          "message": "rapihin",
-          "author": "tio",
-          "date": "2026-12-04T02:21:13+07:00",
-          "url": "https://github.com/pratamarafiadytio-star/inventory_plat/commit/239be3d1970e144e2f62a3c1365aed3cc9e5527c"
-        },
-        {
-          "sha": "c60074810099437b9b8469edddcc556477acee6d",
-          "shortSha": "c600748",
-          "message": "rapihin",
-          "author": "tio",
-          "date": "2026-12-03T20:23:36+07:00",
-          "url": "https://github.com/pratamarafiadytio-star/inventory_plat/commit/c60074810099437b9b8469edddcc556477acee6d"
         }
       ]
     },
@@ -559,16 +559,24 @@
       "repoOwner": "laptopasoy123-jpg",
       "repoName": "azura_mua",
       "branch": "main",
-      "builtAt": "2026-12-28T16:05:28.703Z",
+      "builtAt": "2026-12-29T07:20:47.448Z",
       "latestCommit": {
-        "sha": "f8ac7c251c7af189b0e4e00ed74ccae22de01252",
-        "shortSha": "f8ac7c2",
-        "message": "update revisi fitting form",
+        "sha": "2b733cda71cfc90af835cde98911b4fff46908b4",
+        "shortSha": "2b733cd",
+        "message": "feat(wedding): add BB/TB measurement field for Bride and Groom",
         "author": "Dandimaulana12",
-        "date": "2026-12-25T10:51:34+07:00",
-        "url": "https://github.com/laptopasoy123-jpg/azura_mua/commit/f8ac7c251c7af189b0e4e00ed74ccae22de01252"
+        "date": "2026-12-29T13:10:45+07:00",
+        "url": "https://github.com/laptopasoy123-jpg/azura_mua/commit/2b733cda71cfc90af835cde98911b4fff46908b4"
       },
       "recentCommits": [
+        {
+          "sha": "2b733cda71cfc90af835cde98911b4fff46908b4",
+          "shortSha": "2b733cd",
+          "message": "feat(wedding): add BB/TB measurement field for Bride and Groom",
+          "author": "Dandimaulana12",
+          "date": "2026-12-29T13:10:45+07:00",
+          "url": "https://github.com/laptopasoy123-jpg/azura_mua/commit/2b733cda71cfc90af835cde98911b4fff46908b4"
+        },
         {
           "sha": "f8ac7c251c7af189b0e4e00ed74ccae22de01252",
           "shortSha": "f8ac7c2",
@@ -624,14 +632,6 @@
           "author": "tio",
           "date": "2026-11-21T01:56:03+07:00",
           "url": "https://github.com/laptopasoy123-jpg/azura_mua/commit/0fbbc16a551dbf9d61ac35f1317a8a262488b47a"
-        },
-        {
-          "sha": "9e24791de55d5b131135fbfe88e5af377d75531f",
-          "shortSha": "9e24791",
-          "message": "Add A-Z name sorting across tabs, fix Record Stock & Opname mobile layout, tighten mobile pagination & Dropdown Settings lists",
-          "author": "tio",
-          "date": "2026-11-21T01:40:19+07:00",
-          "url": "https://github.com/laptopasoy123-jpg/azura_mua/commit/9e24791de55d5b131135fbfe88e5af377d75531f"
         }
       ]
     },

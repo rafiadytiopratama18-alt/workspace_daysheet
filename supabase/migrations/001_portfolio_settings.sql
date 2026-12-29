@@ -33,8 +33,12 @@ before update on public.portfolio_settings
 for each row
 execute function public.set_portfolio_settings_updated_at();
 
--- 2. Aktifkan Row Level Security (RLS)
+-- 2. Aktifkan Row Level Security (RLS) & Grant Privileges
 -- Publik hanya boleh READ (SELECT). Write/Update hanya lewat server (service_role).
+grant usage on schema public to anon, authenticated, service_role;
+grant select on table public.portfolio_settings to anon, authenticated;
+grant select, insert, update, delete on table public.portfolio_settings to service_role;
+
 alter table public.portfolio_settings enable row level security;
 
 drop policy if exists "Public can read portfolio settings" on public.portfolio_settings;
